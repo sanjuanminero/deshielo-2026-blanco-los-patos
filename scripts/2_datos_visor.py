@@ -58,6 +58,10 @@ for e in osm:
         if len(xy) > 1: VIAS.append((t.get("name") or t.get("ref") or "", NOMBRE_CLASE.get(t["highway"], t["highway"]), xy))
     elif "building" in t:
         xy = np.array([de84.transform(g["lon"], g["lat"]) for g in e["geometry"]]); EDIF.append(xy.mean(0))
+ORIG = [""] * len(EDIF)
+# barrio Balcón de Ansilta (Barreal): sus viviendas no están en OpenStreetMap; techos detectados sobre la imagen de alta resolución
+for f in json.load(open(SAT + r"\EXPO\barrio_ansilta.geojson", encoding="utf-8"))["features"]:
+    if f["geometry"]["type"] == "Point": EDIF.append(np.array(de84.transform(*f["geometry"]["coordinates"]))); ORIG.append("Balcón de Ansilta")
 EDIF = np.array(EDIF)
 CAMINO = [(f["properties"], np.array(f["geometry"]["coordinates"])[:, :2]) for f in json.load(open(B + r"\CAMINO\camino.geojson", encoding="utf-8"))["features"]]
 print("vías OSM %d · edificios OSM %d · camino a El Pachón %d tramos" % (len(VIAS), len(EDIF), len(CAMINO)))
@@ -109,7 +113,7 @@ for q, run in RUNS.items():
                 k = nom or "(sin nombre: %s)" % cl; porz[z]["vias"][k] = porz[z]["vias"].get(k, 0) + mojado
             feats.append({"type": "Feature", "geometry": geo84(LineString(pts[a:b + 1] if b + 1 <= len(pts) else pts[a:b])),
                           "properties": dict(via=nom or cl, clase=cl, zona=z or "", largo_m=round(L), h_max=round(hm, 2), cls=clase_h(hm))})
-    # camino a El Pachón: mismo muestreo (traza IATASA)
+    # camino a El Pachón: mismo muestreo
     cam_m, cam30 = 0.0, 0.0
     for p, xy in CAMINO:
         pts, s = muestreo(xy); h, ii, jj = h_en(H, pts); m = h > 0.05
@@ -130,21 +134,22 @@ for q, run in RUNS.items():
     D = ndi.distance_transform_edt(~W) * 15
     Hd = ndi.maximum_filter(H, size=7)                                    # agua más profunda a ±45 m
     ef = []
-    for E, N in EDIF:
+    for (E, N), org in zip(EDIF, ORIG):
         i, j = ij(E, N)
         if not (0 <= i < NY and 0 <= j < NX) or D[i, j] > 50: continue
         z = zona_de(i, j)
         ef.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [r5(v) for v in a84.transform(E, N)]},
-                   "properties": dict(zona=z or "", agua_a_m=round(float(D[i, j])), h_cerca=round(float(Hd[i, j]), 2))})
+                   "properties": dict(zona=z or "", agua_a_m=round(float(D[i, j])), h_cerca=round(float(Hd[i, j]), 2), barrio=org)})
         if z:
             porz[z]["edificios_50m"] = porz[z].get("edificios_50m", 0) + 1
             if D[i, j] == 0: porz[z]["edificios_mojados"] = porz[z].get("edificios_mojados", 0) + 1
+            if org: porz[z]["ansilta_50m"] = porz[z].get("ansilta_50m", 0) + 1
     guardar("edificios_%s.geojson" % q, ef)
     for z, (_, a, b) in ZONAS.items():
         mz = (RAMA == 2) & (PK >= a) & (PK < b)
         RES["zonas"][z][q] = dict(calles_km=round(porz[z]["calles_m"] / 1000, 2), calles_30_km=round(porz[z]["calles_30_m"] / 1000, 2),
                                   vias=sorted([[k, round(v)] for k, v in porz[z]["vias"].items() if v >= 30], key=lambda x: -x[1])[:12],
-                                  edificios_50m=porz[z].get("edificios_50m", 0), edificios_mojados=porz[z].get("edificios_mojados", 0),
+                                  edificios_50m=porz[z].get("edificios_50m", 0), edificios_mojados=porz[z].get("edificios_mojados", 0), ansilta_50m=porz[z].get("ansilta_50m", 0),
                                   cultivos_ha=round(float((W & mz & (COB == 40)).sum()) * 0.0225, 1),
                                   agua_km2=round(float((W & mz).sum()) * 225e-6, 2), agua_30_km2=round(float(((H > 0.3) & mz).sum()) * 225e-6, 2))
         print("  %-26s calles %.2f km (%.2f > 30 cm) · edificios < 50 m %d (mojados %d) · cultivos %.1f ha" % (

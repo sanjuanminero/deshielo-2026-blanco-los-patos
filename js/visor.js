@@ -83,7 +83,7 @@ async function edificios(q) {
   G.edificios.clearLayers();
   const gj = await traer(`datos/edificios_${q}.geojson`);
   L.geoJSON(gj, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 6, color: "#fff", weight: 1.5, fillColor: f.properties.agua_a_m === 0 ? "#ff00c8" : "#b44dff", fillOpacity: .95 }),
-    onEachFeature: (f, l) => l.bindPopup(`<b>Construcción</b><br>${f.properties.agua_a_m === 0 ? "con agua" : `agua a ${f.properties.agua_a_m} m`} · agua cercana de hasta ${fmt(f.properties.h_cerca, 2)} m<br><span class="nota">${q} m³/s · edificios de OpenStreetMap</span>`) }).addTo(G.edificios);
+    onEachFeature: (f, l) => l.bindPopup(`<b>${f.properties.barrio ? "Vivienda · barrio " + f.properties.barrio : "Construcción"}</b><br>${f.properties.agua_a_m === 0 ? "con agua" : `agua a ${f.properties.agua_a_m} m`} · agua cercana de hasta ${fmt(f.properties.h_cerca, 2)} m<br><span class="nota">${q} m³/s · ${f.properties.barrio ? "techo relevado sobre imagen de alta resolución" : "edificios de OpenStreetMap"}</span>`) }).addTo(G.edificios);
 }
 async function aguaSat(fecha, estilo) {
   G.sat.clearLayers(); if (!fecha) return;
@@ -153,11 +153,13 @@ function hojaImpacto() {
       <tr><td>Agua al pie del Matadero</td><td class="n">${fmt(obs("barreal_matadero").h_cerca_m, 2)} m de profundidad</td></tr>
       <tr><td>Parador de calle San Martín</td><td class="n">agua a ${fmt(obs("barreal_san_martin").agua_a_m, 0)} m · ${fmt(obs("barreal_san_martin").h_cerca_m, 2)} m</td></tr>
       <tr><td>Construcciones a menos de 50 m del agua</td><td class="n">${zB.edificios_50m}</td></tr>
+      <tr><td>… del barrio Balcón de Ansilta</td><td class="n">${zB.ansilta_50m}</td></tr>
       <tr><td>Superficie con agua en la zona</td><td class="n">${fmt(zB.agua_km2, 2)} km² (${fmt(zB.agua_30_km2, 2)} con más de 30 cm)</td></tr>
       <tr><td>Llegada del aumento (200 m³/s)</td><td class="n">${R.llegada_200_h.Barreal} h después de que empieza a subir</td></tr></table>
      <h3>Calles y caminos con agua</h3>${vias("barreal")}
      <h3>Cultivos con agua según el caudal</h3>${barrasQ(qq => R.zonas.barreal[qq].cultivos_ha, "ha")}
-     <p class="nota">El pueblo queda fuera del agua en todos los escenarios; lo expuesto es el borde oeste (parador, defensa del Matadero, chacras bajas al norte).</p>`);
+     <h3>Barrio Balcón de Ansilta</h3><p>Las casas del barrio no están cargadas en OpenStreetMap: se relevaron sobre la imagen de alta resolución (102 techos, unas 166 viviendas, porque muchas son pareadas). Con ${q} m³/s quedan <b>${zB.ansilta_50m} techos a menos de 50 m del agua</b> (${Q.map(qq => `${R.zonas.barreal[qq].ansilta_50m} con ${qq}`).join(", ")} m³/s). El agua que se acerca es poco profunda, de 6 a 11 cm según el caudal: entra por el borde oeste del barrio, que da al lecho, y se junta en el baldío del centro de la manzana. Ningún escenario pone agua dentro de una vivienda.</p>
+     <p class="nota">El pueblo queda fuera del agua en todos los escenarios; lo expuesto es el borde oeste (parador, defensa del Matadero, barrio Balcón de Ansilta, chacras bajas al norte).</p>`);
   const zC = R.zonas.calingasta[q];
   h += tarjeta("calingasta", `<div class="cab"><b>Calingasta</b><span>La Isla – La Junta</span></div>` + cifras([
       [zC.edificios_50m, "construcciones a menos de 50 m del agua", zC.edificios_50m > 0],
@@ -172,7 +174,7 @@ function hojaImpacto() {
      <h3>Calles y caminos con agua</h3>${vias("calingasta")}
      <h3>Cultivos con agua según el caudal</h3>${barrasQ(qq => R.zonas.calingasta[qq].cultivos_ha, "ha")}`);
   const cq = R.camino[q];
-  h += tarjeta("camino", `<div class="cab"><b>Camino a El Pachón</b><span>traza IATASA · km 0 en la junta</span></div>` + cifras([
+  h += tarjeta("camino", `<div class="cab"><b>Camino a El Pachón</b><span>km 0 en la junta</span></div>` + cifras([
       [fmt(cq.km_agua, 1) + " km", "con agua encima", true], [fmt(cq.km_30, 1) + " km", "con más de 30 cm", true],
       [camSat(s).length, "tramos con agua vistos por el satélite el 13/11"]]),
     `<p>El satélite vio agua sobre el camino el 13/11 en ${camSat(s).length} tramos (entre ellos el corte del km 31 del 11/11); el modelo los predice a todos. En el mapa la traza va en blanco donde queda seca. El 8/12 vio 7 tramos (2,5 km) con agua encima, pero con la mitad del cañadón del Blanco bajo nubes; el 15/12 la escena no cubre Sombreros. Hidráulica informó el 8/12 que el acceso al campamento quedó intransitable.</p>
@@ -192,7 +194,7 @@ function hojaImpacto() {
      <tr><td>Cultivos con agua (ha)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].cultivos_ha, 1)}</td>`).join("")}</tr>
      <tr><td>Camino a El Pachón (km)</td>${Q.map(qq => `<td class="n">${fmt(R.camino[qq].km_agua, 1)}</td>`).join("")}</tr>
      <tr><td>Peligro H5 + H6 (km²)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].peligro_km2.H5 + R.escenarios[qq].peligro_km2.H6, 1)}</td>`).join("")}</tr></table>
-     <p class="nota">Vías y construcciones de OpenStreetMap: donde el mapeo está incompleto puede haber más construcciones expuestas que las contadas.</p>`;
+     <p class="nota">Vías y construcciones de OpenStreetMap, más las viviendas del barrio Balcón de Ansilta relevadas sobre imagen. Donde el mapeo está incompleto puede haber más construcciones expuestas que las contadas.</p>`;
   $("#tab-impacto").innerHTML = h;
   $("#tab-impacto").querySelectorAll("[data-fimp]").forEach(b => b.onclick = () => { E.fImp = b.dataset.fimp; render(); });
   $("#tab-impacto").querySelectorAll(".tarjeta").forEach(t => t.onclick = () => { if (E.zona === t.dataset.zona) return; E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
@@ -290,7 +292,7 @@ function hojaMetodo() {
   $("#tab-metodo").innerHTML = `<h2>Qué se modeló</h2>
     <p>El deshielo de noviembre de 2026 llevó al río Blanco y al río de los Patos a caudales que no se veían en años: el 10/11 el río Calingasta había duplicado su caudal en quince días y Hidráulica advirtió picos de hasta 200 m³/s. Se modelaron <b>caudales sostenidos</b> de 125, 200, 250 y 300 m³/s desde el campamento Sombreros (río Blanco) y el río de los Patos alto hasta La Junta con el Castaño, donde nace el San Juan.</p>
     <h3>Modelos</h3><p><b>Iber 3.4</b> (GPU), malla de 15 m, 40 m³/s de base, subida en 6 h y caudal constante hasta régimen (84 h). <b>HEC-RAS 7.0.1</b> como contraste, 30 m, 200 m³/s. Reparto 57 % Blanco – 43 % Los Patos. Peligrosidad según <i>Australian Rainfall and Runoff</i> 2019 (H1–H6), con la velocidad del régimen final.</p>
-    <h3>Terreno</h3><p>Vuelos DAMS 2020–2025, relevamientos IATASA 2021 y Copernicus GLO-30 donde no hay alta resolución. En esos tramos el lecho se armó con los brazos de agua que ve Sentinel-2 el 13/11 (revisión 2).</p>
+    <h3>Terreno</h3><p>Vuelos DAMS 2020–2025, relevamientos topográficos de 2021 y Copernicus GLO-30 donde no hay alta resolución. En esos tramos el lecho se armó con los brazos de agua que ve Sentinel-2 el 13/11 (revisión 2).</p>
     <h3>Satélite</h3><p>Sentinel-2 L2A (Copernicus, vía Earth Search de AWS), 15 fechas entre noviembre de 2024 y el 15/12/2026 (13/11 para calibrar; 8/12 y 15/12 para comprobar). Agua: MNDWI &gt; 0,05, sin nubes (SCL) ni nieve, sólo lo conectado al lecho. Alta resolución histórica de Barreal: Esri World Imagery Wayback (2014, 2020 y 2025). Vías y construcciones: OpenStreetMap. Coberturas: ESA WorldCover 2021.</p>
     <h3>Limitaciones</h3><p class="nota">El pico de diciembre (600 m³/s el 7/12 en La Plateada) duplica el escenario mayor modelado: para esos caudales las manchas, profundidades e impactos del visor quedan cortos. El caudal exacto del 13/11 no se conoce (se estima en unos 125 m³/s). El modelo es de fondo fijo: con caudal sostenido el río cambia de brazo. No incluye las defensas de enrocado: dice dónde llega el agua a su pie, no si la defensa aguanta. En los tramos con topografía de 30 m las profundidades son indicativas. Sentinel-2 no resuelve brazos de menos de unos 10 m ni agua de pocos centímetros sobre la grava.</p>
     <h3>Fuentes de la calibración</h3><p class="nota">Gobierno de San Juan (10/11/2026), Diario Huarpe y Tiempo de San Juan (12/11), 0264 Noticias (12/11), Canal 13 San Juan, Diario de Cuyo, Diario La Provincia. Diciembre: Diario El Zonda y Telesol (8/12), 0264 Noticias (10/12, caudales diarios de La Plateada), Diario La Provincia (15/12).</p>

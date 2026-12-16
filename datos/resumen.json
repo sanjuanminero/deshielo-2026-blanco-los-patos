@@ -729,8 +729,9 @@
 30
 ]
 ],
-"edificios_50m": 7,
+"edificios_50m": 24,
 "edificios_mojados": 0,
+"ansilta_50m": 17,
 "cultivos_ha": 6.0,
 "agua_km2": 7.95,
 "agua_30_km2": 3.14
@@ -760,8 +761,9 @@
 30
 ]
 ],
-"edificios_50m": 9,
+"edificios_50m": 34,
 "edificios_mojados": 0,
+"ansilta_50m": 25,
 "cultivos_ha": 8.7,
 "agua_km2": 9.7,
 "agua_30_km2": 3.82
@@ -799,8 +801,9 @@
 30
 ]
 ],
-"edificios_50m": 9,
+"edificios_50m": 37,
 "edificios_mojados": 0,
+"ansilta_50m": 28,
 "cultivos_ha": 9.8,
 "agua_km2": 10.71,
 "agua_30_km2": 4.24
@@ -838,8 +841,9 @@
 30
 ]
 ],
-"edificios_50m": 9,
-"edificios_mojados": 0,
+"edificios_50m": 47,
+"edificios_mojados": 2,
+"ansilta_50m": 38,
 "cultivos_ha": 10.6,
 "agua_km2": 11.61,
 "agua_30_km2": 4.66
@@ -876,6 +880,7 @@
 ],
 "edificios_50m": 0,
 "edificios_mojados": 0,
+"ansilta_50m": 0,
 "cultivos_ha": 0.1,
 "agua_km2": 3.73,
 "agua_30_km2": 2.55
@@ -899,6 +904,7 @@
 ],
 "edificios_50m": 0,
 "edificios_mojados": 0,
+"ansilta_50m": 0,
 "cultivos_ha": 0.1,
 "agua_km2": 4.05,
 "agua_30_km2": 3.02
@@ -922,6 +928,7 @@
 ],
 "edificios_50m": 0,
 "edificios_mojados": 0,
+"ansilta_50m": 0,
 "cultivos_ha": 0.1,
 "agua_km2": 4.24,
 "agua_30_km2": 3.23
@@ -945,6 +952,7 @@
 ],
 "edificios_50m": 0,
 "edificios_mojados": 0,
+"ansilta_50m": 0,
 "cultivos_ha": 0.1,
 "agua_km2": 4.4,
 "agua_30_km2": 3.37
@@ -977,6 +985,7 @@
 ],
 "edificios_50m": 4,
 "edificios_mojados": 1,
+"ansilta_50m": 0,
 "cultivos_ha": 16.2,
 "agua_km2": 7.1,
 "agua_30_km2": 5.04
@@ -996,6 +1005,7 @@
 ],
 "edificios_50m": 4,
 "edificios_mojados": 1,
+"ansilta_50m": 0,
 "cultivos_ha": 18.9,
 "agua_km2": 7.58,
 "agua_30_km2": 6.22
@@ -1015,6 +1025,7 @@
 ],
 "edificios_50m": 4,
 "edificios_mojados": 1,
+"ansilta_50m": 0,
 "cultivos_ha": 21.3,
 "agua_km2": 7.87,
 "agua_30_km2": 6.69
@@ -1034,6 +1045,7 @@
 ],
 "edificios_50m": 4,
 "edificios_mojados": 1,
+"ansilta_50m": 0,
 "cultivos_ha": 23.6,
 "agua_km2": 8.1,
 "agua_30_km2": 6.97

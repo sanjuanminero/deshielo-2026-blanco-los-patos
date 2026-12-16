@@ -44,4 +44,4 @@ Para verlo en una computadora sin publicarlo: `python -m http.server` en esta ca
 - Vías y construcciones: © colaboradores de OpenStreetMap, licencia ODbL.
 - Coberturas: ESA WorldCover 2021 (CC BY 4.0).
 - Imagen de fondo y alta resolución histórica: Esri World Imagery y World Imagery Wayback (se cargan en vivo desde Esri).
-- Terreno: vuelos DAMS 2020–2025, relevamientos IATASA 2021 y Copernicus GLO-30.
+- Terreno: vuelos DAMS 2020–2025, relevamientos topográficos de 2021 y Copernicus GLO-30.
