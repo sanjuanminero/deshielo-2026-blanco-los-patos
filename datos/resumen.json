@@ -1,0 +1,5877 @@
+{
+"escenarios": {
+"125": {
+"corrida": "q125_v5",
+"area_km2": 36.47,
+"area_30_km2": 24.88,
+"peligro_km2": {
+"H1": 10.66,
+"H2": 9.56,
+"H3": 6.25,
+"H4": 5.66,
+"H5": 3.91,
+"H6": 0.43
+},
+"q_salida": 123.7,
+"cultivos_ha": 22.7,
+"construido_ha": 0.2,
+"observaciones": [
+{
+"id": "barreal_san_martin",
+"nombre": "Barreal: calle San Martín oeste, parador del río",
+"agua_a_m": 14,
+"h_cerca_m": 0.65,
+"cumple": true
+},
+{
+"id": "barreal_matadero",
+"nombre": "Barreal: defensa del Matadero municipal",
+"agua_a_m": 32,
+"h_cerca_m": 0.36,
+"cumple": true
+},
+{
+"id": "tamberias_costanera",
+"nombre": "Tamberías: costanera",
+"agua_a_m": 316,
+"h_cerca_m": 0.0,
+"cumple": false
+},
+{
+"id": "pioneros",
+"nombre": "Puente Los Pioneros (pasarela)",
+"agua_a_m": 4,
+"h_cerca_m": 0.77,
+"cumple": true
+},
+{
+"id": "rp400",
+"nombre": "RP 400 (acceso a Las Hornillas)",
+"agua_a_m": 0,
+"h_cerca_m": 2.58,
+"cumple": true
+}
+],
+"hitos": {
+"Campamento Sombreros (El Pachón)": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 104
+},
+"Río Blanco en Sombreros (junta del río de los Sombreros)": {
+"h": 1.07,
+"v": 1.76,
+"peligro": 5,
+"agua_a_m": 11
+},
+"Junta Blanco – Los Patos (Casa Amarilla)": {
+"h": 1.3,
+"v": 1.58,
+"peligro": 5,
+"agua_a_m": 11
+},
+"Aforo Blanco en El Horcajo (11201)": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 1418
+},
+"Aforo Los Patos en Álvarez Condarco (11205)": {
+"h": 1.91,
+"v": 1.46,
+"peligro": 5,
+"agua_a_m": 14
+},
+"Aforo Los Patos en La Plateada (11206)": {
+"h": 1.45,
+"v": 2.2,
+"peligro": 5,
+"agua_a_m": 4
+},
+"Puente RP 400 sobre Los Patos": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 750
+},
+"Las Juntas": {
+"h": 0.94,
+"v": 1.62,
+"peligro": 5,
+"agua_a_m": 24
+},
+"Las Hornillas": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 2629
+},
+"Villa Pituil": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 1898
+},
+"Barreal": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 979
+},
+"Sorocayense": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 725
+},
+"Tamberías": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 617
+},
+"Puente Los Pioneros": {
+"h": 0.62,
+"v": 1.15,
+"peligro": 4,
+"agua_a_m": 4
+},
+"Hilario": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 789
+},
+"Colón": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 451
+},
+"La Isla": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 1051
+},
+"Calingasta": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 425
+},
+"Aforo Los Patos en Calingasta (11213)": {
+"h": 0.75,
+"v": 1.21,
+"peligro": 4,
+"agua_a_m": 7
+},
+"La Junta con el Castaño": {
+"h": 0.35,
+"v": 0.42,
+"peligro": 2,
+"agua_a_m": 58
+}
+}
+},
+"200": {
+"corrida": "v5_n035",
+"area_km2": 39.99,
+"area_30_km2": 28.73,
+"peligro_km2": {
+"H1": 10.25,
+"H2": 6.8,
+"H3": 5.84,
+"H4": 7.86,
+"H5": 8.72,
+"H6": 0.53
+},
+"q_salida": 196.4,
+"cultivos_ha": 28.3,
+"construido_ha": 0.3,
+"observaciones": [
+{
+"id": "barreal_san_martin",
+"nombre": "Barreal: calle San Martín oeste, parador del río",
+"agua_a_m": 14,
+"h_cerca_m": 0.81,
+"cumple": true
+},
+{
+"id": "barreal_matadero",
+"nombre": "Barreal: defensa del Matadero municipal",
+"agua_a_m": 32,
+"h_cerca_m": 0.5,
+"cumple": true
+},
+{
+"id": "tamberias_costanera",
+"nombre": "Tamberías: costanera",
+"agua_a_m": 310,
+"h_cerca_m": 0.0,
+"cumple": false
+},
+{
+"id": "pioneros",
+"nombre": "Puente Los Pioneros (pasarela)",
+"agua_a_m": 4,
+"h_cerca_m": 0.97,
+"cumple": true
+},
+{
+"id": "rp400",
+"nombre": "RP 400 (acceso a Las Hornillas)",
+"agua_a_m": 0,
+"h_cerca_m": 2.58,
+"cumple": true
+}
+],
+"hitos": {
+"Campamento Sombreros (El Pachón)": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 98
+},
+"Río Blanco en Sombreros (junta del río de los Sombreros)": {
+"h": 1.36,
+"v": 2.03,
+"peligro": 5,
+"agua_a_m": 11
+},
+"Junta Blanco – Los Patos (Casa Amarilla)": {
+"h": 1.55,
+"v": 1.86,
+"peligro": 5,
+"agua_a_m": 11
+},
+"Aforo Blanco en El Horcajo (11201)": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 1421
+},
+"Aforo Los Patos en Álvarez Condarco (11205)": {
+"h": 1.87,
+"v": 1.66,
+"peligro": 5,
+"agua_a_m": 14
+},
+"Aforo Los Patos en La Plateada (11206)": {
+"h": 1.81,
+"v": 2.62,
+"peligro": 6,
+"agua_a_m": 4
+},
+"Puente RP 400 sobre Los Patos": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 750
+},
+"Las Juntas": {
+"h": 1.19,
+"v": 1.91,
+"peligro": 5,
+"agua_a_m": 24
+},
+"Las Hornillas": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 2624
+},
+"Villa Pituil": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 1891
+},
+"Barreal": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 965
+},
+"Sorocayense": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 721
+},
+"Tamberías": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 608
+},
+"Puente Los Pioneros": {
+"h": 0.8,
+"v": 1.45,
+"peligro": 5,
+"agua_a_m": 4
+},
+"Hilario": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 775
+},
+"Colón": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 427
+},
+"La Isla": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 1046
+},
+"Calingasta": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 425
+},
+"Aforo Los Patos en Calingasta (11213)": {
+"h": 1.01,
+"v": 1.42,
+"peligro": 5,
+"agua_a_m": 7
+},
+"La Junta con el Castaño": {
+"h": 0.44,
+"v": 0.55,
+"peligro": 2,
+"agua_a_m": 58
+}
+}
+},
+"250": {
+"corrida": "q250_v5",
+"area_km2": 42.03,
+"area_30_km2": 30.51,
+"peligro_km2": {
+"H1": 10.52,
+"H2": 5.68,
+"H3": 5.32,
+"H4": 7.7,
+"H5": 12.14,
+"H6": 0.66
+},
+"q_salida": 244.8,
+"cultivos_ha": 31.7,
+"construido_ha": 0.3,
+"observaciones": [
+{
+"id": "barreal_san_martin",
+"nombre": "Barreal: calle San Martín oeste, parador del río",
+"agua_a_m": 14,
+"h_cerca_m": 0.89,
+"cumple": true
+},
+{
+"id": "barreal_matadero",
+"nombre": "Barreal: defensa del Matadero municipal",
+"agua_a_m": 32,
+"h_cerca_m": 0.58,
+"cumple": true
+},
+{
+"id": "tamberias_costanera",
+"nombre": "Tamberías: costanera",
+"agua_a_m": 310,
+"h_cerca_m": 0.0,
+"cumple": false
+},
+{
+"id": "pioneros",
+"nombre": "Puente Los Pioneros (pasarela)",
+"agua_a_m": 4,
+"h_cerca_m": 1.07,
+"cumple": true
+},
+{
+"id": "rp400",
+"nombre": "RP 400 (acceso a Las Hornillas)",
+"agua_a_m": 0,
+"h_cerca_m": 2.61,
+"cumple": true
+}
+],
+"hitos": {
+"Campamento Sombreros (El Pachón)": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 91
+},
+"Río Blanco en Sombreros (junta del río de los Sombreros)": {
+"h": 1.54,
+"v": 2.29,
+"peligro": 5,
+"agua_a_m": 11
+},
+"Junta Blanco – Los Patos (Casa Amarilla)": {
+"h": 1.68,
+"v": 1.98,
+"peligro": 5,
+"agua_a_m": 11
+},
+"Aforo Blanco en El Horcajo (11201)": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 1421
+},
+"Aforo Los Patos en Álvarez Condarco (11205)": {
+"h": 1.86,
+"v": 1.99,
+"peligro": 5,
+"agua_a_m": 14
+},
+"Aforo Los Patos en La Plateada (11206)": {
+"h": 2.01,
+"v": 2.76,
+"peligro": 6,
+"agua_a_m": 4
+},
+"Puente RP 400 sobre Los Patos": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 750
+},
+"Las Juntas": {
+"h": 1.33,
+"v": 2.11,
+"peligro": 5,
+"agua_a_m": 24
+},
+"Las Hornillas": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 2624
+},
+"Villa Pituil": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 1889
+},
+"Barreal": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 965
+},
+"Sorocayense": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 696
+},
+"Tamberías": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 603
+},
+"Puente Los Pioneros": {
+"h": 0.9,
+"v": 1.61,
+"peligro": 5,
+"agua_a_m": 4
+},
+"Hilario": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 770
+},
+"Colón": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 427
+},
+"La Isla": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 1046
+},
+"Calingasta": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 425
+},
+"Aforo Los Patos en Calingasta (11213)": {
+"h": 1.18,
+"v": 1.52,
+"peligro": 5,
+"agua_a_m": 7
+},
+"La Junta con el Castaño": {
+"h": 0.49,
+"v": 0.62,
+"peligro": 3,
+"agua_a_m": 58
+}
+}
+},
+"300": {
+"corrida": "q300_v5",
+"area_km2": 43.86,
+"area_30_km2": 31.84,
+"peligro_km2": {
+"H1": 11.09,
+"H2": 4.93,
+"H3": 4.84,
+"H4": 7.27,
+"H5": 14.87,
+"H6": 0.87
+},
+"q_salida": 291.1,
+"cultivos_ha": 34.9,
+"construido_ha": 0.3,
+"observaciones": [
+{
+"id": "barreal_san_martin",
+"nombre": "Barreal: calle San Martín oeste, parador del río",
+"agua_a_m": 14,
+"h_cerca_m": 0.97,
+"cumple": true
+},
+{
+"id": "barreal_matadero",
+"nombre": "Barreal: defensa del Matadero municipal",
+"agua_a_m": 32,
+"h_cerca_m": 0.65,
+"cumple": true
+},
+{
+"id": "tamberias_costanera",
+"nombre": "Tamberías: costanera",
+"agua_a_m": 310,
+"h_cerca_m": 0.0,
+"cumple": false
+},
+{
+"id": "pioneros",
+"nombre": "Puente Los Pioneros (pasarela)",
+"agua_a_m": 4,
+"h_cerca_m": 1.16,
+"cumple": true
+},
+{
+"id": "rp400",
+"nombre": "RP 400 (acceso a Las Hornillas)",
+"agua_a_m": 0,
+"h_cerca_m": 2.34,
+"cumple": true
+}
+],
+"hitos": {
+"Campamento Sombreros (El Pachón)": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 91
+},
+"Río Blanco en Sombreros (junta del río de los Sombreros)": {
+"h": 1.68,
+"v": 2.41,
+"peligro": 6,
+"agua_a_m": 11
+},
+"Junta Blanco – Los Patos (Casa Amarilla)": {
+"h": 1.78,
+"v": 2.11,
+"peligro": 5,
+"agua_a_m": 11
+},
+"Aforo Blanco en El Horcajo (11201)": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 1421
+},
+"Aforo Los Patos en Álvarez Condarco (11205)": {
+"h": 1.86,
+"v": 1.94,
+"peligro": 5,
+"agua_a_m": 14
+},
+"Aforo Los Patos en La Plateada (11206)": {
+"h": 2.18,
+"v": 2.94,
+"peligro": 6,
+"agua_a_m": 4
+},
+"Puente RP 400 sobre Los Patos": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 750
+},
+"Las Juntas": {
+"h": 1.46,
+"v": 2.23,
+"peligro": 5,
+"agua_a_m": 24
+},
+"Las Hornillas": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 2623
+},
+"Villa Pituil": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 1889
+},
+"Barreal": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 961
+},
+"Sorocayense": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 696
+},
+"Tamberías": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 603
+},
+"Puente Los Pioneros": {
+"h": 0.99,
+"v": 1.77,
+"peligro": 5,
+"agua_a_m": 4
+},
+"Hilario": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 770
+},
+"Colón": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 415
+},
+"La Isla": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 885
+},
+"Calingasta": {
+"h": 0.0,
+"v": 0.0,
+"peligro": 0,
+"agua_a_m": 425
+},
+"Aforo Los Patos en Calingasta (11213)": {
+"h": 1.29,
+"v": 1.61,
+"peligro": 5,
+"agua_a_m": 7
+},
+"La Junta con el Castaño": {
+"h": 0.54,
+"v": 0.69,
+"peligro": 3,
+"agua_a_m": 53
+}
+}
+}
+},
+"zonas": {
+"barreal": {
+"nombre": "Barreal",
+"pk": [
+33.0,
+50.0
+],
+"125": {
+"calles_km": 1.13,
+"calles_30_km": 0.34,
+"vias": [
+[
+"(sin nombre: calle/camino)",
+625
+],
+[
+"RP406",
+305
+],
+[
+"(sin nombre: calle)",
+140
+],
+[
+"San Martín",
+30
+]
+],
+"edificios_50m": 7,
+"edificios_mojados": 0,
+"cultivos_ha": 6.0,
+"agua_km2": 7.95,
+"agua_30_km2": 3.14
+},
+"200": {
+"calles_km": 1.28,
+"calles_30_km": 0.37,
+"vias": [
+[
+"(sin nombre: calle/camino)",
+740
+],
+[
+"RP406",
+305
+],
+[
+"(sin nombre: calle)",
+140
+],
+[
+"Libertad",
+40
+],
+[
+"San Martín",
+30
+]
+],
+"edificios_50m": 9,
+"edificios_mojados": 0,
+"cultivos_ha": 8.7,
+"agua_km2": 9.7,
+"agua_30_km2": 3.82
+},
+"250": {
+"calles_km": 1.42,
+"calles_30_km": 0.37,
+"vias": [
+[
+"(sin nombre: calle/camino)",
+805
+],
+[
+"RP406",
+305
+],
+[
+"(sin nombre: calle)",
+140
+],
+[
+"Libertad",
+70
+],
+[
+"Echeverría",
+35
+],
+[
+"San Martín",
+30
+],
+[
+"Ruta Provincial 406",
+30
+]
+],
+"edificios_50m": 9,
+"edificios_mojados": 0,
+"cultivos_ha": 9.8,
+"agua_km2": 10.71,
+"agua_30_km2": 4.24
+},
+"300": {
+"calles_km": 1.48,
+"calles_30_km": 0.39,
+"vias": [
+[
+"(sin nombre: calle/camino)",
+825
+],
+[
+"RP406",
+305
+],
+[
+"(sin nombre: calle)",
+140
+],
+[
+"Libertad",
+85
+],
+[
+"Ruta Provincial 406",
+60
+],
+[
+"Echeverría",
+35
+],
+[
+"San Martín",
+30
+]
+],
+"edificios_50m": 9,
+"edificios_mojados": 0,
+"cultivos_ha": 10.6,
+"agua_km2": 11.61,
+"agua_30_km2": 4.66
+},
+"bbox": [
+-31.6854,
+-69.52028,
+-31.54163,
+-69.44082
+]
+},
+"tamberias": {
+"nombre": "Tamberías y Los Pioneros",
+"pk": [
+56.0,
+68.0
+],
+"125": {
+"calles_km": 0.57,
+"calles_30_km": 0.48,
+"vias": [
+[
+"Maipú",
+480
+],
+[
+"Ruta Nacional 149",
+60
+],
+[
+"Puente Los Pioneros",
+35
+]
+],
+"edificios_50m": 0,
+"edificios_mojados": 0,
+"cultivos_ha": 0.1,
+"agua_km2": 3.73,
+"agua_30_km2": 2.55
+},
+"200": {
+"calles_km": 0.6,
+"calles_30_km": 0.52,
+"vias": [
+[
+"Maipú",
+495
+],
+[
+"Ruta Nacional 149",
+75
+],
+[
+"Puente Los Pioneros",
+35
+]
+],
+"edificios_50m": 0,
+"edificios_mojados": 0,
+"cultivos_ha": 0.1,
+"agua_km2": 4.05,
+"agua_30_km2": 3.02
+},
+"250": {
+"calles_km": 0.62,
+"calles_30_km": 0.53,
+"vias": [
+[
+"Maipú",
+495
+],
+[
+"Ruta Nacional 149",
+90
+],
+[
+"Puente Los Pioneros",
+35
+]
+],
+"edificios_50m": 0,
+"edificios_mojados": 0,
+"cultivos_ha": 0.1,
+"agua_km2": 4.24,
+"agua_30_km2": 3.23
+},
+"300": {
+"calles_km": 0.65,
+"calles_30_km": 0.55,
+"vias": [
+[
+"Maipú",
+495
+],
+[
+"Ruta Nacional 149",
+120
+],
+[
+"Puente Los Pioneros",
+35
+]
+],
+"edificios_50m": 0,
+"edificios_mojados": 0,
+"cultivos_ha": 0.1,
+"agua_km2": 4.4,
+"agua_30_km2": 3.37
+},
+"bbox": [
+-31.50945,
+-69.43451,
+-31.40108,
+-69.39805
+]
+},
+"calingasta": {
+"nombre": "Calingasta",
+"pk": [
+68.0,
+90.0
+],
+"125": {
+"calles_km": 0.55,
+"calles_30_km": 0.51,
+"vias": [
+[
+"(sin nombre: calle/camino)",
+320
+],
+[
+"Avenida Argentina",
+230
+]
+],
+"edificios_50m": 4,
+"edificios_mojados": 1,
+"cultivos_ha": 16.2,
+"agua_km2": 7.1,
+"agua_30_km2": 5.04
+},
+"200": {
+"calles_km": 0.55,
+"calles_30_km": 0.55,
+"vias": [
+[
+"(sin nombre: calle/camino)",
+320
+],
+[
+"Avenida Argentina",
+230
+]
+],
+"edificios_50m": 4,
+"edificios_mojados": 1,
+"cultivos_ha": 18.9,
+"agua_km2": 7.58,
+"agua_30_km2": 6.22
+},
+"250": {
+"calles_km": 0.55,
+"calles_30_km": 0.55,
+"vias": [
+[
+"(sin nombre: calle/camino)",
+320
+],
+[
+"Avenida Argentina",
+230
+]
+],
+"edificios_50m": 4,
+"edificios_mojados": 1,
+"cultivos_ha": 21.3,
+"agua_km2": 7.87,
+"agua_30_km2": 6.69
+},
+"300": {
+"calles_km": 0.55,
+"calles_30_km": 0.55,
+"vias": [
+[
+"(sin nombre: calle/camino)",
+320
+],
+[
+"Avenida Argentina",
+230
+]
+],
+"edificios_50m": 4,
+"edificios_mojados": 1,
+"cultivos_ha": 23.6,
+"agua_km2": 8.1,
+"agua_30_km2": 6.97
+},
+"bbox": [
+-31.41256,
+-69.44258,
+-31.25582,
+-69.38499
+]
+}
+},
+"camino": {
+"125": {
+"km_agua": 19.3,
+"km_30": 12.5,
+"tramos": [],
+"fuente": "muestreo del visor cada 5 m"
+},
+"200": {
+"km_agua": 34.4,
+"km_30": 27.8,
+"tramos": [
+{
+"km_ini": -9.14,
+"km_fin": -8.68,
+"h_max": 1.11,
+"peligro": 5
+},
+{
+"km_ini": -7.37,
+"km_fin": -6.98,
+"h_max": 1.96,
+"peligro": 6
+},
+{
+"km_ini": -5.64,
+"km_fin": -5.32,
+"h_max": 1.81,
+"peligro": 5
+},
+{
+"km_ini": -5.13,
+"km_fin": -4.56,
+"h_max": 2.09,
+"peligro": 5
+},
+{
+"km_ini": -4.38,
+"km_fin": -4.28,
+"h_max": 0.89,
+"peligro": 3
+},
+{
+"km_ini": -0.09,
+"km_fin": 0.05,
+"h_max": 1.19,
+"peligro": 5
+},
+{
+"km_ini": 9.13,
+"km_fin": 9.57,
+"h_max": 2.05,
+"peligro": 5
+},
+{
+"km_ini": 11.32,
+"km_fin": 11.62,
+"h_max": 0.98,
+"peligro": 5
+},
+{
+"km_ini": 14.45,
+"km_fin": 14.99,
+"h_max": 1.97,
+"peligro": 5
+},
+{
+"km_ini": 17.06,
+"km_fin": 17.18,
+"h_max": 0.09,
+"peligro": 1
+},
+{
+"km_ini": 17.72,
+"km_fin": 18.32,
+"h_max": 1.02,
+"peligro": 5
+},
+{
+"km_ini": 18.52,
+"km_fin": 18.98,
+"h_max": 1.85,
+"peligro": 5
+},
+{
+"km_ini": 20.05,
+"km_fin": 20.22,
+"h_max": 0.69,
+"peligro": 3
+},
+{
+"km_ini": 21.33,
+"km_fin": 23.11,
+"h_max": 1.44,
+"peligro": 5
+},
+{
+"km_ini": 23.71,
+"km_fin": 24.05,
+"h_max": 0.99,
+"peligro": 5
+},
+{
+"km_ini": 24.72,
+"km_fin": 24.83,
+"h_max": 0.24,
+"peligro": 5
+},
+{
+"km_ini": 25.28,
+"km_fin": 31.31,
+"h_max": 6.79,
+"peligro": 6
+},
+{
+"km_ini": 31.91,
+"km_fin": 32.1,
+"h_max": 1.12,
+"peligro": 4
+},
+{
+"km_ini": 32.25,
+"km_fin": 33.03,
+"h_max": 2.35,
+"peligro": 5
+},
+{
+"km_ini": 33.1,
+"km_fin": 35.33,
+"h_max": 1.9,
+"peligro": 5
+},
+{
+"km_ini": 35.47,
+"km_fin": 37.03,
+"h_max": 1.56,
+"peligro": 5
+},
+{
+"km_ini": 37.11,
+"km_fin": 37.78,
+"h_max": 2.02,
+"peligro": 5
+},
+{
+"km_ini": 38.51,
+"km_fin": 40.18,
+"h_max": 2.72,
+"peligro": 5
+},
+{
+"km_ini": 40.59,
+"km_fin": 40.7,
+"h_max": 0.89,
+"peligro": 4
+},
+{
+"km_ini": 40.93,
+"km_fin": 41.26,
+"h_max": 1.4,
+"peligro": 5
+},
+{
+"km_ini": 41.48,
+"km_fin": 41.98,
+"h_max": 2.02,
+"peligro": 5
+},
+{
+"km_ini": 42.22,
+"km_fin": 42.66,
+"h_max": 1.7,
+"peligro": 6
+},
+{
+"km_ini": 42.84,
+"km_fin": 42.94,
+"h_max": 1.62,
+"peligro": 4
+},
+{
+"km_ini": 43.65,
+"km_fin": 43.93,
+"h_max": 1.23,
+"peligro": 5
+},
+{
+"km_ini": 44.73,
+"km_fin": 45.09,
+"h_max": 2.82,
+"peligro": 5
+},
+{
+"km_ini": 45.33,
+"km_fin": 45.85,
+"h_max": 3.2,
+"peligro": 5
+},
+{
+"km_ini": 46.08,
+"km_fin": 47.15,
+"h_max": 1.32,
+"peligro": 5
+},
+{
+"km_ini": 47.81,
+"km_fin": 48.44,
+"h_max": 2.49,
+"peligro": 5
+},
+{
+"km_ini": 49.05,
+"km_fin": 49.72,
+"h_max": 3.39,
+"peligro": 5
+},
+{
+"km_ini": 50.29,
+"km_fin": 50.67,
+"h_max": 1.17,
+"peligro": 5
+},
+{
+"km_ini": 51.12,
+"km_fin": 52.04,
+"h_max": 1.1,
+"peligro": 5
+},
+{
+"km_ini": 52.17,
+"km_fin": 53.1,
+"h_max": 1.96,
+"peligro": 5
+},
+{
+"km_ini": 53.18,
+"km_fin": 53.57,
+"h_max": 0.99,
+"peligro": 5
+},
+{
+"km_ini": 54.34,
+"km_fin": 54.67,
+"h_max": 1.45,
+"peligro": 5
+},
+{
+"km_ini": 56.21,
+"km_fin": 56.72,
+"h_max": 1.16,
+"peligro": 5
+},
+{
+"km_ini": 57.45,
+"km_fin": 57.67,
+"h_max": 1.24,
+"peligro": 5
+},
+{
+"km_ini": 58.06,
+"km_fin": 58.25,
+"h_max": 1.2,
+"peligro": 5
+},
+{
+"km_ini": 59.43,
+"km_fin": 59.85,
+"h_max": 1.36,
+"peligro": 5
+},
+{
+"km_ini": 60.01,
+"km_fin": 60.7,
+"h_max": 1.6,
+"peligro": 5
+},
+{
+"km_ini": 60.91,
+"km_fin": 61.47,
+"h_max": 2.25,
+"peligro": 5
+},
+{
+"km_ini": 61.67,
+"km_fin": 62.44,
+"h_max": 1.69,
+"peligro": 5
+},
+{
+"km_ini": 64.7,
+"km_fin": 64.88,
+"h_max": 1.09,
+"peligro": 5
+},
+{
+"km_ini": 64.97,
+"km_fin": 65.4,
+"h_max": 0.93,
+"peligro": 5
+},
+{
+"km_ini": 66.32,
+"km_fin": 66.63,
+"h_max": 1.1,
+"peligro": 4
+},
+{
+"km_ini": 68.85,
+"km_fin": 69.02,
+"h_max": 1.22,
+"peligro": 5
+},
+{
+"km_ini": 69.09,
+"km_fin": 69.23,
+"h_max": 1.22,
+"peligro": 4
+},
+{
+"km_ini": 70.15,
+"km_fin": 70.83,
+"h_max": 2.71,
+"peligro": 5
+}
+],
+"fuente": "láminas LPA02 (CAMINO/invasiones.json)"
+},
+"250": {
+"km_agua": 35.1,
+"km_30": 28.9,
+"tramos": [
+{
+"km_ini": -9.14,
+"km_fin": -8.57,
+"h_max": 1.2,
+"peligro": 5
+},
+{
+"km_ini": -7.37,
+"km_fin": -6.98,
+"h_max": 2.17,
+"peligro": 6
+},
+{
+"km_ini": -5.64,
+"km_fin": -5.32,
+"h_max": 1.94,
+"peligro": 5
+},
+{
+"km_ini": -5.13,
+"km_fin": -4.56,
+"h_max": 2.31,
+"peligro": 6
+},
+{
+"km_ini": -4.39,
+"km_fin": -4.28,
+"h_max": 1.1,
+"peligro": 4
+},
+{
+"km_ini": -0.09,
+"km_fin": 0.05,
+"h_max": 1.34,
+"peligro": 5
+},
+{
+"km_ini": 9.13,
+"km_fin": 9.57,
+"h_max": 2.05,
+"peligro": 5
+},
+{
+"km_ini": 11.3,
+"km_fin": 11.62,
+"h_max": 1.08,
+"peligro": 5
+},
+{
+"km_ini": 14.41,
+"km_fin": 14.99,
+"h_max": 2.14,
+"peligro": 5
+},
+{
+"km_ini": 17.06,
+"km_fin": 17.18,
+"h_max": 0.1,
+"peligro": 1
+},
+{
+"km_ini": 17.72,
+"km_fin": 18.32,
+"h_max": 1.2,
+"peligro": 5
+},
+{
+"km_ini": 18.5,
+"km_fin": 18.98,
+"h_max": 2.04,
+"peligro": 5
+},
+{
+"km_ini": 20.05,
+"km_fin": 20.23,
+"h_max": 0.82,
+"peligro": 4
+},
+{
+"km_ini": 21.31,
+"km_fin": 23.11,
+"h_max": 1.63,
+"peligro": 5
+},
+{
+"km_ini": 23.71,
+"km_fin": 24.05,
+"h_max": 1.17,
+"peligro": 6
+},
+{
+"km_ini": 24.7,
+"km_fin": 24.83,
+"h_max": 0.31,
+"peligro": 5
+},
+{
+"km_ini": 25.28,
+"km_fin": 31.33,
+"h_max": 6.97,
+"peligro": 6
+},
+{
+"km_ini": 31.92,
+"km_fin": 32.1,
+"h_max": 1.15,
+"peligro": 5
+},
+{
+"km_ini": 32.25,
+"km_fin": 35.33,
+"h_max": 2.44,
+"peligro": 5
+},
+{
+"km_ini": 35.47,
+"km_fin": 37.03,
+"h_max": 1.7,
+"peligro": 5
+},
+{
+"km_ini": 37.11,
+"km_fin": 37.87,
+"h_max": 2.16,
+"peligro": 5
+},
+{
+"km_ini": 38.51,
+"km_fin": 40.18,
+"h_max": 2.89,
+"peligro": 5
+},
+{
+"km_ini": 40.59,
+"km_fin": 40.7,
+"h_max": 1.08,
+"peligro": 5
+},
+{
+"km_ini": 40.93,
+"km_fin": 41.26,
+"h_max": 1.56,
+"peligro": 5
+},
+{
+"km_ini": 41.48,
+"km_fin": 41.98,
+"h_max": 2.02,
+"peligro": 5
+},
+{
+"km_ini": 42.22,
+"km_fin": 42.66,
+"h_max": 1.81,
+"peligro": 6
+},
+{
+"km_ini": 42.84,
+"km_fin": 42.94,
+"h_max": 1.71,
+"peligro": 4
+},
+{
+"km_ini": 43.15,
+"km_fin": 43.24,
+"h_max": 0.34,
+"peligro": 2
+},
+{
+"km_ini": 43.65,
+"km_fin": 43.93,
+"h_max": 1.33,
+"peligro": 5
+},
+{
+"km_ini": 44.73,
+"km_fin": 45.13,
+"h_max": 2.86,
+"peligro": 5
+},
+{
+"km_ini": 45.33,
+"km_fin": 45.85,
+"h_max": 3.18,
+"peligro": 5
+},
+{
+"km_ini": 46.08,
+"km_fin": 47.15,
+"h_max": 1.44,
+"peligro": 5
+},
+{
+"km_ini": 47.81,
+"km_fin": 48.44,
+"h_max": 2.54,
+"peligro": 6
+},
+{
+"km_ini": 49.05,
+"km_fin": 49.72,
+"h_max": 3.48,
+"peligro": 5
+},
+{
+"km_ini": 50.29,
+"km_fin": 50.67,
+"h_max": 1.24,
+"peligro": 6
+},
+{
+"km_ini": 51.1,
+"km_fin": 51.95,
+"h_max": 1.24,
+"peligro": 5
+},
+{
+"km_ini": 52.14,
+"km_fin": 53.1,
+"h_max": 2.15,
+"peligro": 5
+},
+{
+"km_ini": 53.18,
+"km_fin": 53.57,
+"h_max": 1.1,
+"peligro": 5
+},
+{
+"km_ini": 54.34,
+"km_fin": 54.72,
+"h_max": 1.59,
+"peligro": 5
+},
+{
+"km_ini": 56.2,
+"km_fin": 56.72,
+"h_max": 1.32,
+"peligro": 5
+},
+{
+"km_ini": 57.41,
+"km_fin": 57.67,
+"h_max": 1.39,
+"peligro": 5
+},
+{
+"km_ini": 58.06,
+"km_fin": 58.25,
+"h_max": 1.31,
+"peligro": 5
+},
+{
+"km_ini": 59.4,
+"km_fin": 59.85,
+"h_max": 1.44,
+"peligro": 5
+},
+{
+"km_ini": 59.99,
+"km_fin": 60.7,
+"h_max": 1.75,
+"peligro": 5
+},
+{
+"km_ini": 60.91,
+"km_fin": 61.52,
+"h_max": 2.2,
+"peligro": 5
+},
+{
+"km_ini": 61.67,
+"km_fin": 62.44,
+"h_max": 1.83,
+"peligro": 5
+},
+{
+"km_ini": 64.7,
+"km_fin": 64.88,
+"h_max": 1.27,
+"peligro": 5
+},
+{
+"km_ini": 64.97,
+"km_fin": 65.4,
+"h_max": 1.03,
+"peligro": 5
+},
+{
+"km_ini": 66.32,
+"km_fin": 66.63,
+"h_max": 1.21,
+"peligro": 5
+},
+{
+"km_ini": 67.76,
+"km_fin": 67.87,
+"h_max": 1.1,
+"peligro": 3
+},
+{
+"km_ini": 68.87,
+"km_fin": 69.23,
+"h_max": 1.36,
+"peligro": 5
+},
+{
+"km_ini": 70.15,
+"km_fin": 70.83,
+"h_max": 2.9,
+"peligro": 6
+}
+],
+"fuente": "láminas LPA02 (CAMINO/invasiones.json)"
+},
+"300": {
+"km_agua": 35.9,
+"km_30": 29.6,
+"tramos": [
+{
+"km_ini": -9.16,
+"km_fin": -8.57,
+"h_max": 1.27,
+"peligro": 5
+},
+{
+"km_ini": -7.37,
+"km_fin": -6.98,
+"h_max": 2.34,
+"peligro": 6
+},
+{
+"km_ini": -5.64,
+"km_fin": -5.32,
+"h_max": 2.07,
+"peligro": 6
+},
+{
+"km_ini": -5.13,
+"km_fin": -4.54,
+"h_max": 2.48,
+"peligro": 6
+},
+{
+"km_ini": -4.39,
+"km_fin": -4.28,
+"h_max": 1.29,
+"peligro": 4
+},
+{
+"km_ini": -0.09,
+"km_fin": 0.07,
+"h_max": 1.47,
+"peligro": 5
+},
+{
+"km_ini": 9.13,
+"km_fin": 9.57,
+"h_max": 2.22,
+"peligro": 6
+},
+{
+"km_ini": 11.3,
+"km_fin": 11.62,
+"h_max": 1.17,
+"peligro": 5
+},
+{
+"km_ini": 14.41,
+"km_fin": 14.99,
+"h_max": 2.28,
+"peligro": 6
+},
+{
+"km_ini": 17.72,
+"km_fin": 18.33,
+"h_max": 1.36,
+"peligro": 5
+},
+{
+"km_ini": 18.5,
+"km_fin": 19.01,
+"h_max": 2.2,
+"peligro": 5
+},
+{
+"km_ini": 20.04,
+"km_fin": 20.22,
+"h_max": 0.91,
+"peligro": 4
+},
+{
+"km_ini": 20.36,
+"km_fin": 20.47,
+"h_max": 0.15,
+"peligro": 1
+},
+{
+"km_ini": 21.27,
+"km_fin": 23.11,
+"h_max": 1.76,
+"peligro": 6
+},
+{
+"km_ini": 23.71,
+"km_fin": 24.05,
+"h_max": 1.37,
+"peligro": 6
+},
+{
+"km_ini": 24.7,
+"km_fin": 24.83,
+"h_max": 0.3,
+"peligro": 5
+},
+{
+"km_ini": 25.28,
+"km_fin": 31.33,
+"h_max": 7.1,
+"peligro": 6
+},
+{
+"km_ini": 31.92,
+"km_fin": 32.08,
+"h_max": 1.22,
+"peligro": 5
+},
+{
+"km_ini": 32.25,
+"km_fin": 35.33,
+"h_max": 2.53,
+"peligro": 5
+},
+{
+"km_ini": 35.47,
+"km_fin": 37.03,
+"h_max": 1.85,
+"peligro": 5
+},
+{
+"km_ini": 37.11,
+"km_fin": 37.88,
+"h_max": 2.32,
+"peligro": 5
+},
+{
+"km_ini": 38.51,
+"km_fin": 38.99,
+"h_max": 3.04,
+"peligro": 5
+},
+{
+"km_ini": 39.08,
+"km_fin": 40.18,
+"h_max": 2.66,
+"peligro": 5
+},
+{
+"km_ini": 40.59,
+"km_fin": 40.75,
+"h_max": 1.26,
+"peligro": 5
+},
+{
+"km_ini": 40.93,
+"km_fin": 41.26,
+"h_max": 1.71,
+"peligro": 5
+},
+{
+"km_ini": 41.47,
+"km_fin": 41.98,
+"h_max": 2.12,
+"peligro": 5
+},
+{
+"km_ini": 42.21,
+"km_fin": 42.66,
+"h_max": 1.91,
+"peligro": 6
+},
+{
+"km_ini": 42.84,
+"km_fin": 42.94,
+"h_max": 1.84,
+"peligro": 5
+},
+{
+"km_ini": 43.15,
+"km_fin": 43.24,
+"h_max": 0.48,
+"peligro": 2
+},
+{
+"km_ini": 43.65,
+"km_fin": 43.93,
+"h_max": 1.43,
+"peligro": 5
+},
+{
+"km_ini": 44.75,
+"km_fin": 45.19,
+"h_max": 2.97,
+"peligro": 5
+},
+{
+"km_ini": 45.33,
+"km_fin": 45.88,
+"h_max": 3.18,
+"peligro": 5
+},
+{
+"km_ini": 46.04,
+"km_fin": 47.15,
+"h_max": 1.54,
+"peligro": 5
+},
+{
+"km_ini": 47.81,
+"km_fin": 48.44,
+"h_max": 2.65,
+"peligro": 6
+},
+{
+"km_ini": 49.05,
+"km_fin": 49.72,
+"h_max": 3.42,
+"peligro": 5
+},
+{
+"km_ini": 50.24,
+"km_fin": 50.67,
+"h_max": 1.34,
+"peligro": 6
+},
+{
+"km_ini": 51.07,
+"km_fin": 52.04,
+"h_max": 1.35,
+"peligro": 5
+},
+{
+"km_ini": 52.14,
+"km_fin": 53.1,
+"h_max": 2.32,
+"peligro": 5
+},
+{
+"km_ini": 53.18,
+"km_fin": 53.57,
+"h_max": 1.2,
+"peligro": 5
+},
+{
+"km_ini": 54.34,
+"km_fin": 54.72,
+"h_max": 1.71,
+"peligro": 5
+},
+{
+"km_ini": 56.2,
+"km_fin": 56.79,
+"h_max": 1.44,
+"peligro": 5
+},
+{
+"km_ini": 57.41,
+"km_fin": 57.67,
+"h_max": 1.52,
+"peligro": 5
+},
+{
+"km_ini": 58.06,
+"km_fin": 58.25,
+"h_max": 1.4,
+"peligro": 5
+},
+{
+"km_ini": 59.4,
+"km_fin": 59.85,
+"h_max": 1.65,
+"peligro": 5
+},
+{
+"km_ini": 59.99,
+"km_fin": 60.7,
+"h_max": 1.89,
+"peligro": 5
+},
+{
+"km_ini": 60.91,
+"km_fin": 61.52,
+"h_max": 2.31,
+"peligro": 5
+},
+{
+"km_ini": 61.65,
+"km_fin": 62.44,
+"h_max": 1.94,
+"peligro": 5
+},
+{
+"km_ini": 64.7,
+"km_fin": 65.4,
+"h_max": 1.41,
+"peligro": 5
+},
+{
+"km_ini": 66.32,
+"km_fin": 66.63,
+"h_max": 1.29,
+"peligro": 5
+},
+{
+"km_ini": 67.76,
+"km_fin": 67.87,
+"h_max": 1.18,
+"peligro": 3
+},
+{
+"km_ini": 68.85,
+"km_fin": 69.02,
+"h_max": 1.44,
+"peligro": 5
+},
+{
+"km_ini": 69.09,
+"km_fin": 69.23,
+"h_max": 1.5,
+"peligro": 4
+},
+{
+"km_ini": 70.15,
+"km_fin": 70.83,
+"h_max": 3.12,
+"peligro": 6
+}
+],
+"fuente": "láminas LPA02 (CAMINO/invasiones.json)"
+},
+"bbox": [
+-31.9065,
+-70.31709,
+-31.528,
+-69.62576
+]
+},
+"llegada_200_h": {
+"Sombreros": 6,
+"Junta": 15,
+"Las Juntas": 16,
+"Barreal": 20,
+"Tamberías": 24,
+"Calingasta": 26,
+"La Junta": 28
+},
+"hecras_200": {
+"area_km2": 40.8,
+"iber_km2": 40.0,
+"jaccard": 0.69,
+"solo_iber_km2": 7.0,
+"solo_hecras_km2": 7.8,
+"dh_mediana_m": 0.05,
+"dh_p10_p90_m": [
+-0.22,
+0.23
+],
+"hitos": {
+"Campamento Sombreros (El Pachón)": {
+"h": 0.0,
+"iber": 0.0
+},
+"Río Blanco en Sombreros (junta del río de los Sombreros)": {
+"h": 1.67,
+"iber": 1.36
+},
+"Junta Blanco – Los Patos (Casa Amarilla)": {
+"h": 1.66,
+"iber": 1.55
+},
+"Aforo Blanco en El Horcajo (11201)": {
+"h": 0.0,
+"iber": 0.0
+},
+"Aforo Los Patos en Álvarez Condarco (11205)": {
+"h": 1.66,
+"iber": 1.87
+},
+"Aforo Los Patos en La Plateada (11206)": {
+"h": 1.83,
+"iber": 1.81
+},
+"Puente RP 400 sobre Los Patos": {
+"h": 0.0,
+"iber": 0.0
+},
+"Las Juntas": {
+"h": 1.52,
+"iber": 1.19
+},
+"Las Hornillas": {
+"h": 0.0,
+"iber": 0.0
+},
+"Villa Pituil": {
+"h": 0.0,
+"iber": 0.0
+},
+"Barreal": {
+"h": 0.0,
+"iber": 0.0
+},
+"Sorocayense": {
+"h": 0.0,
+"iber": 0.0
+},
+"Tamberías": {
+"h": 0.0,
+"iber": 0.0
+},
+"Puente Los Pioneros": {
+"h": 0.97,
+"iber": 0.8
+},
+"Hilario": {
+"h": 0.0,
+"iber": 0.0
+},
+"Colón": {
+"h": 0.0,
+"iber": 0.0
+},
+"La Isla": {
+"h": 0.0,
+"iber": 0.0
+},
+"Calingasta": {
+"h": 0.0,
+"iber": 0.0
+},
+"Aforo Los Patos en Calingasta (11213)": {
+"h": 1.04,
+"iber": 1.01
+},
+"La Junta con el Castaño": {
+"h": 0.43,
+"iber": 0.44
+}
+}
+},
+"satelite": {
+"serie": {
+"20241113": {
+"Blanco: Sombreros": [
+0.368,
+1.0
+],
+"Blanco: cañadón (camino a El Pachón)": [
+1.002,
+1.0
+],
+"Los Patos alto": [
+0.256,
+1.0
+],
+"Junta – Las Juntas": [
+0.4,
+1.0
+],
+"Las Juntas – Villa Pituil": [
+0.739,
+1.0
+],
+"Villa Pituil – Barreal": [
+0.479,
+1.0
+],
+"Barreal – Sorocayense": [
+0.521,
+1.0
+],
+"Sorocayense – Tamberías": [
+0.387,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+0.519,
+1.0
+],
+"La Isla – Calingasta": [
+0.725,
+1.0
+],
+"Calingasta – La Junta": [
+0.711,
+1.0
+]
+},
+"20251113": {
+"Blanco: Sombreros": [
+0.0,
+1.0
+],
+"Blanco: cañadón (camino a El Pachón)": [
+0.0,
+1.0
+],
+"Los Patos alto": [
+0.025,
+1.0
+],
+"Junta – Las Juntas": [
+0.147,
+1.0
+],
+"Las Juntas – Villa Pituil": [
+0.142,
+1.0
+],
+"Villa Pituil – Barreal": [
+0.001,
+1.0
+],
+"Barreal – Sorocayense": [
+0.001,
+1.0
+],
+"Sorocayense – Tamberías": [
+0.0,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+0.0,
+1.0
+],
+"La Isla – Calingasta": [
+0.015,
+1.0
+],
+"Calingasta – La Junta": [
+0.015,
+1.0
+]
+},
+"20251215": {
+"Blanco: Sombreros": [
+0.0,
+0.0
+],
+"Blanco: cañadón (camino a El Pachón)": [
+0.001,
+0.394
+],
+"Los Patos alto": [
+0.017,
+1.0
+],
+"Junta – Las Juntas": [
+0.095,
+1.0
+],
+"Las Juntas – Villa Pituil": [
+0.086,
+1.0
+],
+"Villa Pituil – Barreal": [
+0.02,
+1.0
+],
+"Barreal – Sorocayense": [
+0.017,
+1.0
+],
+"Sorocayense – Tamberías": [
+0.009,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+0.017,
+1.0
+],
+"La Isla – Calingasta": [
+0.131,
+0.999
+],
+"Calingasta – La Junta": [
+0.089,
+0.999
+]
+},
+"20260407": {
+"Blanco: Sombreros": [
+0.0,
+1.0
+],
+"Blanco: cañadón (camino a El Pachón)": [
+0.005,
+1.0
+],
+"Los Patos alto": [
+0.0,
+1.0
+],
+"Junta – Las Juntas": [
+0.096,
+1.0
+],
+"Las Juntas – Villa Pituil": [
+0.061,
+1.0
+],
+"Villa Pituil – Barreal": [
+0.0,
+1.0
+],
+"Barreal – Sorocayense": [
+0.001,
+1.0
+],
+"Sorocayense – Tamberías": [
+0.0,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+0.001,
+1.0
+],
+"La Isla – Calingasta": [
+0.031,
+1.0
+],
+"Calingasta – La Junta": [
+0.015,
+1.0
+]
+},
+"20260502": {
+"Blanco: Sombreros": [
+0.0,
+1.0
+],
+"Blanco: cañadón (camino a El Pachón)": [
+0.003,
+1.0
+],
+"Los Patos alto": [
+0.0,
+1.0
+],
+"Junta – Las Juntas": [
+0.01,
+1.0
+],
+"Las Juntas – Villa Pituil": [
+0.001,
+1.0
+],
+"Villa Pituil – Barreal": [
+0.0,
+1.0
+],
+"Barreal – Sorocayense": [
+0.0,
+1.0
+],
+"Sorocayense – Tamberías": [
+0.0,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+0.0,
+1.0
+],
+"La Isla – Calingasta": [
+0.002,
+1.0
+],
+"Calingasta – La Junta": [
+0.0,
+1.0
+]
+},
+"20260820": {
+"Blanco: Sombreros": [
+0.002,
+0.0
+],
+"Blanco: cañadón (camino a El Pachón)": [
+3.472,
+0.791
+],
+"Los Patos alto": [
+0.053,
+1.0
+],
+"Junta – Las Juntas": [
+0.227,
+1.0
+],
+"Las Juntas – Villa Pituil": [
+0.18,
+1.0
+],
+"Villa Pituil – Barreal": [
+0.019,
+1.0
+],
+"Barreal – Sorocayense": [
+0.016,
+1.0
+],
+"Sorocayense – Tamberías": [
+0.008,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+0.022,
+1.0
+],
+"La Isla – Calingasta": [
+0.096,
+1.0
+],
+"Calingasta – La Junta": [
+0.072,
+1.0
+]
+},
+"20260916": {
+"Blanco: Sombreros": [
+0.0,
+0.0
+],
+"Blanco: cañadón (camino a El Pachón)": [
+0.157,
+0.408
+],
+"Los Patos alto": [
+0.029,
+1.0
+],
+"Junta – Las Juntas": [
+0.135,
+1.0
+],
+"Las Juntas – Villa Pituil": [
+0.236,
+1.0
+],
+"Villa Pituil – Barreal": [
+0.008,
+1.0
+],
+"Barreal – Sorocayense": [
+0.005,
+1.0
+],
+"Sorocayense – Tamberías": [
+0.004,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+0.012,
+1.0
+],
+"La Isla – Calingasta": [
+0.052,
+0.999
+],
+"Calingasta – La Junta": [
+0.03,
+0.999
+]
+},
+"20261014": {
+"Blanco: Sombreros": [
+0.117,
+0.742
+],
+"Blanco: cañadón (camino a El Pachón)": [
+0.449,
+0.977
+],
+"Los Patos alto": [
+0.093,
+1.0
+],
+"Junta – Las Juntas": [
+0.312,
+0.996
+],
+"Las Juntas – Villa Pituil": [
+0.502,
+0.987
+],
+"Villa Pituil – Barreal": [
+0.093,
+0.987
+],
+"Barreal – Sorocayense": [
+0.072,
+0.999
+],
+"Sorocayense – Tamberías": [
+0.088,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+0.112,
+1.0
+],
+"La Isla – Calingasta": [
+0.196,
+1.0
+],
+"Calingasta – La Junta": [
+0.256,
+1.0
+]
+},
+"20261024": {
+"Blanco: Sombreros": [
+0.087,
+0.865
+],
+"Blanco: cañadón (camino a El Pachón)": [
+0.377,
+0.993
+],
+"Los Patos alto": [
+0.054,
+1.0
+],
+"Junta – Las Juntas": [
+0.161,
+0.714
+],
+"Las Juntas – Villa Pituil": [
+0.376,
+0.916
+],
+"Villa Pituil – Barreal": [
+0.154,
+1.0
+],
+"Barreal – Sorocayense": [
+0.07,
+1.0
+],
+"Sorocayense – Tamberías": [
+0.088,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+0.102,
+1.0
+],
+"La Isla – Calingasta": [
+0.395,
+1.0
+],
+"Calingasta – La Junta": [
+0.342,
+1.0
+]
+},
+"20261103": {
+"Blanco: Sombreros": [
+0.855,
+0.478
+],
+"Blanco: cañadón (camino a El Pachón)": [
+1.102,
+0.845
+],
+"Los Patos alto": [
+0.111,
+1.0
+],
+"Junta – Las Juntas": [
+0.421,
+1.0
+],
+"Las Juntas – Villa Pituil": [
+0.838,
+0.795
+],
+"Villa Pituil – Barreal": [
+0.564,
+0.903
+],
+"Barreal – Sorocayense": [
+0.522,
+1.0
+],
+"Sorocayense – Tamberías": [
+0.342,
+0.729
+],
+"Tamberías – Pioneros – Colón": [
+0.542,
+0.57
+],
+"La Isla – Calingasta": [
+0.941,
+0.706
+],
+"Calingasta – La Junta": [
+1.43,
+0.887
+]
+},
+"20261105": {
+"Blanco: Sombreros": [
+0.0,
+0.0
+],
+"Blanco: cañadón (camino a El Pachón)": [
+0.302,
+0.353
+],
+"Los Patos alto": [
+0.04,
+1.0
+],
+"Junta – Las Juntas": [
+0.314,
+1.0
+],
+"Las Juntas – Villa Pituil": [
+1.004,
+1.0
+],
+"Villa Pituil – Barreal": [
+0.657,
+1.0
+],
+"Barreal – Sorocayense": [
+0.411,
+1.0
+],
+"Sorocayense – Tamberías": [
+0.364,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+0.511,
+1.0
+],
+"La Isla – Calingasta": [
+0.784,
+0.996
+],
+"Calingasta – La Junta": [
+1.151,
+0.997
+]
+},
+"20261108": {
+"Blanco: Sombreros": [
+0.83,
+0.996
+],
+"Blanco: cañadón (camino a El Pachón)": [
+1.531,
+1.0
+],
+"Los Patos alto": [
+0.096,
+1.0
+],
+"Junta – Las Juntas": [
+0.519,
+1.0
+],
+"Las Juntas – Villa Pituil": [
+1.499,
+1.0
+],
+"Villa Pituil – Barreal": [
+1.006,
+1.0
+],
+"Barreal – Sorocayense": [
+0.732,
+1.0
+],
+"Sorocayense – Tamberías": [
+0.534,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+0.734,
+1.0
+],
+"La Isla – Calingasta": [
+1.077,
+1.0
+],
+"Calingasta – La Junta": [
+1.642,
+1.0
+]
+},
+"20261113": {
+"Blanco: Sombreros": [
+1.41,
+0.998
+],
+"Blanco: cañadón (camino a El Pachón)": [
+3.24,
+1.0
+],
+"Los Patos alto": [
+0.199,
+1.0
+],
+"Junta – Las Juntas": [
+1.182,
+1.0
+],
+"Las Juntas – Villa Pituil": [
+3.635,
+1.0
+],
+"Villa Pituil – Barreal": [
+1.522,
+1.0
+],
+"Barreal – Sorocayense": [
+2.174,
+1.0
+],
+"Sorocayense – Tamberías": [
+1.581,
+1.0
+],
+"Tamberías – Pioneros – Colón": [
+2.191,
+1.0
+],
+"La Isla – Calingasta": [
+3.119,
+1.0
+],
+"Calingasta – La Junta": [
+3.911,
+1.0
+]
+}
+},
+"observaciones": {
+"20261103": [
+[
+"barreal_san_martin",
+576
+],
+[
+"barreal_matadero",
+604
+],
+[
+"tamberias_costanera",
+"nube"
+],
+[
+"pioneros",
+"nube"
+],
+[
+"rp400",
+20
+]
+],
+"20261105": [
+[
+"barreal_san_martin",
+578
+],
+[
+"barreal_matadero",
+607
+],
+[
+"tamberias_costanera",
+449
+],
+[
+"pioneros",
+10
+],
+[
+"rp400",
+20
+]
+],
+"20261108": [
+[
+"barreal_san_martin",
+354
+],
+[
+"barreal_matadero",
+407
+],
+[
+"tamberias_costanera",
+344
+],
+[
+"pioneros",
+0
+],
+[
+"rp400",
+14
+]
+],
+"20261113": [
+[
+"barreal_san_martin",
+63
+],
+[
+"barreal_matadero",
+76
+],
+[
+"tamberias_costanera",
+318
+],
+[
+"pioneros",
+0
+],
+[
+"rp400",
+0
+]
+]
+},
+"pueblos": [
+{
+"pueblo": "Las Juntas",
+"antes_m": 1127.8741064498288,
+"despues_m": 56.568542494923804
+},
+{
+"pueblo": "Las Hornillas",
+"antes_m": null,
+"despues_m": 2632.299375071156
+},
+{
+"pueblo": "Villa Pituil",
+"antes_m": null,
+"despues_m": 1982.1705274773913
+},
+{
+"pueblo": "Barreal",
+"antes_m": null,
+"despues_m": 1443.606594609487
+},
+{
+"pueblo": "Sorocayense",
+"antes_m": null,
+"despues_m": 693.5416353759881
+},
+{
+"pueblo": "Hilario",
+"antes_m": null,
+"despues_m": 860.0
+},
+{
+"pueblo": "Tamberías",
+"antes_m": null,
+"despues_m": 660.9841147864296
+},
+{
+"pueblo": "Colón",
+"antes_m": null,
+"despues_m": 456.9463863518345
+},
+{
+"pueblo": "La Isla",
+"antes_m": 2458.3937845674764,
+"despues_m": 886.0022573334675
+},
+{
+"pueblo": "Calingasta",
+"antes_m": 1180.6777714516354,
+"despues_m": 474.1307836451879
+}
+],
+"tramos_antes_despues": [
+{
+"tramo": "Blanco: Sombreros",
+"antes_km2": 0.0004,
+"despues_km2": 1.4102000000000001,
+"valido": 0.9981375786572365
+},
+{
+"tramo": "Blanco: cañadón (camino a El Pachón)",
+"antes_km2": 0.0029000000000000002,
+"despues_km2": 3.2399,
+"valido": 0.9999004772353524
+},
+{
+"tramo": "Los Patos alto",
+"antes_km2": 0.0,
+"despues_km2": 0.1985,
+"valido": 1.0
+},
+{
+"tramo": "Junta – Las Juntas",
+"antes_km2": 0.0102,
+"despues_km2": 1.1817,
+"valido": 1.0
+},
+{
+"tramo": "Las Juntas – Villa Pituil",
+"antes_km2": 0.0011,
+"despues_km2": 3.6350000000000002,
+"valido": 0.9999877534462568
+},
+{
+"tramo": "Villa Pituil – Barreal",
+"antes_km2": 0.0,
+"despues_km2": 1.5218,
+"valido": 0.9999974880998731
+},
+{
+"tramo": "Barreal – Sorocayense",
+"antes_km2": 0.0,
+"despues_km2": 2.1742,
+"valido": 0.999993894546609
+},
+{
+"tramo": "Sorocayense – Tamberías",
+"antes_km2": 0.0,
+"despues_km2": 1.5812000000000002,
+"valido": 0.9999954268780669
+},
+{
+"tramo": "Tamberías – Pioneros – Colón",
+"antes_km2": 0.0,
+"despues_km2": 2.1910000000000003,
+"valido": 0.9999967092381558
+},
+{
+"tramo": "La Isla – Calingasta",
+"antes_km2": 0.0018000000000000002,
+"despues_km2": 3.1189,
+"valido": 0.9999740305271154
+},
+{
+"tramo": "Calingasta – La Junta",
+"antes_km2": 0.0004,
+"despues_km2": 3.9109000000000003,
+"valido": 1.0
+}
+],
+"caminos_1311": [
+{
+"via": "Camino a El Pachón km 21.7",
+"clase": "servidumbre",
+"con_agua_m": 595,
+"largo_m": 795,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 34.8",
+"clase": "servidumbre",
+"con_agua_m": 575,
+"largo_m": 830,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 37.7",
+"clase": "servidumbre",
+"con_agua_m": 570,
+"largo_m": 960,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 29.2",
+"clase": "servidumbre",
+"con_agua_m": 420,
+"largo_m": 1305,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Maipú",
+"clase": "residential",
+"con_agua_m": 410,
+"largo_m": 585,
+"nuevo": true,
+"tramo": "Tamberías – Pioneros – Colón"
+},
+{
+"via": "Camino a El Pachón km 36.1",
+"clase": "servidumbre",
+"con_agua_m": 335,
+"largo_m": 540,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "unclassified",
+"clase": "unclassified",
+"con_agua_m": 310,
+"largo_m": 350,
+"nuevo": true,
+"tramo": "Calingasta – La Junta"
+},
+{
+"via": "Camino a El Pachón km 36.8",
+"clase": "servidumbre",
+"con_agua_m": 300,
+"largo_m": 375,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP406",
+"clase": "tertiary",
+"con_agua_m": 275,
+"largo_m": 315,
+"nuevo": true,
+"tramo": "Barreal – Sorocayense"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 220,
+"largo_m": 565,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Avenida Argentina",
+"clase": "tertiary",
+"con_agua_m": 205,
+"largo_m": 245,
+"nuevo": true,
+"tramo": "La Isla – Calingasta"
+},
+{
+"via": "Camino a El Pachón km 30.1",
+"clase": "servidumbre",
+"con_agua_m": 190,
+"largo_m": 320,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 45.7",
+"clase": "servidumbre",
+"con_agua_m": 175,
+"largo_m": 340,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 38.8",
+"clase": "servidumbre",
+"con_agua_m": 165,
+"largo_m": 415,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 46.7",
+"clase": "servidumbre",
+"con_agua_m": 165,
+"largo_m": 930,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 40.0",
+"clase": "servidumbre",
+"con_agua_m": 140,
+"largo_m": 515,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 31.0",
+"clase": "servidumbre",
+"con_agua_m": 120,
+"largo_m": 555,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 44.9",
+"clase": "servidumbre",
+"con_agua_m": 120,
+"largo_m": 340,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 70.4",
+"clase": "servidumbre",
+"con_agua_m": 120,
+"largo_m": 435,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 100,
+"largo_m": 330,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "track",
+"clase": "track",
+"con_agua_m": 95,
+"largo_m": 360,
+"nuevo": true,
+"tramo": "Las Juntas – Villa Pituil"
+},
+{
+"via": "Camino a El Pachón km 41.7",
+"clase": "servidumbre",
+"con_agua_m": 95,
+"largo_m": 560,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 90,
+"largo_m": 390,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 80,
+"largo_m": 235,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Ruta Provincial 400",
+"clase": "tertiary",
+"con_agua_m": 70,
+"largo_m": 345,
+"nuevo": true,
+"tramo": "Junta – Las Juntas"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 70,
+"largo_m": 205,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km -0.0",
+"clase": "servidumbre",
+"con_agua_m": 50,
+"largo_m": 110,
+"nuevo": true,
+"tramo": "Los Patos alto"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 45,
+"largo_m": 310,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 40,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 40,
+"largo_m": 135,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 40,
+"largo_m": 185,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 33.4",
+"clase": "servidumbre",
+"con_agua_m": 40,
+"largo_m": 400,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 27.1",
+"clase": "servidumbre",
+"con_agua_m": 35,
+"largo_m": 550,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 30,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 30,
+"largo_m": 65,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 27.7",
+"clase": "servidumbre",
+"con_agua_m": 30,
+"largo_m": 340,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 25,
+"largo_m": 175,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Puente Los Pioneros",
+"clase": "residential",
+"con_agua_m": 20,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "Tamberías – Pioneros – Colón"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 20,
+"largo_m": 70,
+"nuevo": true,
+"tramo": "Los Patos alto"
+},
+{
+"via": "Camino a El Pachón km 34.0",
+"clase": "servidumbre",
+"con_agua_m": 20,
+"largo_m": 505,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "service",
+"clase": "service",
+"con_agua_m": 15,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "La Isla – Calingasta"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 10,
+"largo_m": 375,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 10,
+"largo_m": 140,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 48.0",
+"clase": "servidumbre",
+"con_agua_m": 10,
+"largo_m": 230,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 50.5",
+"clase": "servidumbre",
+"con_agua_m": 10,
+"largo_m": 540,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 5,
+"largo_m": 280,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 5,
+"largo_m": 335,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 5,
+"largo_m": 205,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 14.7",
+"clase": "servidumbre",
+"con_agua_m": 5,
+"largo_m": 460,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 26.3",
+"clase": "servidumbre",
+"con_agua_m": 5,
+"largo_m": 220,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Ruta Provincial 12",
+"clase": "secondary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Calingasta – La Junta"
+},
+{
+"via": "Ruta Nacional 149",
+"clase": "secondary",
+"con_agua_m": 0,
+"largo_m": 355,
+"nuevo": true,
+"tramo": "Tamberías – Pioneros – Colón"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 295,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 50,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 130,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 365,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 50,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 135,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 80,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 120,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 95,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 105,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 95,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 95,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 115,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 125,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 110,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 390,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 150,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 240,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 85,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 110,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 145,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 85,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 160,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 115,
+"nuevo": false,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 160,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 80,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 65,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 105,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 75,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 60,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 265,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 110,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 50,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 145,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 420,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 85,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 70,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 50,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 70,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 75,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 90,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 65,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 135,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 160,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 55,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 85,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 55,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 55,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 120,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 90,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 120,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 140,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 120,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 90,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Los Patos alto"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 195,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 125,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 115,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 450,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 85,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 170,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 120,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 140,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 330,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 75,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 285,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 50,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "unclassified",
+"clase": "unclassified",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "unclassified",
+"clase": "unclassified",
+"con_agua_m": 0,
+"largo_m": 175,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "unclassified",
+"clase": "unclassified",
+"con_agua_m": 0,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "unclassified",
+"clase": "unclassified",
+"con_agua_m": 0,
+"largo_m": 120,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Ruta Provincial 400",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 95,
+"nuevo": true,
+"tramo": "Los Patos alto"
+},
+{
+"via": "Ruta Provincial 400",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Los Patos alto"
+},
+{
+"via": "Ruta Provincial 400",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Los Patos alto"
+},
+{
+"via": "Ruta Provincial 400",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 50,
+"nuevo": true,
+"tramo": "Junta – Las Juntas"
+},
+{
+"via": "Ruta Provincial 400",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 420,
+"nuevo": true,
+"tramo": "Junta – Las Juntas"
+},
+{
+"via": "Ruta Provincial 400",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Junta – Las Juntas"
+},
+{
+"via": "Ruta Provincial 400",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 95,
+"nuevo": true,
+"tramo": "Junta – Las Juntas"
+},
+{
+"via": "Ruta Provincial 400",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Junta – Las Juntas"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 100,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 130,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 130,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Maipú",
+"clase": "residential",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Tamberías – Pioneros – Colón"
+},
+{
+"via": "RP402",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Los Patos alto"
+},
+{
+"via": "Ruta Provincial 406",
+"clase": "tertiary",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Barreal – Sorocayense"
+},
+{
+"via": "Camino a El Pachón km -8.9",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 90,
+"nuevo": true,
+"tramo": "Junta – Las Juntas"
+},
+{
+"via": "Camino a El Pachón km -5.6",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Junta – Las Juntas"
+},
+{
+"via": "Camino a El Pachón km -5.4",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 210,
+"nuevo": true,
+"tramo": "Junta – Las Juntas"
+},
+{
+"via": "Camino a El Pachón km -5.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 90,
+"nuevo": true,
+"tramo": "Junta – Las Juntas"
+},
+{
+"via": "Camino a El Pachón km -5.1",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 60,
+"nuevo": true,
+"tramo": "Junta – Las Juntas"
+},
+{
+"via": "Camino a El Pachón km 11.5",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 11.6",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 105,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 17.1",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 120,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 18.1",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 18.6",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 18.6",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 18.7",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 85,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 19.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 25.6",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 165,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 25.8",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 80,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 25.8",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 60,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 25.9",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 26.8",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 28.4",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 120,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 30.5",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 320,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 32.3",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 80,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 32.4",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 45,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 32.4",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 32.5",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 35.6",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 37.0",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 100,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 38.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 39.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 240,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 39.5",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 40.8",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 41.1",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 260,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 42.5",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 480,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 43.1",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 595,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 43.7",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 315,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 44.3",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 65,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 46.1",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 45,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 48.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 160,
+"nuevo": true,
+"tramo": "Blanco: cañadón (camino a El Pachón)"
+},
+{
+"via": "Camino a El Pachón km 49.6",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 440,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 51.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 51.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 51.5",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 51.6",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 210,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 52.3",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 52.4",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 65,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 52.5",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 135,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 53.0",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 295,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 53.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 53.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 53.4",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 275,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 54.5",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 45,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 54.7",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 235,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 55.7",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 130,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 56.3",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 90,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 56.7",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 57.4",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 180,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 58.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 58.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 59.5",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 30,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 59.7",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 85,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 60.3",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 400,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 61.0",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 50,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 61.1",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 165,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 61.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 61.3",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 60,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 61.4",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 85,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 62.0",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 245,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 62.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 35,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 62.2",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 40,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 64.6",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 25,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 64.7",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 70,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 65.3",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 20,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 70.6",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 70,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+},
+{
+"via": "Camino a El Pachón km 70.8",
+"clase": "servidumbre",
+"con_agua_m": 0,
+"largo_m": 150,
+"nuevo": true,
+"tramo": "Blanco: Sombreros"
+}
+],
+"edificios_1311": 6,
+"focos_ha": 140.0
+},
+"calibracion": {
+"fecha": "20261113",
+"tolerancia_m": 30,
+"corridas": {
+"v4_n035": [
+{
+"tramo": "Blanco: Sombreros",
+"sat_km2": 1.4102000000000001,
+"mod_km2": 2.1505,
+"ambos_km2": 1.3246,
+"solo_sat_km2": 0.08560000000000001,
+"solo_mod_km2": 0.8259000000000001,
+"csi": 0.5923706453199767,
+"sat_dentro_mod_tol": 0.9854630548858317,
+"mod_con_sat_tol": 0.94517554057196
+},
+{
+"tramo": "Blanco: cañadón (camino a El Pachón)",
+"sat_km2": 3.2399,
+"mod_km2": 4.1944,
+"ambos_km2": 2.6505,
+"solo_sat_km2": 0.5894,
+"solo_mod_km2": 1.5439,
+"csi": 0.5540574438730717,
+"sat_dentro_mod_tol": 0.9707398376493102,
+"mod_con_sat_tol": 0.912716955941255
+},
+{
+"tramo": "Los Patos alto",
+"sat_km2": 0.1985,
+"mod_km2": 2.6918,
+"ambos_km2": 0.1958,
+"solo_sat_km2": 0.0027,
+"solo_mod_km2": 2.496,
+"csi": 0.07266654295787715,
+"sat_dentro_mod_tol": 1.0,
+"mod_con_sat_tol": 0.292109369195334
+},
+{
+"tramo": "Junta – Las Juntas",
+"sat_km2": 1.1817,
+"mod_km2": 1.6629,
+"ambos_km2": 1.0223,
+"solo_sat_km2": 0.15940000000000001,
+"solo_mod_km2": 0.6406000000000001,
+"csi": 0.5609943478022279,
+"sat_dentro_mod_tol": 0.9341626470339341,
+"mod_con_sat_tol": 0.9020987431595405
+},
+{
+"tramo": "Las Juntas – Villa Pituil",
+"sat_km2": 3.6350000000000002,
+"mod_km2": 2.3943000000000003,
+"ambos_km2": 1.5026000000000002,
+"solo_sat_km2": 2.1324,
+"solo_mod_km2": 0.8917,
+"csi": 0.3319415910044845,
+"sat_dentro_mod_tol": 0.5636588720770289,
+"mod_con_sat_tol": 0.8421668128471788
+},
+{
+"tramo": "Villa Pituil – Barreal",
+"sat_km2": 1.5218,
+"mod_km2": 1.4891,
+"ambos_km2": 0.2376,
+"solo_sat_km2": 1.2842,
+"solo_mod_km2": 1.2515,
+"csi": 0.08567410665993581,
+"sat_dentro_mod_tol": 0.26494940202391903,
+"mod_con_sat_tol": 0.29386877979987913
+},
+{
+"tramo": "Barreal – Sorocayense",
+"sat_km2": 2.1742,
+"mod_km2": 2.4692000000000003,
+"ambos_km2": 0.8676,
+"solo_sat_km2": 1.3066,
+"solo_mod_km2": 1.6016000000000001,
+"csi": 0.22977911965676148,
+"sat_dentro_mod_tol": 0.6288289945727163,
+"mod_con_sat_tol": 0.4497813056860522
+},
+{
+"tramo": "Sorocayense – Tamberías",
+"sat_km2": 1.5812000000000002,
+"mod_km2": 0.9858,
+"ambos_km2": 0.8086,
+"solo_sat_km2": 0.7726000000000001,
+"solo_mod_km2": 0.1772,
+"csi": 0.4598498635122839,
+"sat_dentro_mod_tol": 0.7171135846192765,
+"mod_con_sat_tol": 0.9553662000405762
+},
+{
+"tramo": "Tamberías – Pioneros – Colón",
+"sat_km2": 2.1910000000000003,
+"mod_km2": 1.9514,
+"ambos_km2": 1.1743000000000001,
+"solo_sat_km2": 1.0167000000000002,
+"solo_mod_km2": 0.7771,
+"csi": 0.3956403086149389,
+"sat_dentro_mod_tol": 0.7898676403468736,
+"mod_con_sat_tol": 0.8175668750640566
+},
+{
+"tramo": "La Isla – Calingasta",
+"sat_km2": 3.1189,
+"mod_km2": 3.4488000000000003,
+"ambos_km2": 1.9585000000000001,
+"solo_sat_km2": 1.1604,
+"solo_mod_km2": 1.4903000000000002,
+"csi": 0.42491104747027686,
+"sat_dentro_mod_tol": 0.8278559748629325,
+"mod_con_sat_tol": 0.7695140338668522
+},
+{
+"tramo": "Calingasta – La Junta",
+"sat_km2": 3.9109000000000003,
+"mod_km2": 1.5189000000000001,
+"ambos_km2": 1.3504,
+"solo_sat_km2": 2.5605,
+"solo_mod_km2": 0.1685,
+"csi": 0.33102907290287786,
+"sat_dentro_mod_tol": 0.5338668848602623,
+"mod_con_sat_tol": 0.9810389097373099
+},
+{
+"tramo": "TOTAL",
+"sat_km2": 24.1633,
+"mod_km2": 24.9571,
+"ambos_km2": 13.0928,
+"solo_sat_km2": 11.070500000000001,
+"solo_mod_km2": 11.8643,
+"csi": 0.3634102743452242,
+"sat_dentro_mod_tol": 0.7114466980917341,
+"mod_con_sat_tol": 0.7369886725621166
+}
+],
+"v5_n035": [
+{
+"tramo": "Blanco: Sombreros",
+"sat_km2": 1.4102000000000001,
+"mod_km2": 2.3125,
+"ambos_km2": 1.3358,
+"solo_sat_km2": 0.07440000000000001,
+"solo_mod_km2": 0.9767,
+"csi": 0.5596380242155097,
+"sat_dentro_mod_tol": 0.984044816338108,
+"mod_con_sat_tol": 0.9279567567567567
+},
+{
+"tramo": "Blanco: cañadón (camino a El Pachón)",
+"sat_km2": 3.2399,
+"mod_km2": 5.3001000000000005,
+"ambos_km2": 3.14,
+"solo_sat_km2": 0.0999,
+"solo_mod_km2": 2.1601,
+"csi": 0.5814814814814815,
+"sat_dentro_mod_tol": 0.9992592363961851,
+"mod_con_sat_tol": 0.8776815531782419
+},
+{
+"tramo": "Los Patos alto",
+"sat_km2": 0.1985,
+"mod_km2": 2.6277,
+"ambos_km2": 0.1971,
+"solo_sat_km2": 0.0014,
+"solo_mod_km2": 2.4306,
+"csi": 0.07496862044045491,
+"sat_dentro_mod_tol": 1.0,
+"mod_con_sat_tol": 0.2975225482361
+},
+{
+"tramo": "Junta – Las Juntas",
+"sat_km2": 1.1817,
+"mod_km2": 1.9331,
+"ambos_km2": 1.1663000000000001,
+"solo_sat_km2": 0.0154,
+"solo_mod_km2": 0.7668,
+"csi": 0.5985629971773159,
+"sat_dentro_mod_tol": 0.998984513835999,
+"mod_con_sat_tol": 0.902436500957012
+},
+{
+"tramo": "Las Juntas – Villa Pituil",
+"sat_km2": 3.6350000000000002,
+"mod_km2": 4.9202,
+"ambos_km2": 3.4685,
+"solo_sat_km2": 0.1665,
+"solo_mod_km2": 1.4517,
+"csi": 0.6818762655552716,
+"sat_dentro_mod_tol": 0.9738651994497937,
+"mod_con_sat_tol": 0.9101662534043331
+},
+{
+"tramo": "Villa Pituil – Barreal",
+"sat_km2": 1.5218,
+"mod_km2": 5.4644,
+"ambos_km2": 1.4069,
+"solo_sat_km2": 0.1149,
+"solo_mod_km2": 4.0575,
+"csi": 0.2521642499955192,
+"sat_dentro_mod_tol": 0.9776580365356814,
+"mod_con_sat_tol": 0.37495424932288995
+},
+{
+"tramo": "Barreal – Sorocayense",
+"sat_km2": 2.1742,
+"mod_km2": 4.6947,
+"ambos_km2": 2.1272,
+"solo_sat_km2": 0.047,
+"solo_mod_km2": 2.5675000000000003,
+"csi": 0.4486154754623869,
+"sat_dentro_mod_tol": 0.9990801214239721,
+"mod_con_sat_tol": 0.5556691588386904
+},
+{
+"tramo": "Sorocayense – Tamberías",
+"sat_km2": 1.5812000000000002,
+"mod_km2": 1.9445000000000001,
+"ambos_km2": 1.502,
+"solo_sat_km2": 0.0792,
+"solo_mod_km2": 0.4425,
+"csi": 0.7422048722636755,
+"sat_dentro_mod_tol": 0.9700227675183405,
+"mod_con_sat_tol": 0.9365389560298277
+},
+{
+"tramo": "Tamberías – Pioneros – Colón",
+"sat_km2": 2.1910000000000003,
+"mod_km2": 3.1909,
+"ambos_km2": 2.1276,
+"solo_sat_km2": 0.0634,
+"solo_mod_km2": 1.0633000000000001,
+"csi": 0.6537811510924009,
+"sat_dentro_mod_tol": 0.997444089456869,
+"mod_con_sat_tol": 0.8716349619229684
+},
+{
+"tramo": "La Isla – Calingasta",
+"sat_km2": 3.1189,
+"mod_km2": 3.8724000000000003,
+"ambos_km2": 2.9703,
+"solo_sat_km2": 0.1486,
+"solo_mod_km2": 0.9021,
+"csi": 0.7386968415816961,
+"sat_dentro_mod_tol": 0.9761774984770272,
+"mod_con_sat_tol": 0.949540336742072
+},
+{
+"tramo": "Calingasta – La Junta",
+"sat_km2": 3.9109000000000003,
+"mod_km2": 3.7066000000000003,
+"ambos_km2": 3.3312,
+"solo_sat_km2": 0.5797,
+"solo_mod_km2": 0.3754,
+"csi": 0.7771737862492126,
+"sat_dentro_mod_tol": 0.879465084763098,
+"mod_con_sat_tol": 0.9969513840176981
+},
+{
+"tramo": "TOTAL",
+"sat_km2": 24.1633,
+"mod_km2": 39.9671,
+"ambos_km2": 22.7729,
+"solo_sat_km2": 1.3904,
+"solo_mod_km2": 17.194200000000002,
+"csi": 0.5506353140301034,
+"sat_dentro_mod_tol": 0.9687211597753618,
+"mod_con_sat_tol": 0.7614888245581991
+}
+],
+"q125_v5": [
+{
+"tramo": "Blanco: Sombreros",
+"sat_km2": 1.4102000000000001,
+"mod_km2": 2.1519,
+"ambos_km2": 1.304,
+"solo_sat_km2": 0.1062,
+"solo_mod_km2": 0.8479,
+"csi": 0.5774766396528055,
+"sat_dentro_mod_tol": 0.9812083392426606,
+"mod_con_sat_tol": 0.9346623913750639
+},
+{
+"tramo": "Blanco: cañadón (camino a El Pachón)",
+"sat_km2": 3.2399,
+"mod_km2": 5.074800000000001,
+"ambos_km2": 3.0989,
+"solo_sat_km2": 0.14100000000000001,
+"solo_mod_km2": 1.9759,
+"csi": 0.5941370451320986,
+"sat_dentro_mod_tol": 0.9987653939936417,
+"mod_con_sat_tol": 0.8845077638527626
+},
+{
+"tramo": "Los Patos alto",
+"sat_km2": 0.1985,
+"mod_km2": 2.6316,
+"ambos_km2": 0.1971,
+"solo_sat_km2": 0.0014,
+"solo_mod_km2": 2.4345000000000003,
+"csi": 0.07485757690846942,
+"sat_dentro_mod_tol": 1.0,
+"mod_con_sat_tol": 0.2971956224350205
+},
+{
+"tramo": "Junta – Las Juntas",
+"sat_km2": 1.1817,
+"mod_km2": 1.8017,
+"ambos_km2": 1.1509,
+"solo_sat_km2": 0.0308,
+"solo_mod_km2": 0.6508,
+"csi": 0.6280491132332878,
+"sat_dentro_mod_tol": 0.9985613946009986,
+"mod_con_sat_tol": 0.9242382194593994
+},
+{
+"tramo": "Las Juntas – Villa Pituil",
+"sat_km2": 3.6350000000000002,
+"mod_km2": 4.5873,
+"ambos_km2": 3.4000000000000004,
+"solo_sat_km2": 0.23500000000000001,
+"solo_mod_km2": 1.1873,
+"csi": 0.7050577525247289,
+"sat_dentro_mod_tol": 0.9682255845942228,
+"mod_con_sat_tol": 0.9320297342663441
+},
+{
+"tramo": "Villa Pituil – Barreal",
+"sat_km2": 1.5218,
+"mod_km2": 4.2794,
+"ambos_km2": 1.3767,
+"solo_sat_km2": 0.1451,
+"solo_mod_km2": 2.9027000000000003,
+"csi": 0.31115380268956944,
+"sat_dentro_mod_tol": 0.9746353003022736,
+"mod_con_sat_tol": 0.4527971210917418
+},
+{
+"tramo": "Barreal – Sorocayense",
+"sat_km2": 2.1742,
+"mod_km2": 4.1153,
+"ambos_km2": 2.0946000000000002,
+"solo_sat_km2": 0.0796,
+"solo_mod_km2": 2.0207,
+"csi": 0.4993206035900737,
+"sat_dentro_mod_tol": 0.9990341274951706,
+"mod_con_sat_tol": 0.6091657959322528
+},
+{
+"tramo": "Sorocayense – Tamberías",
+"sat_km2": 1.5812000000000002,
+"mod_km2": 1.8175000000000001,
+"ambos_km2": 1.4704000000000002,
+"solo_sat_km2": 0.11080000000000001,
+"solo_mod_km2": 0.3471,
+"csi": 0.7625369496447648,
+"sat_dentro_mod_tol": 0.9652795345307361,
+"mod_con_sat_tol": 0.959009628610729
+},
+{
+"tramo": "Tamberías – Pioneros – Colón",
+"sat_km2": 2.1910000000000003,
+"mod_km2": 2.9084000000000003,
+"ambos_km2": 2.0817,
+"solo_sat_km2": 0.10930000000000001,
+"solo_mod_km2": 0.8267,
+"csi": 0.6898300029824038,
+"sat_dentro_mod_tol": 0.9968507530807851,
+"mod_con_sat_tol": 0.9095035070829321
+},
+{
+"tramo": "La Isla – Calingasta",
+"sat_km2": 3.1189,
+"mod_km2": 3.4843,
+"ambos_km2": 2.8251,
+"solo_sat_km2": 0.2938,
+"solo_mod_km2": 0.6592,
+"csi": 0.7477568089780577,
+"sat_dentro_mod_tol": 0.9400109012792972,
+"mod_con_sat_tol": 0.9677123095026261
+},
+{
+"tramo": "Calingasta – La Junta",
+"sat_km2": 3.9109000000000003,
+"mod_km2": 3.6127000000000002,
+"ambos_km2": 3.2806,
+"solo_sat_km2": 0.6303000000000001,
+"solo_mod_km2": 0.3321,
+"csi": 0.7731793542304973,
+"sat_dentro_mod_tol": 0.8781098979774477,
+"mod_con_sat_tol": 0.9973980679270352
+},
+{
+"tramo": "TOTAL",
+"sat_km2": 24.1633,
+"mod_km2": 36.4649,
+"ambos_km2": 22.28,
+"solo_sat_km2": 1.8833000000000002,
+"solo_mod_km2": 14.1849,
+"csi": 0.5809920674242859,
+"sat_dentro_mod_tol": 0.9621740407974076,
+"mod_con_sat_tol": 0.7961272346832159
+}
+],
+"q250_v5": [
+{
+"tramo": "Blanco: Sombreros",
+"sat_km2": 1.4102000000000001,
+"mod_km2": 2.3887,
+"ambos_km2": 1.3444,
+"solo_sat_km2": 0.0658,
+"solo_mod_km2": 1.0443,
+"csi": 0.5477286616418823,
+"sat_dentro_mod_tol": 0.9846830236845837,
+"mod_con_sat_tol": 0.9226776070666053
+},
+{
+"tramo": "Blanco: cañadón (camino a El Pachón)",
+"sat_km2": 3.2399,
+"mod_km2": 5.4278,
+"ambos_km2": 3.1616,
+"solo_sat_km2": 0.07830000000000001,
+"solo_mod_km2": 2.2662,
+"csi": 0.5741995241641089,
+"sat_dentro_mod_tol": 0.9993826969968209,
+"mod_con_sat_tol": 0.8740926342164412
+},
+{
+"tramo": "Los Patos alto",
+"sat_km2": 0.1985,
+"mod_km2": 2.6186000000000003,
+"ambos_km2": 0.1973,
+"solo_sat_km2": 0.0012000000000000001,
+"solo_mod_km2": 2.4213,
+"csi": 0.07531109244980533,
+"sat_dentro_mod_tol": 1.0,
+"mod_con_sat_tol": 0.2989765523562209
+},
+{
+"tramo": "Junta – Las Juntas",
+"sat_km2": 1.1817,
+"mod_km2": 2.0052000000000003,
+"ambos_km2": 1.1700000000000002,
+"solo_sat_km2": 0.0117,
+"solo_mod_km2": 0.8352,
+"csi": 0.5800981704596162,
+"sat_dentro_mod_tol": 0.998984513835999,
+"mod_con_sat_tol": 0.8899361659684819
+},
+{
+"tramo": "Las Juntas – Villa Pituil",
+"sat_km2": 3.6350000000000002,
+"mod_km2": 5.1318,
+"ambos_km2": 3.4888000000000003,
+"solo_sat_km2": 0.1462,
+"solo_mod_km2": 1.643,
+"csi": 0.6610079575596817,
+"sat_dentro_mod_tol": 0.9756258596973865,
+"mod_con_sat_tol": 0.8909934136170544
+},
+{
+"tramo": "Villa Pituil – Barreal",
+"sat_km2": 1.5218,
+"mod_km2": 6.137700000000001,
+"ambos_km2": 1.421,
+"solo_sat_km2": 0.1008,
+"solo_mod_km2": 4.7167,
+"csi": 0.2277791135689669,
+"sat_dentro_mod_tol": 0.9795636745958733,
+"mod_con_sat_tol": 0.3416426348632224
+},
+{
+"tramo": "Barreal – Sorocayense",
+"sat_km2": 2.1742,
+"mod_km2": 5.034400000000001,
+"ambos_km2": 2.1362,
+"solo_sat_km2": 0.038,
+"solo_mod_km2": 2.8982,
+"csi": 0.4211418657834556,
+"sat_dentro_mod_tol": 0.9994940667831846,
+"mod_con_sat_tol": 0.5286627999364373
+},
+{
+"tramo": "Sorocayense – Tamberías",
+"sat_km2": 1.5812000000000002,
+"mod_km2": 2.0204,
+"ambos_km2": 1.5136,
+"solo_sat_km2": 0.06760000000000001,
+"solo_mod_km2": 0.5068,
+"csi": 0.724904214559387,
+"sat_dentro_mod_tol": 0.9751454591449532,
+"mod_con_sat_tol": 0.9222431201742229
+},
+{
+"tramo": "Tamberías – Pioneros – Colón",
+"sat_km2": 2.1910000000000003,
+"mod_km2": 3.3628,
+"ambos_km2": 2.1418,
+"solo_sat_km2": 0.0492,
+"solo_mod_km2": 1.221,
+"csi": 0.627725674091442,
+"sat_dentro_mod_tol": 0.9980830670926517,
+"mod_con_sat_tol": 0.8452777447365291
+},
+{
+"tramo": "La Isla – Calingasta",
+"sat_km2": 3.1189,
+"mod_km2": 4.0911,
+"ambos_km2": 3.0088000000000004,
+"solo_sat_km2": 0.1101,
+"solo_mod_km2": 1.0823,
+"csi": 0.7161763305722174,
+"sat_dentro_mod_tol": 0.9832312674340312,
+"mod_con_sat_tol": 0.927696707486984
+},
+{
+"tramo": "Calingasta – La Junta",
+"sat_km2": 3.9109000000000003,
+"mod_km2": 3.7710000000000004,
+"ambos_km2": 3.3725,
+"solo_sat_km2": 0.5384,
+"solo_mod_km2": 0.3985,
+"csi": 0.7825915440664594,
+"sat_dentro_mod_tol": 0.8814595105985834,
+"mod_con_sat_tol": 0.9966587112171837
+},
+{
+"tramo": "TOTAL",
+"sat_km2": 24.1633,
+"mod_km2": 41.9895,
+"ambos_km2": 22.956,
+"solo_sat_km2": 1.2073,
+"solo_mod_km2": 19.0335,
+"csi": 0.5314282539447367,
+"sat_dentro_mod_tol": 0.9708235216216328,
+"mod_con_sat_tol": 0.7408066302289859
+}
+],
+"q300_v5": [
+{
+"tramo": "Blanco: Sombreros",
+"sat_km2": 1.4102000000000001,
+"mod_km2": 2.4554,
+"ambos_km2": 1.351,
+"solo_sat_km2": 0.0592,
+"solo_mod_km2": 1.1044,
+"csi": 0.5372623876560885,
+"sat_dentro_mod_tol": 0.985533966813218,
+"mod_con_sat_tol": 0.9168363606744319
+},
+{
+"tramo": "Blanco: cañadón (camino a El Pachón)",
+"sat_km2": 3.2399,
+"mod_km2": 5.5323,
+"ambos_km2": 3.1703,
+"solo_sat_km2": 0.06960000000000001,
+"solo_mod_km2": 2.362,
+"csi": 0.5659329870222604,
+"sat_dentro_mod_tol": 0.9994135621469799,
+"mod_con_sat_tol": 0.8698009869312944
+},
+{
+"tramo": "Los Patos alto",
+"sat_km2": 0.1985,
+"mod_km2": 2.6184000000000003,
+"ambos_km2": 0.19770000000000001,
+"solo_sat_km2": 0.0008,
+"solo_mod_km2": 2.4207,
+"csi": 0.07548106291997557,
+"sat_dentro_mod_tol": 1.0,
+"mod_con_sat_tol": 0.3001833180568286
+},
+{
+"tramo": "Junta – Las Juntas",
+"sat_km2": 1.1817,
+"mod_km2": 2.072,
+"ambos_km2": 1.1744,
+"solo_sat_km2": 0.0073,
+"solo_mod_km2": 0.8976000000000001,
+"csi": 0.564805463377098,
+"sat_dentro_mod_tol": 0.9995768807649996,
+"mod_con_sat_tol": 0.8809845559845559
+},
+{
+"tramo": "Las Juntas – Villa Pituil",
+"sat_km2": 3.6350000000000002,
+"mod_km2": 5.3409,
+"ambos_km2": 3.5133,
+"solo_sat_km2": 0.1217,
+"solo_mod_km2": 1.8276000000000001,
+"csi": 0.6431552740453264,
+"sat_dentro_mod_tol": 0.9788995873452545,
+"mod_con_sat_tol": 0.8747589357598906
+},
+{
+"tramo": "Villa Pituil – Barreal",
+"sat_km2": 1.5218,
+"mod_km2": 6.7553,
+"ambos_km2": 1.4319000000000002,
+"solo_sat_km2": 0.08990000000000001,
+"solo_mod_km2": 5.3234,
+"csi": 0.20918307719277743,
+"sat_dentro_mod_tol": 0.9801550795111053,
+"mod_con_sat_tol": 0.31718798572972334
+},
+{
+"tramo": "Barreal – Sorocayense",
+"sat_km2": 2.1742,
+"mod_km2": 5.3522,
+"ambos_km2": 2.1446,
+"solo_sat_km2": 0.0296,
+"solo_mod_km2": 3.2076000000000002,
+"csi": 0.39849121111895647,
+"sat_dentro_mod_tol": 0.9994940667831846,
+"mod_con_sat_tol": 0.506875677291581
+},
+{
+"tramo": "Sorocayense – Tamberías",
+"sat_km2": 1.5812000000000002,
+"mod_km2": 2.1158,
+"ambos_km2": 1.5291000000000001,
+"solo_sat_km2": 0.0521,
+"solo_mod_km2": 0.5867,
+"csi": 0.7053369620369944,
+"sat_dentro_mod_tol": 0.9857070579306856,
+"mod_con_sat_tol": 0.9037716230267511
+},
+{
+"tramo": "Tamberías – Pioneros – Colón",
+"sat_km2": 2.1910000000000003,
+"mod_km2": 3.4963,
+"ambos_km2": 2.1504000000000003,
+"solo_sat_km2": 0.040600000000000004,
+"solo_mod_km2": 1.3459,
+"csi": 0.607990047781956,
+"sat_dentro_mod_tol": 0.9982199908717481,
+"mod_con_sat_tol": 0.8287332322741183
+},
+{
+"tramo": "La Isla – Calingasta",
+"sat_km2": 3.1189,
+"mod_km2": 4.292800000000001,
+"ambos_km2": 3.0491,
+"solo_sat_km2": 0.0698,
+"solo_mod_km2": 1.2437,
+"csi": 0.6989180763764727,
+"sat_dentro_mod_tol": 0.9911186636314085,
+"mod_con_sat_tol": 0.9075894521058516
+},
+{
+"tramo": "Calingasta – La Junta",
+"sat_km2": 3.9109000000000003,
+"mod_km2": 3.8058,
+"ambos_km2": 3.3812,
+"solo_sat_km2": 0.5297000000000001,
+"solo_mod_km2": 0.42460000000000003,
+"csi": 0.7798869795871295,
+"sat_dentro_mod_tol": 0.8815106497225702,
+"mod_con_sat_tol": 0.9964790582794681
+},
+{
+"tramo": "TOTAL",
+"sat_km2": 24.1633,
+"mod_km2": 43.8372,
+"ambos_km2": 23.093,
+"solo_sat_km2": 1.0703,
+"solo_mod_km2": 20.7442,
+"csi": 0.5142348160106887,
+"sat_dentro_mod_tol": 0.973165916907045,
+"mod_con_sat_tol": 0.7231392515945362
+}
+]
+}
+}
+}

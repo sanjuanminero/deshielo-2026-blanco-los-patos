@@ -1,0 +1,67 @@
+# -*- coding: utf-8 -*-
+"""Visor web · paso 1: rásters coloreados (RGBA) en Web Mercator, listos para teselar con gdal2tiles.
+   python 1_rasters_color.py [capa ...]      -> WEB_BUILD\<capa>.tif
+Capas: profundidad Iber 125/200/250/300 m³/s y HEC-RAS 200, peligrosidad ARR 2019 (H1–H6), imágenes Sentinel-2 en color natural
+(recortadas al valle) y mapas de comparación modelo–satélite del 13/11/2026 (Rev. 1 y Rev. 2)."""
+import os, sys, io, numpy as np, rasterio
+from rasterio.warp import calculate_default_transform, reproject, Resampling
+from scipy import ndimage as ndi
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
+B = r"E:\DAMS\RIO_LOS_PATOS"; Q = B + r"\ENTREGA\QGIS\datos"; S2 = B + r"\SATELITE\S2"; OUT = B + r"\WEB_BUILD"
+os.makedirs(OUT, exist_ok=True)
+
+PROF = [(0.05, "#cfeeff"), (0.3, "#7ccaf5"), (0.6, "#2b8fd6"), (1.2, "#0b4fa8"), (2.5, "#061f5c")]
+PELI = ["#f4de29", "#fa9e0f", "#ed540a", "#d1190a", "#8c0519", "#40001f"]
+COMP = {1: "#1a59d9", 2: "#e61a1a", 3: "#ffa600"}
+hx = lambda c: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
+
+def rampa(h):
+    v = np.nan_to_num(h, nan=0.0); x = [p for p, _ in PROF]; C = np.array([hx(c) for _, c in PROF])
+    rgb = np.stack([np.interp(v, x, C[:, k]) for k in range(3)]).astype(np.uint8)
+    a = np.where(v > 0.05, 235, 0).astype(np.uint8); return np.concatenate([rgb, a[None]])
+
+def paleta(cl, pal):
+    out = np.zeros((4,) + cl.shape, np.uint8)
+    for k, c in pal.items():
+        m = cl == k; out[:3, m] = hx(c)[:, None]; out[3, m] = 230
+    return out
+
+def a_mercator(src, banda_fn, nombre, rs=Resampling.nearest, dst_nodata=None):
+    """Reproyecta las bandas crudas a EPSG:3857 y recién después colorea (así no se mezclan clases)."""
+    with rasterio.open(src) as s:
+        T, W, H = calculate_default_transform(s.crs, "EPSG:3857", s.width, s.height, *s.bounds)
+        arr = np.full((s.count, H, W), dst_nodata if dst_nodata is not None else 0, s.dtypes[0])
+        for b in range(s.count):
+            reproject(rasterio.band(s, b + 1), arr[b], src_transform=s.transform, src_crs=s.crs, dst_transform=T, dst_crs="EPSG:3857",
+                      src_nodata=s.nodata, dst_nodata=dst_nodata if dst_nodata is not None else 0, resampling=rs)
+    rgba = banda_fn(arr)
+    prof = dict(driver="GTiff", width=W, height=H, count=4, dtype="uint8", crs="EPSG:3857", transform=T, compress="deflate",
+                tiled=True, photometric="RGB", alpha="YES")
+    with rasterio.open(os.path.join(OUT, nombre + ".tif"), "w", **prof) as d: d.write(rgba)
+    print("%-22s %d×%d  (%.0f %% con dato)" % (nombre, W, H, 100 * (rgba[3] > 0).mean()))
+
+def s2_color(fecha):
+    """Sentinel-2 en color natural recortado al valle + 1 km (el resto del recuadro no hace falta en el visor)."""
+    V = np.load(B + r"\SATELITE\valle10.npy")
+    lejos = ndi.distance_transform_edt(~V) > 100                              # celdas de 10 m: 1 km
+    with rasterio.open(os.path.join(Q, "sentinel2_%s_color.tif" % fecha)) as s:
+        i0 = int(round((6551010 - s.bounds.top) / 10)); j0 = int(round((s.bounds.left - 2370345) / 10))
+        m = ~lejos[i0:i0 + s.height, j0:j0 + s.width]
+        A = s.read(); A[:, ~m] = 0; prof = s.profile
+    tmp = os.path.join(OUT, "_s2_%s_rec.tif" % fecha)
+    with rasterio.open(tmp, "w", **dict(prof, compress="deflate")) as d: d.write(A)
+    def fn(a):
+        al = np.where(a.max(0) > 0, 255, 0).astype(np.uint8); return np.concatenate([a.astype(np.uint8), al[None]])
+    a_mercator(tmp, fn, "s2_%s" % fecha, rs=Resampling.bilinear); os.remove(tmp)
+
+CAPAS = {}
+for q in ("125", "200", "250", "300"):
+    CAPAS["prof_%s" % q] = (lambda q=q: a_mercator(os.path.join(Q, "iber_%s_hmax_15m.tif" % q), lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "prof_%s" % q, dst_nodata=-9999.0))
+    CAPAS["peli_%s" % q] = (lambda q=q: a_mercator(os.path.join(Q, "iber_%s_peligro_15m.tif" % q), lambda a: paleta(a[0], {k + 1: c for k, c in enumerate(PELI)}), "peli_%s" % q))
+CAPAS["prof_hecras_200"] = lambda: a_mercator(os.path.join(Q, "hecras_200_hmax_15m.tif"), lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "prof_hecras_200", dst_nodata=-9999.0)
+for f in ("20260502", "20261108", "20261113"):
+    CAPAS["s2_%s" % f] = (lambda f=f: s2_color(f))
+for corrida, nom in (("v4_n035", "comp_rev1_200"), ("v5_n035", "comp_rev2_200"), ("q125_v5", "comp_rev2_125")):
+    CAPAS[nom] = (lambda c=corrida, n=nom: a_mercator(os.path.join(S2, "comp_20261113_%s.tif" % c), lambda a: paleta(a[0], COMP), n))
+
+for k in (sys.argv[1:] or CAPAS): CAPAS[k]()

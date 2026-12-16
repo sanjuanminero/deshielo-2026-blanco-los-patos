@@ -1,0 +1,326 @@
+/* Visor del deshielo de noviembre de 2026 · ríos Blanco y de los Patos (DAMS S.R.L.) */
+"use strict";
+
+const Q = ["125", "200", "250", "300"];
+const Q_NOTA = { "125": "≈ 13/11", "200": "calibrado", "250": "si sube", "300": "si sube" };
+const HC = ["#f4de29", "#fa9e0f", "#ed540a", "#d1190a", "#8c0519", "#40001f"];
+const HT = ["H1 · seguro para personas, vehículos y edificios", "H2 · inseguro para vehículos chicos", "H3 · inseguro para vehículos, niños y mayores",
+            "H4 · inseguro para todas las personas y vehículos", "H5 · inseguro para todos; edificios con diseño especial", "H6 · cualquier edificio puede fallar"];
+const CLS = { 1: ["#f4de29", "menos de 30 cm"], 2: ["#fa9e0f", "30 cm a 1 m"], 3: ["#d1190a", "más de 1 m"] };
+const FECHAS = ["20241113", "20251113", "20251215", "20260407", "20260502", "20260820", "20260916", "20261014", "20261024", "20261103", "20261105", "20261108", "20261113"];
+const WAYBACK = { "2014": 18691, "2020": 46399, "2025": 43291 };
+const OBS_NOMBRE = { barreal_san_martin: "Barreal · calle San Martín (parador)", barreal_matadero: "Barreal · defensa del Matadero", tamberias_costanera: "Tamberías · costanera",
+                     pioneros: "Pasarela Los Pioneros", rp400: "RP 400 (acceso a Las Hornillas)" };
+
+const E = { q: "200", tab: "impacto", zona: null, capa: "prof", fecha: "20261113", comp: "comp_rev2_200", R: null };
+const $ = (s, r = document) => r.querySelector(s);
+const fmt = (v, d = 1) => v == null ? "–" : Number(v).toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fFecha = f => `${f.slice(6)}/${f.slice(4, 6)}/${f.slice(0, 4)}`;
+const fCorta = f => `${+f.slice(6)}/${+f.slice(4, 6)}${f.slice(0, 4) === "2026" ? "" : "/" + f.slice(2, 4)}`;
+const cache = {};
+const traer = u => cache[u] || (cache[u] = fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }));
+
+/* ------------------------------------------------------------------ mapa */
+const mapa = L.map("mapa", { zoomControl: true, preferCanvas: true, minZoom: 8, maxZoom: 18 });
+const esri = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 19, attribution: "Imagen: Esri, Maxar, Earthstar Geographics" }).addTo(mapa);
+const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" });
+const nombres = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+  { maxZoom: 19, pane: "overlayPane", opacity: .85 });
+L.control.layers({ "Imagen satelital (Esri)": esri, "Mapa (OpenStreetMap)": osm }, { "Nombres de lugares": nombres }, { position: "topright" }).addTo(mapa);
+mapa.attributionControl.addAttribution("Modelación © DAMS S.R.L. · Sentinel-2: Copernicus (ESA) · vías y edificios © OpenStreetMap");
+L.control.scale({ imperial: false }).addTo(mapa);
+
+["raster", "izq", "der", "vector", "puntos"].forEach((p, k) => { mapa.createPane(p); mapa.getPane(p).style.zIndex = 380 + k * 10; });
+
+const teselas = (capa, o = {}) => L.tileLayer(`teselas/${capa}/{z}/{x}/{y}.png`, Object.assign({ minNativeZoom: 9, maxNativeZoom: capa.startsWith("s2_") ? 14 : 15, maxZoom: 18,
+  pane: "raster", opacity: .85, errorTileUrl: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" }, o));
+const wayback = (anio, o = {}) => L.tileLayer(`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${WAYBACK[anio]}/{z}/{y}/{x}`,
+  Object.assign({ maxZoom: 19, attribution: "Esri World Imagery Wayback" }, o));
+
+const G = { raster: null, caminos: L.layerGroup().addTo(mapa), edificios: L.layerGroup().addTo(mapa), sat: L.layerGroup().addTo(mapa),
+            ref: L.layerGroup().addTo(mapa), noticias: L.layerGroup().addTo(mapa), izq: null, der: null };
+
+function ponerRaster(capa, opac) {
+  if (G.raster) mapa.removeLayer(G.raster);
+  G.raster = capa ? teselas(capa, { opacity: opac ?? .85 }).addTo(mapa) : null;
+}
+
+/* ------------------------------------------------------------------ cortina antes/después */
+const cortina = $("#cortina"), rango = $("#cortina-rango");
+function recortar() {
+  if (cortina.hidden) return;
+  const tam = mapa.getSize(), x = tam.x * rango.value / 100;
+  const nw = mapa.containerPointToLayerPoint([0, 0]), se = mapa.containerPointToLayerPoint(tam), cx = nw.x + x;
+  mapa.getPane("izq").style.clip = `rect(${nw.y}px, ${cx}px, ${se.y}px, ${nw.x}px)`;
+  mapa.getPane("der").style.clip = `rect(${nw.y}px, ${se.x}px, ${se.y}px, ${cx}px)`;
+  $(".cortina-linea").style.left = x + "px";
+}
+rango.addEventListener("input", recortar); mapa.on("move zoom resize", recortar);
+function ponerCortina(izq, der, tIzq, tDer) {
+  [G.izq, G.der].forEach(l => l && mapa.removeLayer(l)); G.izq = G.der = null;
+  if (!izq) { cortina.hidden = true; ["izq", "der"].forEach(p => mapa.getPane(p).style.clip = ""); return; }
+  G.izq = izq.addTo(mapa); G.der = der.addTo(mapa);
+  $("#cortina-izq").textContent = "◀ " + tIzq; $("#cortina-der").textContent = tDer + " ▶";
+  cortina.hidden = false; recortar();
+}
+const capaCortina = (clave, lado) => clave.startsWith("wb") ? wayback(clave.slice(2), { pane: lado }) :
+  clave === "esri" ? L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, pane: lado }) :
+  teselas(clave, { pane: lado, opacity: 1 });
+
+/* ------------------------------------------------------------------ capas vectoriales */
+async function caminos(q) {
+  G.caminos.clearLayers();
+  const gj = await traer(`datos/caminos_${q}.geojson`);
+  L.geoJSON(gj, { pane: "vector", style: f => ({ color: CLS[f.properties.cls][0], weight: f.properties.zona === "camino" ? 5 : 4.5, opacity: 1, lineCap: "round" }),
+    onEachFeature: (f, l) => { const p = f.properties;
+      l.bindPopup(`<b>${p.via}</b><br>${p.clase}<br>${fmt(p.largo_m, 0)} m con agua · hasta ${fmt(p.h_max, 2)} m de profundidad<br><span class="nota">${q} m³/s sostenidos (Iber, malla de 15 m)</span>`); } }).addTo(G.caminos);
+  // traza del camino a El Pachón (fina, blanca) para ver dónde NO llega el agua
+  const tr = await traer("datos/camino_traza.geojson");
+  L.geoJSON(tr, { pane: "vector", style: { color: "#ffffff", weight: 2, opacity: .7, dashArray: "1 0" }, interactive: false }).addTo(G.caminos).bringToBack();
+}
+async function edificios(q) {
+  G.edificios.clearLayers();
+  const gj = await traer(`datos/edificios_${q}.geojson`);
+  L.geoJSON(gj, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 6, color: "#fff", weight: 1.5, fillColor: f.properties.agua_a_m === 0 ? "#ff00c8" : "#b44dff", fillOpacity: .95 }),
+    onEachFeature: (f, l) => l.bindPopup(`<b>Construcción</b><br>${f.properties.agua_a_m === 0 ? "con agua" : `agua a ${f.properties.agua_a_m} m`} · agua cercana de hasta ${fmt(f.properties.h_cerca, 2)} m<br><span class="nota">${q} m³/s · edificios de OpenStreetMap</span>`) }).addTo(G.edificios);
+}
+async function aguaSat(fecha, estilo) {
+  G.sat.clearLayers(); if (!fecha) return;
+  const gj = await traer(`datos/agua_sat_${fecha}.geojson`);
+  L.geoJSON(gj, { pane: "vector", interactive: false, style: Object.assign({ color: "#00e5ff", weight: 1.2, fillColor: "#00c8ff", fillOpacity: .35 }, estilo || {}) }).addTo(G.sat);
+}
+async function referencias() {
+  const s = await traer("datos/sitios.geojson");
+  L.geoJSON(s, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 4.5, color: "#10203a", weight: 1.5, fillColor: "#f3c323", fillOpacity: 1 })
+    .bindTooltip(f.properties.nombre.replace(/ \(.*\)/, ""), { className: "rotulo-mapa", direction: "right", offset: [6, 0] }),
+    onEachFeature: (f, l) => l.on("click", () => l.bindPopup(popupSitio(f.properties.nombre)).openPopup()) }).addTo(G.ref);
+  const k = await traer("datos/camino_km.geojson");
+  L.geoJSON(k, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 2.5, color: "#fff", weight: 1, fillColor: "#10203a", fillOpacity: 1, interactive: false })
+    .bindTooltip("km " + f.properties.km, { permanent: true, className: "km-mapa", direction: "right", offset: [4, 0] }) }).addTo(G.ref);
+  const verKm = () => { const z = mapa.getZoom(); G.ref.eachLayer(g => g.eachLayer && g.eachLayer(m => { if (m.getTooltip && m.getTooltip()?.options.permanent) z >= 12 ? m.openTooltip() : m.closeTooltip(); })); };
+  mapa.on("zoomend", verKm); verKm();
+  const n = await traer("datos/noticias.geojson");
+  L.geoJSON(n, { pane: "puntos", style: { color: "#f278e1", weight: 3, dashArray: "6 5" },
+    pointToLayer: (f, ll) => L.marker(ll, { icon: L.divIcon({ className: "", html: '<div style="color:#f278e1;font-size:20px;text-shadow:0 0 3px #000">★</div>', iconSize: [20, 20], iconAnchor: [10, 10] }) }),
+    onEachFeature: (f, l) => { const p = f.properties; l.bindPopup(`<b>${p.lugar}</b><br>${p.fecha}: «${p.noticia}»<br><span class="nota">${p.fuente}</span>`); } }).addTo(G.noticias);
+}
+function popupSitio(nom) {
+  const filas = Q.map(q => { const h = E.R.escenarios[q].hitos[nom]; return h ? `<tr${q === E.q ? ' class="sel"' : ""}><td>${q}</td><td class="n">${h.agua_a_m === 0 || h.h > 0 ? fmt(h.h, 2) + " m" : "seco"}</td><td class="n">${fmt(h.v, 1)}</td><td class="n">${h.peligro ? "H" + h.peligro : "–"}</td></tr>` : ""; }).join("");
+  return `<b>${nom}</b><table><tr><th>m³/s</th><th class="n">prof. (P90)</th><th class="n">vel. m/s</th><th class="n">peligro</th></tr>${filas}</table>`;
+}
+
+/* ------------------------------------------------------------------ leyenda */
+function leyenda(bloques) {
+  $("#leyenda").innerHTML = bloques.filter(Boolean).map(b => `<div class="bloque">${b}</div>`).join("");
+}
+const L_PROF = `<h4>Profundidad del agua</h4><div class="grad" style="background:linear-gradient(90deg,#cfeeff,#7ccaf5 12%,#2b8fd6 24%,#0b4fa8 48%,#061f5c)"></div><div class="escala"><span>5 cm</span><span>0,6</span><span>1,2</span><span>2,5 m</span></div>`;
+const L_PELI = `<h4>Peligrosidad (ARR 2019)</h4>` + HC.map((c, k) => `<div class="it"><span class="sw" style="background:${c}"></span>${HT[k]}</div>`).join("");
+const L_CAM = `<h4>Vías con agua encima</h4>` + Object.values(CLS).map(([c, t]) => `<div class="it"><span class="sw linea" style="background:${c}"></span>${t}</div>`).join("") +
+  `<div class="it"><span class="sw linea" style="background:#fff"></span>camino a El Pachón (seco)</div><div class="it"><span class="sw" style="background:#b44dff;border-radius:50%;width:11px"></span>construcción a menos de 50 m del agua</div>`;
+const L_SAT = f => `<h4>Agua vista por Sentinel-2</h4><div class="it"><span class="sw" style="background:rgba(0,200,255,.45);border:1px solid #00e5ff"></span>${fFecha(f)}</div>`;
+const L_COMP = `<h4>Modelo contra satélite (13/11)</h4><div class="it"><span class="sw" style="background:#1a59d9"></span>agua en los dos</div><div class="it"><span class="sw" style="background:#e61a1a"></span>sólo el satélite (el modelo no la ve)</div><div class="it"><span class="sw" style="background:#ffa600"></span>sólo el modelo</div>`;
+
+/* ------------------------------------------------------------------ selector de caudal */
+function chips() {
+  $("#chips-caudal").innerHTML = Q.map(q => `<button class="chip${q === E.q ? " activa" : ""}" data-q="${q}">${q}<small>m³/s · ${Q_NOTA[q]}</small></button>`).join("");
+  $("#chips-caudal").querySelectorAll(".chip").forEach(b => b.onclick = () => { E.q = b.dataset.q; chips(); render(); });
+}
+
+/* ------------------------------------------------------------------ pestaña Impacto */
+const camSat = s => s.caminos_1311.filter(c => c.via.startsWith("Camino a El Pachón") && c.con_agua_m >= 100);   // tramos con más de 100 m con agua encima (informe Rev. 2)
+const ZONAS_ORDEN = ["barreal", "calingasta", "tamberias"];
+function hojaImpacto() {
+  const R = E.R, q = E.q, s = R.satelite;
+  const obs = id => (R.escenarios[q].observaciones.find(o => o.id === id) || {});
+  const satObs = id => Object.entries(s.observaciones).map(([f, l]) => [f, (l.find(x => x[0] === id) || [])[1]]);
+  const sm = satObs("barreal_san_martin"), mt = satObs("barreal_matadero");
+  const tarjeta = (z, cuerpo, detalle) => `<div class="tarjeta${E.zona === z ? " abierta" : ""}" data-zona="${z}">${cuerpo}<div class="detalle">${detalle}</div></div>`;
+  const cifras = (a) => `<div class="cifras">${a.map(([v, t, al]) => `<div class="cifra${al ? " alerta" : ""}"><b>${v}</b><span>${t}</span></div>`).join("")}</div>`;
+  const barrasQ = (fn, u, d = 1) => `<div class="barras">${Q.map(qq => { const v = fn(qq), mx = Math.max(...Q.map(fn)) || 1; return `<div class="bfila"><span>${qq} m³/s</span><span class="bcaja"><span class="b" style="width:${100 * v / mx}%;background:${qq === q ? "#f3c323" : "#4f6a96"}"></span></span><span class="v">${fmt(v, d)} ${u}</span></div>`; }).join("")}</div>`;
+  const vias = (z) => { const v = R.zonas[z][q].vias; return v.length ? `<table><tr><th>Calle o ruta</th><th class="n">m con agua</th></tr>${v.map(([n, m]) => `<tr><td>${n}</td><td class="n">${fmt(m, 0)}</td></tr>`).join("")}</table>` : '<p class="nota">Ninguna calle con agua encima.</p>'; };
+  let h = `<p>Qué toca el río si el deshielo <b>sostiene</b> cada caudal. Tocá una zona para verla en el mapa: el agua en azul por profundidad, las vías con agua encima en amarillo, naranja y rojo, y en celeste el agua que vio el satélite el 13/11.</p>`;
+  const zB = R.zonas.barreal[q];
+  h += tarjeta("barreal", `<div class="cab"><b>Barreal</b><span>Villa Pituil – Sorocayense</span></div>` + cifras([
+      [fmt(obs("barreal_matadero").h_cerca_m, 2) + " m", "de agua al pie de la defensa del Matadero", true],
+      [fmt(zB.calles_km, 2) + " km", "de calles y caminos con agua", zB.calles_km > 0],
+      [fmt(zB.cultivos_ha, 1) + " ha", "de cultivos con agua"]]),
+    `<h3>Lo que vio el satélite</h3><p>El brazo principal del río se corrió hacia el pueblo: la distancia del agua a la calle San Martín pasó de <span class="dest">${sm.map(([f, v]) => `${typeof v === "number" ? fmt(v, 0) + " m" : v} (${fCorta(f)})`).join(" → ")}</span>, y a la defensa del Matadero de ${mt.filter(x => typeof x[1] === "number").map(([f, v]) => `${fmt(v, 0)} m (${fCorta(f)})`).join(" → ")}. Ese brazo ya aparece en la imagen de alta resolución de 2020 (pestaña Satélite).</p>
+     <h3>Con ${q} m³/s sostenidos</h3><table>
+      <tr><td>Agua al pie del Matadero</td><td class="n">${fmt(obs("barreal_matadero").h_cerca_m, 2)} m de profundidad</td></tr>
+      <tr><td>Parador de calle San Martín</td><td class="n">agua a ${fmt(obs("barreal_san_martin").agua_a_m, 0)} m · ${fmt(obs("barreal_san_martin").h_cerca_m, 2)} m</td></tr>
+      <tr><td>Construcciones a menos de 50 m del agua</td><td class="n">${zB.edificios_50m}</td></tr>
+      <tr><td>Superficie con agua en la zona</td><td class="n">${fmt(zB.agua_km2, 2)} km² (${fmt(zB.agua_30_km2, 2)} con más de 30 cm)</td></tr>
+      <tr><td>Llegada del aumento (200 m³/s)</td><td class="n">${R.llegada_200_h.Barreal} h después de que empieza a subir</td></tr></table>
+     <h3>Calles y caminos con agua</h3>${vias("barreal")}
+     <h3>Cultivos con agua según el caudal</h3>${barrasQ(qq => R.zonas.barreal[qq].cultivos_ha, "ha")}
+     <p class="nota">El pueblo queda fuera del agua en todos los escenarios; lo expuesto es el borde oeste (parador, defensa del Matadero, chacras bajas al norte).</p>`);
+  const zC = R.zonas.calingasta[q];
+  h += tarjeta("calingasta", `<div class="cab"><b>Calingasta</b><span>La Isla – La Junta</span></div>` + cifras([
+      [zC.edificios_50m, "construcciones a menos de 50 m del agua", zC.edificios_50m > 0],
+      [fmt(zC.calles_km, 2) + " km", "de calles y caminos con agua", zC.calles_km > 0],
+      [fmt(zC.cultivos_ha, 1) + " ha", "de cultivos con agua", true]]),
+    `<h3>Lo que vio el satélite</h3><p>El 13/11 el agua ocupaba 140 ha de vegetación de ribera que en 2025 estaba seca; 98 ha están entre Calingasta y La Junta y 40 ha entre La Isla y Calingasta. Junto al puente de la avenida Argentina quedan cinco construcciones a menos de 50 m del agua.</p>
+     <h3>Con ${q} m³/s sostenidos</h3><table>
+      <tr><td>Construcciones a menos de 50 m (con agua)</td><td class="n">${zC.edificios_50m} (${zC.edificios_mojados})</td></tr>
+      <tr><td>Superficie con agua en la zona</td><td class="n">${fmt(zC.agua_km2, 2)} km² (${fmt(zC.agua_30_km2, 2)} con más de 30 cm)</td></tr>
+      <tr><td>Aforo de Calingasta</td><td class="n">${fmt(R.escenarios[q].hitos["Aforo Los Patos en Calingasta (11213)"].h, 2)} m de profundidad</td></tr>
+      <tr><td>Llegada del aumento (200 m³/s)</td><td class="n">${R.llegada_200_h.Calingasta} h</td></tr></table>
+     <h3>Calles y caminos con agua</h3>${vias("calingasta")}
+     <h3>Cultivos con agua según el caudal</h3>${barrasQ(qq => R.zonas.calingasta[qq].cultivos_ha, "ha")}`);
+  const cq = R.camino[q];
+  h += tarjeta("camino", `<div class="cab"><b>Camino a El Pachón</b><span>traza IATASA · km 0 en la junta</span></div>` + cifras([
+      [fmt(cq.km_agua, 1) + " km", "con agua encima", true], [fmt(cq.km_30, 1) + " km", "con más de 30 cm", true],
+      [camSat(s).length, "tramos con agua vistos por el satélite el 13/11"]]),
+    `<p>El satélite vio agua sobre el camino el 13/11 en ${camSat(s).length} tramos (entre ellos el corte del km 31 del 11/11); el modelo los predice a todos. En el mapa la traza va en blanco donde queda seca.</p>
+     <h3>Km de camino con agua según el caudal</h3>${barrasQ(qq => R.camino[qq].km_agua, "km")}
+     <h3>Tramos de más de 100 m con agua (${q} m³/s)</h3>${cq.tramos.length ? `<table><tr><th>desde km</th><th>hasta km</th><th class="n">prof. máx.</th><th class="n">peligro</th></tr>${cq.tramos.map(t => `<tr><td>${fmt(t.km_ini, 1)}</td><td>${fmt(t.km_fin, 1)}</td><td class="n">${fmt(t.h_max, 2)} m</td><td class="n">H${t.peligro}</td></tr>`).join("")}</table>` : '<p class="nota">Con 125 m³/s el detalle por tramo se ve en el mapa.</p>'}
+     <p class="nota">El campamento Sombreros queda seco en todos los escenarios (a unos 100 m del agua y 12 m por encima del nivel de 300 m³/s).</p>`);
+  const zT = R.zonas.tamberias[q];
+  h += tarjeta("tamberias", `<div class="cab"><b>Tamberías y Los Pioneros</b><span>Hilario – Colón</span></div>` + cifras([
+      [fmt(obs("pioneros").h_cerca_m, 2) + " m", "de agua en los accesos a la pasarela Los Pioneros", true],
+      [fmt(zT.calles_km, 2) + " km", "de calles y caminos con agua", zT.calles_km > 0],
+      [fmt(obs("tamberias_costanera").agua_a_m, 0) + " m", "del agua a la costanera de Tamberías"]]),
+    `<p>La pasarela Los Pioneros (diseñada para menos de 70 m³/s) queda con el agua en los accesos, como informó la prensa; calle Maipú en el cruce tenía 410 m con agua el 13/11. Ni el modelo ni el satélite ven el brazo contra la costanera de Tamberías que informó la prensa: el agua más cercana está a unos 300 m.</p>
+     <h3>Calles y caminos con agua</h3>${vias("tamberias")}`);
+  h += `<h2>Todo el tramo</h2><table><tr><th></th>${Q.map(qq => `<th class="n">${qq}</th>`).join("")}</tr>
+     <tr><td>Superficie con agua (km²)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].area_km2, 1)}</td>`).join("")}</tr>
+     <tr><td>… con más de 30 cm</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].area_30_km2, 1)}</td>`).join("")}</tr>
+     <tr><td>Cultivos con agua (ha)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].cultivos_ha, 1)}</td>`).join("")}</tr>
+     <tr><td>Camino a El Pachón (km)</td>${Q.map(qq => `<td class="n">${fmt(R.camino[qq].km_agua, 1)}</td>`).join("")}</tr>
+     <tr><td>Peligro H5 + H6 (km²)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].peligro_km2.H5 + R.escenarios[qq].peligro_km2.H6, 1)}</td>`).join("")}</tr></table>
+     <p class="nota">Vías y construcciones de OpenStreetMap: donde el mapeo está incompleto puede haber más construcciones expuestas que las contadas.</p>`;
+  $("#tab-impacto").innerHTML = h;
+  $("#tab-impacto").querySelectorAll(".tarjeta").forEach(t => t.onclick = () => { if (E.zona === t.dataset.zona) return; E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
+}
+// encuadre de cada zona: entre el pueblo y el río (dos sitios de referencia), con zoom fijo
+const ENCUADRE = { barreal: [["Barreal", "Barreal"], 14, -0.010], calingasta: [["Calingasta", "Aforo Los Patos en Calingasta (11213)"], 14, -0.004],
+                   tamberias: [["Tamberías", "Puente Los Pioneros"], 14, 0] };
+async function irZona() {
+  const R = E.R;
+  if (E.zona === "camino") { const b = R.camino.bbox; mapa.flyToBounds([[b[0], b[1]], [b[2], b[3]]], { duration: 1.2, padding: [20, 20] }); return; }
+  const s = await traer("datos/sitios.geojson"), [pares, z, dlon] = ENCUADRE[E.zona];
+  const c = pares.map(n => s.features.find(f => f.properties.nombre === n).geometry.coordinates);
+  mapa.flyTo([(c[0][1] + c[1][1]) / 2, (c[0][0] + c[1][0]) / 2 + dlon], z, { duration: 1.2 });
+}
+
+/* ------------------------------------------------------------------ pestaña Escenarios */
+function hojaEscenarios() {
+  const R = E.R, q = E.q, e = R.escenarios[q];
+  let h = `<h3>Capa</h3><div class="botones">${[["prof", "Profundidad · Iber"], ["peli", "Peligrosidad"], ["hecras", "Profundidad · HEC-RAS (200)"]].map(([k, t]) => `<button class="boton${E.capa === k ? " activa" : ""}" data-capa="${k}">${t}</button>`).join("")}</div>
+    <label class="check">Transparencia <input type="range" id="opac" min="20" max="100" value="${Math.round((E.opac || .85) * 100)}"></label>
+    <h2>${q} m³/s sostenidos</h2>
+    <table><tr><td>Superficie con agua</td><td class="n">${fmt(e.area_km2, 1)} km²</td></tr><tr><td>… con más de 30 cm</td><td class="n">${fmt(e.area_30_km2, 1)} km²</td></tr>
+      <tr><td>Caudal que sale en La Junta</td><td class="n">${fmt(e.q_salida, 0)} m³/s</td></tr><tr><td>Cultivos / construido con agua</td><td class="n">${fmt(e.cultivos_ha, 1)} / ${fmt(e.construido_ha, 1)} ha</td></tr></table>
+    <h3>Peligrosidad (km²)</h3><div class="barras">${["H1", "H2", "H3", "H4", "H5", "H6"].map((k, i) => `<div class="bfila"><span>${HT[i].split(" · ")[0]} · ${HT[i].split(" · ")[1].slice(0, 22)}…</span><span class="bcaja"><span class="b" style="width:${100 * e.peligro_km2[k] / 16}%;background:${HC[i]}"></span></span><span class="v">${fmt(e.peligro_km2[k], 1)}</span></div>`).join("")}</div>
+    <h3>Sitios de control</h3><table><tr><th>Sitio</th><th class="n">prof. P90</th><th class="n">vel.</th><th class="n">peligro</th></tr>${Object.entries(e.hitos).filter(([, v]) => v.h > 0 || v.agua_a_m < 120).map(([k, v]) => `<tr><td>${k.replace(/ \(.*\)/, "")}</td><td class="n">${v.h > 0 ? fmt(v.h, 2) + " m" : `seco (agua a ${v.agua_a_m} m)`}</td><td class="n">${fmt(v.v, 1)}</td><td class="n">${v.peligro ? "H" + v.peligro : "–"}</td></tr>`).join("")}</table>
+    <h3>Cuándo llega el aumento (200 m³/s)</h3><p class="nota">Horas desde que el caudal empieza a subir en Sombreros (rampa de 6 h desde 40 m³/s).</p>
+    <div class="barras">${Object.entries(R.llegada_200_h).map(([k, v]) => `<div class="bfila"><span>${k}</span><span class="bcaja"><span class="b" style="width:${100 * v / 30}%;background:#2b8fd6"></span></span><span class="v">${v} h</span></div>`).join("")}</div>
+    <h3>Iber contra HEC-RAS (200 m³/s)</h3><table><tr><td>Superficie con agua</td><td class="n">Iber ${fmt(R.hecras_200.iber_km2, 1)} · HEC-RAS ${fmt(R.hecras_200.area_km2, 1)} km²</td></tr>
+      <tr><td>Coincidencia de las manchas</td><td class="n">${fmt(100 * R.hecras_200.jaccard, 0)} %</td></tr><tr><td>Diferencia de profundidad (mediana)</td><td class="n">${fmt(R.hecras_200.dh_mediana_m, 2)} m</td></tr></table>
+    <p class="nota">Iber 3.4 (GPU) en malla de 15 m; HEC-RAS 7.0.1 en celdas de 30 m con onda difusiva. Los dos usan el mismo terreno, la misma rugosidad y el lecho recalibrado con el satélite.</p>`;
+  $("#tab-escenarios").innerHTML = h;
+  $("#tab-escenarios").querySelectorAll("[data-capa]").forEach(b => b.onclick = () => { E.capa = b.dataset.capa; render(); });
+  $("#opac").oninput = ev => { E.opac = ev.target.value / 100; G.raster && G.raster.setOpacity(E.opac); };
+}
+
+/* ------------------------------------------------------------------ pestaña Satélite */
+function hojaSatelite() {
+  const R = E.R, s = R.satelite;
+  const tot = f => Object.values(s.serie[f] || {}).reduce((a, v) => a + v[0], 0), mx = Math.max(...FECHAS.map(tot));
+  const obsF = Object.keys(s.observaciones).sort();
+  let h = `<p>Agua detectada en imágenes <b>Sentinel-2</b> (10 m, gratuitas, Copernicus) con el índice MNDWI, que separa el agua turbia del deshielo de la grava. Tocá una fecha para ver el agua de ese día.</p>
+    <div class="linea-tiempo">${FECHAS.map(f => `<div class="lt-col${f === E.fecha ? " activa" : ""}" data-f="${f}" title="${fFecha(f)}: ${fmt(tot(f), 1)} km²"><div class="lt-val">${fmt(tot(f), tot(f) < 10 ? 1 : 0)}</div><div class="lt-bar" style="height:${70 * tot(f) / mx}%"></div><span>${fCorta(f)}</span></div>`).join("")}</div>
+    <p class="nota">km² de agua visible por fecha. En invierno (agosto a octubre) parte del río Blanco está bajo nieve o hielo y el agua se subestima allí.</p>
+    <h3>Antes y después</h3><p>Elegí qué comparar; arrastrá la línea amarilla sobre el mapa.</p>
+    <div class="botones">${[["s2_20260502|s2_20261113", "2/5 → 13/11 (Sentinel-2)"], ["s2_20261108|s2_20261113", "8/11 → 13/11 (Sentinel-2)"], ["wb2014|wb2025", "Barreal 2014 → 2025 (alta resolución)"], ["wb2020|s2_20261113", "Barreal 2020 → 13/11/2026"]]
+      .map(([k, t]) => `<button class="boton${E.cort === k ? " activa" : ""}" data-cort="${k}">${t}</button>`).join("")}<button class="boton" data-cort="">Sin cortina</button></div>
+    <h3>Cuánto se acercó el agua (satélite)</h3><table><tr><th>Lugar</th>${obsF.map(f => `<th class="n">${fCorta(f)}</th>`).join("")}</tr>${Object.keys(OBS_NOMBRE).map(id => `<tr><td>${OBS_NOMBRE[id]}</td>${obsF.map(f => { const v = (s.observaciones[f].find(x => x[0] === id) || [])[1]; return `<td class="n">${typeof v === "number" ? (v === 0 ? "agua" : fmt(v, 0) + " m") : (v || "–")}</td>`; }).join("")}</tr>`).join("")}</table>
+    <h3>Cuánto creció el agua por tramo (2/5 → 13/11)</h3><div class="barras">${s.tramos_antes_despues.map(t => `<div class="bfila"><span>${t.tramo.replace(" (camino a El Pachón)", "")}</span><span class="bcaja"><span class="b" style="width:${100 * t.despues_km2 / 4}%;background:#00c8ff"></span></span><span class="v">${fmt(t.despues_km2, 2)}</span></div>`).join("")}</div>
+    <h3>Qué tocaba el agua el 13/11</h3><table>
+      <tr><td>Tramos de calles, rutas y caminos con agua encima</td><td class="n">${s.caminos_1311.filter(c => c.con_agua_m > 0).length}</td></tr>
+      <tr><td>… del camino a El Pachón con más de 100 m con agua</td><td class="n">${camSat(s).length} (${fmt(camSat(s).reduce((a, c) => a + c.con_agua_m, 0) / 1000, 1)} km)</td></tr>
+      <tr><td>Construcciones a menos de 50 m</td><td class="n">${s.edificios_1311}</td></tr>
+      <tr><td>Vegetación de ribera ocupada (seca en 2025)</td><td class="n">${fmt(s.focos_ha, 0)} ha</td></tr></table>
+    <label class="check"><input type="checkbox" id="ver-focos" ${E.focos ? "checked" : ""}> Ver en el mapa las vías con agua y la vegetación ocupada del 13/11</label>`;
+  $("#tab-satelite").innerHTML = h;
+  $("#tab-satelite").querySelectorAll(".lt-col").forEach(c => c.onclick = () => { E.fecha = c.dataset.f; render(); });
+  $("#tab-satelite").querySelectorAll("[data-cort]").forEach(b => b.onclick = () => { E.cort = b.dataset.cort; render(); if (E.cort.includes("wb")) {             // alta resolución: acercar al Matadero y al parador de calle San Martín
+      traer("datos/noticias.geojson").then(n => { const f = n.features.find(x => x.properties.lugar.includes("Matadero")); const c = f.geometry.coordinates; mapa.flyTo([c[1], c[0] - 0.003], 16, { duration: 1.2 }); });
+    } });
+  $("#ver-focos").onchange = ev => { E.focos = ev.target.checked; render(); };
+}
+const T_CORT = { s2_20260502: "Sentinel-2 · 2/5/2026", s2_20261108: "Sentinel-2 · 8/11/2026", s2_20261113: "Sentinel-2 · 13/11/2026", wb2014: "Alta resolución · 8/1/2014", wb2020: "Alta resolución · 22/9/2020", wb2025: "Alta resolución · 15/10/2025" };
+
+/* ------------------------------------------------------------------ pestaña Calibración */
+function hojaCalibracion() {
+  const C = E.R.calibracion.corridas, run = { comp_rev1_200: "v4_n035", comp_rev2_200: "v5_n035", comp_rev2_125: "q125_v5" }[E.comp];
+  const tot = k => { const t = C[k]; const sat = t.reduce((a, x) => a + x.sat_km2, 0), amb = t.reduce((a, x) => a + x.sat_km2 * x.sat_dentro_mod_tol, 0); return 100 * amb / sat; };
+  let h = `<p>El 13/11/2026 el satélite vio <b>24 km²</b> de agua entre Sombreros y La Junta. Con esa foto se recalibró el modelo: en la revisión 1, donde sólo hay topografía de 30 m, el río iba por un único cauce grabado sobre el eje; el satélite mostró que va <b>trenzado</b>, en varios brazos, y en Barreal por otro lado. En la revisión 2 el lecho se armó con los brazos que ve el satélite.</p>
+    <div class="cifras"><div class="cifra"><b>${fmt(tot("v4_n035"), 0)} %</b><span>del agua observada dentro del modelo · revisión 1</span></div><div class="cifra alerta"><b>${fmt(tot("v5_n035"), 0)} %</b><span>revisión 2 (recalibrada), 200 m³/s</span></div><div class="cifra"><b>${fmt(tot("q125_v5"), 0)} %</b><span>revisión 2 con 125 m³/s, el caudal más probable del 13/11</span></div></div>
+    <h3>Mapa de comparación</h3><div class="botones">${[["comp_rev1_200", "Revisión 1 · 200"], ["comp_rev2_200", "Revisión 2 · 200"], ["comp_rev2_125", "Revisión 2 · 125"]].map(([k, t]) => `<button class="boton${E.comp === k ? " activa" : ""}" data-comp="${k}">${t}</button>`).join("")}</div>
+    <h3>Agua observada que el modelo moja, por tramo</h3><p class="nota">Gris: revisión 1 · amarillo: revisión 2 (200 m³/s). Tolerancia de ${E.R.calibracion.tolerancia_m} m.</p>
+    <div class="barras">${C.v5_n035.map((t, i) => { const a = C.v4_n035[i].sat_dentro_mod_tol, b = t.sat_dentro_mod_tol; return `<div class="bfila"><span>${t.tramo.replace(" (camino a El Pachón)", "")}</span><span class="bcaja"><span class="b" style="width:${100 * a}%;background:#6b7d99;bottom:50%"></span><span class="b b2" style="width:${100 * b}%;background:#f3c323"></span></span><span class="v">${fmt(100 * a, 0)}→${fmt(100 * b, 0)}%</span></div>`; }).join("")}</div>
+    <h3>Detalle de la corrida seleccionada</h3><table><tr><th>Tramo</th><th class="n">satélite km²</th><th class="n">modelo km²</th><th class="n">CSI</th><th class="n">obs. en modelo</th></tr>${C[run].map(t => `<tr><td>${t.tramo.replace(" (camino a El Pachón)", "")}</td><td class="n">${fmt(t.sat_km2, 2)}</td><td class="n">${fmt(t.mod_km2, 2)}</td><td class="n">${fmt(t.csi, 2)}</td><td class="n">${fmt(100 * t.sat_dentro_mod_tol, 0)} %</td></tr>`).join("")}</table>
+    <p class="nota"><b>CSI</b> (índice de éxito crítico) = agua en los dos ÷ agua en alguno. Un CSI bajo con casi todo el agua observada dentro del modelo indica que el modelo pone agua de más: son bordes de pocos centímetros (mediana 15 cm) que Sentinel-2 no distingue sobre la grava. Con 125 m³/s y profundidad mayor a 30 cm el modelo moja 24,9 km², casi lo mismo que el satélite (24,2 km²).</p>
+    <h3>Contraste con lo que informó la prensa</h3><table><tr><th>Lugar</th><th class="n">modelo ${E.q} m³/s</th><th class="n">cumple</th></tr>${E.R.escenarios[E.q].observaciones.map(o => `<tr><td>${OBS_NOMBRE[o.id] || o.nombre}</td><td class="n">agua a ${o.agua_a_m} m</td><td class="n ${o.cumple ? "ok" : "no"}">${o.cumple ? "sí" : "no"}</td></tr>`).join("")}</table>`;
+  $("#tab-calibracion").innerHTML = h;
+  $("#tab-calibracion").querySelectorAll("[data-comp]").forEach(b => b.onclick = () => { E.comp = b.dataset.comp; render(); });
+}
+
+/* ------------------------------------------------------------------ pestaña Método */
+function hojaMetodo() {
+  $("#tab-metodo").innerHTML = `<h2>Qué se modeló</h2>
+    <p>El deshielo de noviembre de 2026 llevó al río Blanco y al río de los Patos a caudales que no se veían en años: el 10/11 el río Calingasta había duplicado su caudal en quince días y Hidráulica advirtió picos de hasta 200 m³/s. Se modelaron <b>caudales sostenidos</b> de 125, 200, 250 y 300 m³/s desde el campamento Sombreros (río Blanco) y el río de los Patos alto hasta La Junta con el Castaño, donde nace el San Juan.</p>
+    <h3>Modelos</h3><p><b>Iber 3.4</b> (GPU), malla de 15 m, 40 m³/s de base, subida en 6 h y caudal constante hasta régimen (84 h). <b>HEC-RAS 7.0.1</b> como contraste, 30 m, 200 m³/s. Reparto 57 % Blanco – 43 % Los Patos. Peligrosidad según <i>Australian Rainfall and Runoff</i> 2019 (H1–H6), con la velocidad del régimen final.</p>
+    <h3>Terreno</h3><p>Vuelos DAMS 2020–2025, relevamientos IATASA 2021 y Copernicus GLO-30 donde no hay alta resolución. En esos tramos el lecho se armó con los brazos de agua que ve Sentinel-2 el 13/11 (revisión 2).</p>
+    <h3>Satélite</h3><p>Sentinel-2 L2A (Copernicus, vía Earth Search de AWS), 13 fechas entre noviembre de 2024 y el 13/11/2026. Agua: MNDWI &gt; 0,05, sin nubes (SCL) ni nieve, sólo lo conectado al lecho. Alta resolución histórica de Barreal: Esri World Imagery Wayback (2014, 2020 y 2025). Vías y construcciones: OpenStreetMap. Coberturas: ESA WorldCover 2021.</p>
+    <h3>Limitaciones</h3><p class="nota">El caudal exacto del 13/11 no se conoce (se estima en unos 125 m³/s). El modelo es de fondo fijo: con caudal sostenido el río cambia de brazo. No incluye las defensas de enrocado: dice dónde llega el agua a su pie, no si la defensa aguanta. En los tramos con topografía de 30 m las profundidades son indicativas. Sentinel-2 no resuelve brazos de menos de unos 10 m ni agua de pocos centímetros sobre la grava.</p>
+    <h3>Fuentes de la calibración</h3><p class="nota">Gobierno de San Juan (10/11/2026), Diario Huarpe y Tiempo de San Juan (12/11), 0264 Noticias (12/11), Canal 13 San Juan, Diario de Cuyo, Diario La Provincia.</p>
+    <h3>Autoría</h3><p class="nota">DAMS S.R.L. · San Juan, Argentina · info@dams.com.ar · informe DAMS-2026-INF-LPA01 Rev. 2 (14/11/2026). Datos satelitales: contiene datos modificados de Copernicus Sentinel 2024–2026. © colaboradores de OpenStreetMap (ODbL).</p>`;
+}
+
+/* ------------------------------------------------------------------ dibujo según pestaña */
+async function render() {
+  const t = E.tab, q = E.q;
+  $("#selector-caudal").hidden = !["impacto", "escenarios", "calibracion"].includes(t);
+  G.caminos.clearLayers(); G.edificios.clearLayers(); G.sat.clearLayers();
+  if (t !== "satelite") ponerCortina(null);
+  if (t === "impacto") {
+    hojaImpacto(); ponerRaster("prof_" + q, .8); caminos(q); edificios(q); aguaSat("20261113", { fillOpacity: 0, weight: 1.4, opacity: .9, color: "#00ffd5" });
+    leyenda([L_PROF, L_CAM, `<h4>Agua del 13/11 (Sentinel-2)</h4><div class="it"><span class="sw" style="border:1.5px solid #00ffd5"></span>contorno del agua observada</div>`]);
+  } else if (t === "escenarios") {
+    hojaEscenarios();
+    ponerRaster(E.capa === "hecras" ? "prof_hecras_200" : `${E.capa}_${q}`, E.opac);
+    leyenda([E.capa === "peli" ? L_PELI : L_PROF, E.capa === "hecras" ? `<p class="nota">HEC-RAS sólo se corrió con 200 m³/s.</p>` : ""]);
+  } else if (t === "satelite") {
+    hojaSatelite(); ponerRaster(null);
+    if (E.cort) { const [a, b] = E.cort.split("|"); ponerCortina(capaCortina(a, "izq"), capaCortina(b, "der"), T_CORT[a], T_CORT[b]); } else ponerCortina(null);
+    aguaSat(E.fecha);
+    if (E.focos) {
+      const [cam, foc] = await Promise.all([traer("datos/sat_caminos_20261113.geojson"), traer("datos/sat_focos_20261113.geojson")]);
+      L.geoJSON(foc, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 5, color: "#6fdc8c", weight: 2, fillOpacity: 0 }) }).addTo(G.sat);
+      L.geoJSON(cam, { pane: "vector", style: { color: "#ff2d55", weight: 4 }, onEachFeature: (f, l) => l.bindPopup(`<b>${f.properties.via}</b><br>${fmt(f.properties.con_agua_m, 0)} m con agua el 13/11`) }).addTo(G.sat);
+    }
+    leyenda([L_SAT(E.fecha), E.focos ? `<div class="it"><span class="sw linea" style="background:#ff2d55"></span>vía con agua o a menos de 30 m (13/11)</div><div class="it"><span class="sw" style="border:2px solid #6fdc8c;border-radius:50%;width:11px"></span>vegetación de ribera ocupada</div>` : ""]);
+  } else if (t === "calibracion") {
+    hojaCalibracion(); ponerRaster(E.comp, .95); leyenda([L_COMP]);
+  } else { hojaMetodo(); ponerRaster("prof_" + q, .8); leyenda([L_PROF]); }
+}
+
+/* ------------------------------------------------------------------ arranque */
+document.querySelectorAll(".pestanas button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".pestanas button").forEach(x => x.classList.toggle("activa", x === b));
+  document.querySelectorAll(".hoja").forEach(x => x.classList.toggle("activa", x.id === "tab-" + b.dataset.tab));
+  E.tab = b.dataset.tab; render();
+});
+if (matchMedia("(max-width: 860px)").matches) $("#leyenda").classList.add("mini");
+$("#leyenda").onclick = () => $("#leyenda").classList.toggle("mini");
+$("#boton-panel").onclick = () => { $("#panel").classList.toggle("oculto"); setTimeout(() => mapa.invalidateSize(), 50); };
+
+traer("datos/resumen.json").then(R => {
+  E.R = R;
+  const bb = [R.zonas.barreal.bbox, R.zonas.calingasta.bbox, R.camino.bbox];
+  mapa.fitBounds([[Math.min(...bb.map(b => b[0])), Math.min(...bb.map(b => b[1]))], [Math.max(...bb.map(b => b[2])), Math.max(...bb.map(b => b[3]))]], { padding: [10, 10] });
+  chips(); referencias(); render();
+}).catch(err => { $("#tab-impacto").innerHTML = `<p>No se pudieron cargar los datos (${err.message}). Si abriste el archivo directamente, serví la carpeta con un servidor web.</p>`; });
