@@ -2,7 +2,7 @@
 """Visor web · paso 1: rásters coloreados (RGBA) en Web Mercator, listos para teselar con gdal2tiles.
    python 1_rasters_color.py [capa ...]      -> WEB_BUILD\<capa>.tif
 Capas: profundidad Iber 125/200/250/300 m³/s y HEC-RAS 200, peligrosidad ARR 2019 (H1–H6), imágenes Sentinel-2 en color natural
-(recortadas al valle) y mapas de comparación modelo–satélite del 13/11/2026 (Rev. 1 y Rev. 2)."""
+(recortadas al valle) y mapas de comparación modelo–satélite del 13/11/2026 (Rev. 1 y Rev. 2) y del 8/12/2026 (pico de diciembre)."""
 import os, sys, io, numpy as np, rasterio
 from rasterio.warp import calculate_default_transform, reproject, Resampling
 from scipy import ndimage as ndi
@@ -44,7 +44,7 @@ def s2_color(fecha):
     """Sentinel-2 en color natural recortado al valle + 1 km (el resto del recuadro no hace falta en el visor)."""
     V = np.load(B + r"\SATELITE\valle10.npy")
     lejos = ndi.distance_transform_edt(~V) > 100                              # celdas de 10 m: 1 km
-    with rasterio.open(os.path.join(Q, "sentinel2_%s_color.tif" % fecha)) as s:
+    with rasterio.open(os.path.join(B, "SATELITE", "QGIS_SAT", "sentinel2_%s_color.tif" % fecha)) as s:
         i0 = int(round((6551010 - s.bounds.top) / 10)); j0 = int(round((s.bounds.left - 2370345) / 10))
         m = ~lejos[i0:i0 + s.height, j0:j0 + s.width]
         A = s.read(); A[:, ~m] = 0; prof = s.profile
@@ -59,9 +59,10 @@ for q in ("125", "200", "250", "300"):
     CAPAS["prof_%s" % q] = (lambda q=q: a_mercator(os.path.join(Q, "iber_%s_hmax_15m.tif" % q), lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "prof_%s" % q, dst_nodata=-9999.0))
     CAPAS["peli_%s" % q] = (lambda q=q: a_mercator(os.path.join(Q, "iber_%s_peligro_15m.tif" % q), lambda a: paleta(a[0], {k + 1: c for k, c in enumerate(PELI)}), "peli_%s" % q))
 CAPAS["prof_hecras_200"] = lambda: a_mercator(os.path.join(Q, "hecras_200_hmax_15m.tif"), lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "prof_hecras_200", dst_nodata=-9999.0)
-for f in ("20260502", "20261108", "20261113"):
+for f in ("20260502", "20261108", "20261113", "20261208", "20261215"):
     CAPAS["s2_%s" % f] = (lambda f=f: s2_color(f))
-for corrida, nom in (("v4_n035", "comp_rev1_200"), ("v5_n035", "comp_rev2_200"), ("q125_v5", "comp_rev2_125")):
-    CAPAS[nom] = (lambda c=corrida, n=nom: a_mercator(os.path.join(S2, "comp_20261113_%s.tif" % c), lambda a: paleta(a[0], COMP), n))
+for fecha, corrida, nom in (("20261113", "v4_n035", "comp_rev1_200"), ("20261113", "v5_n035", "comp_rev2_200"), ("20261113", "q125_v5", "comp_rev2_125"),
+                           ("20261208", "v5_n035", "comp_dic_200"), ("20261208", "q300_v5", "comp_dic_300")):   # 8/12: día siguiente al pico de diciembre
+    CAPAS[nom] = (lambda f=fecha, c=corrida, n=nom: a_mercator(os.path.join(S2, "comp_%s_%s.tif" % (f, c)), lambda a: paleta(a[0], COMP), n))
 
 for k in (sys.argv[1:] or CAPAS): CAPAS[k]()

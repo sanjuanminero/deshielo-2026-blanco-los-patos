@@ -140,3 +140,7 @@ input[type=range] { accent-color: var(--amarillo); }
   .leyenda { bottom: 18px; right: 8px; font-size: 10.5px; max-width: 200px; padding: 8px; }
   .bfila { grid-template-columns: 100px 1fr 46px; }
 }
+
+/* aviso destacado (pico de diciembre) */
+.aviso { margin: 10px 0 14px; padding: 10px 12px; border-left: 4px solid #e8452c; background: rgba(232, 69, 44, .12); border-radius: 4px; font-size: 13px; line-height: 1.45; }
+.aviso b { color: #ff8a73; }

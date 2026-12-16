@@ -2,8 +2,8 @@
 """Visor web · paso 2: datos vectoriales y resúmenes (GeoJSON en WGS84 y JSON) -> WEB\datos\
   - impacto por escenario (125/200/250/300 m³/s): calles y rutas con agua (OSM), camino a El Pachón, edificios a < 50 m del agua,
     cultivos con agua, por zona (Barreal, Tamberías–Los Pioneros, Calingasta);
-  - agua detectada por Sentinel-2 en 13 fechas, exposición del 13/11 (caminos, edificios, márgenes con vegetación);
-  - sitios, noticias, traza del camino, comparación modelo–satélite por tramo (Rev. 1 y Rev. 2)."""
+  - agua detectada por Sentinel-2 en 15 fechas, exposición del 13/11, 8/12 y 15/12 (caminos, edificios, márgenes con vegetación);
+  - sitios, noticias, traza del camino, comparación modelo–satélite por tramo (Rev. 1 y Rev. 2) y comprobación con diciembre."""
 import os, sys, io, json, numpy as np, rasterio, fiona
 from rasterio.warp import reproject, Resampling
 from scipy import ndimage as ndi
@@ -186,22 +186,42 @@ guardar("noticias.geojson", nf)
 
 # ---------------------------------------------------------------- satélite
 SER = json.load(open(SAT + r"\serie.json", encoding="utf-8"))
-with fiona.open(SAT + r"\QGIS_SAT\satelite_LosPatos.gpkg", layer="agua_sentinel2") as f:
-    porf = {}
-    for x in f: porf.setdefault(x["properties"]["fecha"], []).append(x)
-for fe, xs in sorted(porf.items()):
-    guardar("agua_sat_%s.geojson" % fe.replace("-", ""), [{"type": "Feature", "geometry": geo84(shape(x["geometry"]), 4), "properties": {"ha": round(x["properties"]["area_ha"], 2)}} for x in xs])
-for l, nom in (("caminos_con_agua_20261113", "sat_caminos_20261113.geojson"), ("focos_margen_20261113", "sat_focos_20261113.geojson"), ("edificios_a_50m_20261113", "sat_edificios_20261113.geojson")):
-    with fiona.open(SAT + r"\QGIS_SAT\satelite_LosPatos.gpkg", layer=l) as f:
-        guardar(nom, [{"type": "Feature", "geometry": geo84(shape(x["geometry"]), 2), "properties": {k: (round(v, 2) if isinstance(v, float) else v) for k, v in x["properties"].items()}} for x in f])
+# agua de cada fecha: polígonos desde las máscaras S2\agua_AAAAMMDD.tif (mismo criterio que sat_exportar.py: simplificado 5 m, sin manchas < 300 m²)
+from rasterio import features
+import glob
+for f in sorted(glob.glob(SAT + r"\S2\agua_????????.tif")):
+    fe = os.path.basename(f)[5:13]
+    with rasterio.open(f) as src: a = src.read(1); Ta = src.transform
+    m = (a == 1).astype(np.uint8); xs = []
+    for g, v in features.shapes(m, mask=m == 1, transform=Ta, connectivity=8):
+        pg = shape(g).simplify(5)
+        if pg.area >= 300: xs.append({"type": "Feature", "geometry": geo84(pg, 4), "properties": {"ha": round(pg.area / 1e4, 2)}})
+    guardar("agua_sat_%s.geojson" % fe, xs)
+# qué tocaba el agua en cada fecha con exposición calculada (expo.py: antes = 2/5/2026, vegetación = 13/11/2025)
+FEXPO = ("20261113", "20261208", "20261215")
+pt84 = lambda r: {"type": "Point", "coordinates": [r5(v) for v in a84.transform(r["E"], r["N"])]}
+expo = {}
+for fe in FEXPO:
+    X = json.load(open(SAT + r"\EXPO\expo_20260502_%s.json" % fe, encoding="utf-8"))
+    guardar("sat_caminos_%s.geojson" % fe, [{"type": "Feature", "geometry": pt84(r), "properties": dict(via=r["via"], clase=r["clase"], largo_m=round(r["largo_m"]),
+             con_agua_m=round(r["con_agua_m"]), ya_antes="sí" if r["ya_antes"] else "no", tramo=r["tramo"])} for r in X["caminos"]])
+    guardar("sat_focos_%s.geojson" % fe, [{"type": "Feature", "geometry": pt84(r), "properties": dict(ha=round(r["ha"], 2), tramo=r["tramo"], cerca_de=r["cerca_de"],
+             dist_km=round(r["dist_km"], 2))} for r in X["focos"]])
+    pa = [c for c in X["caminos"] if c["via"].startswith("Camino a El Pachón") and c["con_agua_m"] >= 100]
+    expo[fe] = dict(vias_agua=sum(1 for c in X["caminos"] if c["con_agua_m"] > 0), pachon_tramos=len(pa), pachon_km=round(sum(c["con_agua_m"] for c in pa) / 1000, 1),
+                    edificios=len(X["edificios"]), focos_ha=round(sum(x["ha"] for x in X["focos"]), 0), pueblos=X["pueblos"],
+                    vias=[[c["via"], round(c["con_agua_m"])] for c in sorted(X["caminos"], key=lambda c: -c["con_agua_m"]) if not c["via"].startswith("Camino a El Pachón") and c["con_agua_m"] >= 50][:8])
 EXP = json.load(open(SAT + r"\EXPO\expo_20260502_20261113.json", encoding="utf-8"))
 OBS = json.load(open(SAT + r"\EXPO\observaciones_satelite.json", encoding="utf-8"))
 RES["satelite"] = dict(serie={fe: {t["tramo"]: [round(t["km2"], 3), round(t["valido"], 3)] for t in v} for fe, v in SER.items()},
-                       observaciones=OBS, pueblos=EXP["pueblos"], tramos_antes_despues=EXP["tramos"],
+                       observaciones=OBS, pueblos=EXP["pueblos"], tramos_antes_despues=EXP["tramos"], expo=expo,
                        caminos_1311=[dict(via=c["via"], clase=c["clase"], con_agua_m=round(c["con_agua_m"]), largo_m=round(c["largo_m"]), nuevo=not c["ya_antes"], tramo=c["tramo"]) for c in EXP["caminos"]],
                        edificios_1311=len(EXP["edificios"]), focos_ha=round(sum(f["ha"] for f in EXP["focos"]), 1))
 CMP = json.load(open(SAT + r"\comparacion_20261113.json", encoding="utf-8"))
 RES["calibracion"] = dict(fecha=CMP["fecha"], tolerancia_m=CMP["tolerancia_m"],
                           corridas={k: CMP["corridas"][k] for k in ("v4_n035", "v5_n035", "q125_v5", "q250_v5", "q300_v5")})
+# comprobación con diciembre: mismas corridas (revisión 2) contra el agua del 8/12 (día siguiente al pico) y del 15/12
+RES["calibracion"]["comprobacion"] = {fe: {k: c["corridas"][k] for k in ("q125_v5", "v5_n035", "q250_v5", "q300_v5")} for fe in ("20261113", "20261208", "20261215")
+                                      for c in [json.load(open(SAT + r"\comparacion_%s.json" % fe, encoding="utf-8"))]}
 json.dump(RES, open(os.path.join(OUT, "resumen.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print("resumen.json %.0f kB" % (os.path.getsize(os.path.join(OUT, "resumen.json")) / 1024))
