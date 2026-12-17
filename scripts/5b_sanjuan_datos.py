@@ -108,7 +108,7 @@ for q in Q:
                                "geometry": {"type": "LineString", "coordinates": [[round(v_, 6) for v_ in a_ll(*c[i])] for i in ks]}})
             run = []
     guardar("sj_vias_%s.geojson" % q, fv)
-    guardar("sj_edificios_%s.geojson" % q, [{"type": "Feature", "properties": dict(lugar=e.get("lugar"), con_agua=e["con_agua"], h=e["h"], dist_m=e["dist_m"]),
+    if False: guardar("sj_edificios_%s.geojson" % q, [{"type": "Feature", "properties": dict(lugar=e.get("lugar"), con_agua=e["con_agua"], h=e["h"], dist_m=e["dist_m"]),
                                               "geometry": {"type": "Point", "coordinates": [round(v_, 6) for v_ in a_ll(e["x"], e["y"])]}} for e in edif if e["con_agua"]])
 
 # ------------------------------------------------------------------ satélite y calibración

@@ -20,14 +20,18 @@ const esri = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/W
   { maxZoom: 19, attribution: "Imagen: Esri, Maxar, Earthstar Geographics" }).addTo(mapa);
 const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" });
 const nombres = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-  { maxZoom: 19, pane: "overlayPane", opacity: .85 }).addTo(mapa);
-L.control.layers({ "Imagen satelital (Esri)": esri, "Mapa (OpenStreetMap)": osm }, { "Nombres de lugares": nombres }, { position: "topright" }).addTo(mapa);
+  { maxZoom: 19, pane: "overlayPane", opacity: .85 });
+mapa.createPane("s2fondo"); mapa.getPane("s2fondo").style.zIndex = 250;
+const s2_1512 = L.tileLayer("teselas/sj_color_20261215/{z}/{x}/{y}.png", { minNativeZoom: 9, maxNativeZoom: 14, maxZoom: 18, pane: "s2fondo",
+  errorTileUrl: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" });
+L.control.layers({ "Imagen satelital (Esri)": esri, "Mapa (OpenStreetMap)": osm },
+  { "Sentinel-2 del 15/12/2026 (para comparar mojado y seco)": s2_1512, "Nombres de lugares": nombres }, { position: "topright", collapsed: matchMedia("(max-width: 860px)").matches }).addTo(mapa);
 mapa.attributionControl.addAttribution("Modelación © DAMS S.R.L. · Sentinel-2: Copernicus (ESA) · vías y edificios © OpenStreetMap");
 L.control.scale({ imperial: false }).addTo(mapa);
 ["raster", "izq", "der", "vector", "puntos"].forEach((p, k) => { mapa.createPane(p); mapa.getPane(p).style.zIndex = 380 + k * 10; });
 const teselas = (capa, o = {}) => L.tileLayer(`teselas/${capa}/{z}/{x}/{y}.png`, Object.assign({ minNativeZoom: 9, maxNativeZoom: 14, maxZoom: 18, pane: "raster", opacity: .85,
   errorTileUrl: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" }, o));
-const G = { raster: null, vias: L.layerGroup().addTo(mapa), edif: L.layerGroup().addTo(mapa), sat: L.layerGroup().addTo(mapa), ref: L.layerGroup().addTo(mapa), izq: null, der: null };
+const G = { raster: null, vias: L.layerGroup().addTo(mapa), sat: L.layerGroup().addTo(mapa), ref: L.layerGroup().addTo(mapa), izq: null, der: null };
 function ponerRaster(capas, opac) {
   if (G.raster) mapa.removeLayer(G.raster);
   const c = (Array.isArray(capas) ? capas : [capas]).filter(Boolean);
@@ -61,12 +65,6 @@ async function vias(q) {
     onEachFeature: (f, l) => { const p = f.properties;
       l.bindPopup(`<b>${p.via}</b>${p.lugar ? " · " + p.lugar : ""}<br>${fmt(p.m_agua, 0)} m con agua · hasta ${fmt(p.h_max, 2)} m de profundidad${p.peligro ? " · H" + p.peligro : ""}<br><span class="nota">${q} m³/s sostenidos (Iber, malla de 20 m) · progresiva km ${fmt(p.pk, 1)}</span>`); } }).addTo(G.vias);
 }
-async function edificios(q) {
-  G.edif.clearLayers();
-  const gj = await traer(`datos/sj_edificios_${q}.geojson`).catch(() => null); if (!gj) return;
-  L.geoJSON(gj, { pane: "puntos", filter: f => f.properties.con_agua, pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 5.5, color: "#fff", weight: 1.3, fillColor: "#ff00c8", fillOpacity: .95 }),
-    onEachFeature: (f, l) => l.bindPopup(`<b>Construcción</b>${f.properties.lugar ? " · " + f.properties.lugar : ""}<br>con agua alrededor (${fmt(f.properties.h, 2)} m)<br><span class="nota">${q} m³/s · edificios de OpenStreetMap</span>`) }).addTo(G.edif);
-}
 async function aguaSat(fecha, estilo) {
   G.sat.clearLayers(); if (!fecha) return;
   const gj = await traer(`datos/sj_agua_${fecha}.geojson`);
@@ -81,9 +79,9 @@ async function referencias() {
     .bindTooltip("km " + f.properties.km, { permanent: true, className: "km-mapa", direction: "right", offset: [4, 0] }) }).addTo(G.ref);
   const hi = await traer("datos/sj_hitos.geojson");
   L.geoJSON(hi, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 5, color: "#10203a", weight: 1.5, fillColor: "#f3c323", fillOpacity: 1 })
-    .bindTooltip(f.properties.nombre, { className: "rotulo-mapa", direction: "right", offset: [6, 0] }),
+    .bindTooltip(f.properties.nombre, { permanent: true, className: "rotulo-mapa hito", direction: "right", offset: [6, 0] }),
     onEachFeature: (f, l) => l.on("click", () => l.bindPopup(popupHito(f.properties.nombre)).openPopup()) }).addTo(G.ref);
-  const verKm = () => { const z = mapa.getZoom(); G.ref.eachLayer(g => g.eachLayer && g.eachLayer(m => { if (m.getTooltip && m.getTooltip()?.options.permanent) z >= 12 ? m.openTooltip() : m.closeTooltip(); })); };
+  const verKm = () => { const z = mapa.getZoom(); G.ref.eachLayer(g => g.eachLayer && g.eachLayer(m => { if (m.getTooltip && m.getTooltip()?.options.permanent) { const t = m.getTooltip(); (z >= (t.options.className.includes("hito") ? 11 : 12)) ? m.openTooltip() : m.closeTooltip(); } })); };
   mapa.on("zoomend", verKm); verKm();
 }
 function popupHito(nom) {
@@ -93,11 +91,11 @@ function popupHito(nom) {
 }
 
 /* ------------------------------------------------------------------ leyenda */
-function leyenda(b) { $("#leyenda").innerHTML = b.filter(Boolean).map(x => `<div class="bloque">${x}</div>`).join(""); }
+function leyenda(b) { b = b.concat([L_REF]); $("#leyenda").innerHTML = b.filter(Boolean).map(x => `<div class="bloque">${x}</div>`).join(""); }
 const L_PROF = `<h4>Profundidad del agua</h4><div class="grad" style="background:linear-gradient(90deg,#cfeeff,#7ccaf5 12%,#2b8fd6 24%,#0b4fa8 48%,#061f5c)"></div><div class="escala"><span>5 cm</span><span>0,6</span><span>1,2</span><span>2,5 m</span></div>`;
 const L_PELI = `<h4>Peligrosidad (ARR 2019)</h4>` + HC.map((c, k) => `<div class="it"><span class="sw" style="background:${c}"></span>${HT[k]}</div>`).join("");
-const L_VIAS = `<h4>Vías con agua encima</h4>` + CLS.map(([, c, t]) => `<div class="it"><span class="sw linea" style="background:${c}"></span>${t}</div>`).join("") +
-  `<div class="it"><span class="sw" style="background:#ff00c8;border-radius:50%;width:11px"></span>construcción con agua alrededor</div>`;
+const L_VIAS = `<h4>Vías con agua encima</h4>` + CLS.map(([, c, t]) => `<div class="it"><span class="sw linea" style="background:${c}"></span>${t}</div>`).join("") ;
+const L_REF = `<h4>Puntos de referencia</h4><div class="it"><span class="sw" style="background:#f3c323;border:1.5px solid #10203a;border-radius:50%;width:11px"></span>puentes, diques y pueblos sobre el río: tocá uno para ver cuánta agua tiene con cada caudal</div><div class="it"><span class="sw" style="background:#10203a;border:1px solid #fff;border-radius:50%;width:7px"></span>kilómetro del río desde la presa de Ullum</div>`;
 const L_SAT = f => `<h4>Agua vista por Sentinel-2</h4><div class="it"><span class="sw" style="background:rgba(0,200,255,.45);border:1px solid #00e5ff"></span>${fFecha(f)}</div>`;
 
 /* ------------------------------------------------------------------ selector de caudal */
@@ -115,38 +113,15 @@ function barrasQ(fn, u, d = 1) {
 }
 function hojaImpacto() {
   const R = E.R, q = E.q, e = R.escenarios[q];
-  const tarjeta = (z, cuerpo, detalle) => `<div class="tarjeta${E.zona === z ? " abierta" : ""}" data-zona="${z}">${cuerpo}<div class="detalle">${detalle}</div></div>`;
-  let h = `<p>Qué toca el río San Juan aguas abajo de Ullum si al cauce se le larga <b>cada caudal en forma sostenida</b> (lo que pasa los partidores; lo que toman los canales de riego no entra). Tocá un tramo para verlo en el mapa: el agua en azul por profundidad, las calles y caminos con agua encima en amarillo, naranja y rojo, y el contorno del agua que vio el satélite el ${fCorta(R.sat_impacto)}.</p>
-    <div class="aviso"><b>Lo que pasó.</b> ${R.relato}</div>
-    ${cifras([[e.frente_km != null ? "km " + fmt(e.frente_km, 0) : "–", `hasta donde llega el agua (${e.frente_lugar || "–"})`, true], [fmt(e.vias_km_agua, 1) + " km", "de calles y caminos con agua", e.vias_km_agua > 0], [e.edificios_con_agua, "construcciones con agua alrededor", e.edificios_con_agua > 0]])}`;
-  for (const z of R.zonas) {
-    const d = e.zonas[z.id];
-    if (!d) continue;
-    const seco = !d.alcanza;
-    const crs = (d.cruces || []).map(c => `<tr><td>${c.nombre}</td><td class="n">${c.h > 0.05 ? fmt(c.h, 2) + " m" : "seco"}</td><td class="n">${c.h > 0.05 && c.peligro ? "H" + c.peligro : "–"}</td><td class="n">${c.llegada_h != null ? fmt(c.llegada_h / 24, 1) + " d" : "–"}</td></tr>`).join("");
-    const vs = d.vias.length ? `<table><tr><th>Calle o camino</th><th class="n">m con agua</th><th class="n">prof. máx.</th></tr>${d.vias.map(v => `<tr><td>${v[0]}</td><td class="n">${fmt(v[1], 0)}</td><td class="n">${fmt(v[2], 2)} m</td></tr>`).join("")}</table>` : '<p class="nota">Ninguna vía de OpenStreetMap con agua encima.</p>';
-    h += tarjeta(z.id, `<div class="cab"><b>${z.nombre}</b><span>${z.sub} · km ${z.pk[0]}–${z.pk[1]}</span></div>` + (seco ? `<p class="nota">Con ${q} m³/s el agua no llega a este tramo.</p>` :
-      cifras([[fmt(d.area_km2, 2) + " km²", "con agua", false], [fmt(d.vias_km, 2) + " km", "de vías con agua", d.vias_km > 0], [d.edificios_con_agua, "construcciones con agua alrededor", d.edificios_con_agua > 0]])),
-      `${z.texto ? `<p>${z.texto}</p>` : ""}
-       ${crs ? `<h3>Cruces y puntos del tramo (${q} m³/s)</h3><table><tr><th>Lugar</th><th class="n">prof.</th><th class="n">peligro</th><th class="n">llega</th></tr>${crs}</table>` : ""}
-       ${seco ? "" : `<h3>Con ${q} m³/s sostenidos</h3><table>
-        <tr><td>Superficie con agua</td><td class="n">${fmt(d.area_km2, 2)} km² (${fmt(d.area_30_km2, 2)} con más de 30 cm)</td></tr>
-        <tr><td>Profundidad máxima en el cauce</td><td class="n">${fmt(d.h_max, 2)} m</td></tr>
-        <tr><td>Construcciones con agua alrededor</td><td class="n">${d.edificios_con_agua}</td></tr>
-        <tr><td>Cultivos con agua</td><td class="n">${fmt(d.cultivos_ha, 1)} ha</td></tr></table>
-       <h3>Calles y caminos con agua</h3>${vs}`}
-       <h3>Superficie con agua según el caudal</h3>${barrasQ(qq => (R.escenarios[qq].zonas[z.id] || {}).area_km2 || 0, "km²", 2)}`);
-  }
-  h += `<h2>Todo el tramo</h2><table><tr><th></th>${R.Q.map(qq => `<th class="n">${qq}</th>`).join("")}</tr>
-     <tr><td>Frente del agua (km)</td>${R.Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].frente_km, 0)}</td>`).join("")}</tr>
-     <tr><td>Superficie con agua (km²)</td>${R.Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].area_km2, 1)}</td>`).join("")}</tr>
-     <tr><td>Vías con agua (km)</td>${R.Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].vias_km_agua, 1)}</td>`).join("")}</tr>
-     <tr><td>Construcciones con agua alrededor</td>${R.Q.map(qq => `<td class="n">${R.escenarios[qq].edificios_con_agua}</td>`).join("")}</tr>
-     <tr><td>Cultivos con agua (ha)</td>${R.Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].cultivos_ha, 0)}</td>`).join("")}</tr>
-     <tr><td>Peligro H4 a H6 (km²)</td>${R.Q.map(qq => { const p = R.escenarios[qq].peligro_km2; return `<td class="n">${fmt(p.H4 + p.H5 + p.H6, 1)}</td>`; }).join("")}</tr></table>
-     <p class="nota">Vías y construcciones de OpenStreetMap; en el valle de Tulum el mapeo de construcciones es incompleto y puede haber más con agua que las contadas. «Con agua alrededor» es agua en el terreno junto a la construcción: el modelo no tiene paredes ni cercos. El modelo usa el terreno de 30 m (Copernicus) con el cauce grabado, salvo en Cochagual – 25 de Mayo, donde hay hojas del IGN de 5 m: no tiene las defensas ni los terraplenes de las calles, así que dice hasta dónde llega el agua, no si una defensa resiste.</p>`;
+  const z0 = R.zonas.find(z => z.id === E.zona), d0 = z0 && e.zonas[z0.id];
+  let h = `<p>Con <b>${q} m³/s</b> sostenidos el agua llega hasta el <b>km ${fmt(e.frente_km, 0)}</b> (${e.frente_lugar}). Hoy corren unos 22 m³/s: el 15/12 el satélite vio agua hasta el km 17,5 y el 17/12 llegó al puente de Albardón.</p>
+    <table><tr><th>Tramo</th><th class="n">km² con agua</th><th class="n">km de calles y caminos con agua</th></tr>
+    ${R.zonas.map(z => { const d = e.zonas[z.id], ok = d && d.alcanza; return `<tr class="fila-zona${E.zona === z.id ? " sel" : ""}" data-zona="${z.id}"><td>${z.nombre}<br><span class="nota">km ${fmt(z.pk[0], z.pk[0] % 1 ? 1 : 0)} a ${z.pk[1]}</span></td><td class="n">${ok ? fmt(d.area_km2, 1) : "–"}</td><td class="n">${ok ? fmt(d.vias_km, 1) : "–"}</td></tr>`; }).join("")}</table>
+    <p class="nota">Tocá un tramo para verlo en el mapa. «–»: con este caudal el agua no llega.</p>`;
+  if (z0 && d0 && d0.cruces.length) h += `<h3>${z0.nombre}: puentes y puntos con ${q} m³/s</h3><table><tr><th>Lugar</th><th class="n">profundidad</th></tr>${d0.cruces.map(c => `<tr><td>${c.nombre}</td><td class="n">${c.h > 0.05 ? fmt(c.h, 1) + " m" : "seco"}</td></tr>`).join("")}</table>`;
+  if (q === "720") h += `<p class="nota">Con 720 m³/s el modelo mete agua por un bajo junto a la Costanera de Rivadavia: el terreno de 30 m no tiene la defensa, hay que verificarlo en el terreno.</p>`;
   $("#tab-impacto").innerHTML = h;
-  $("#tab-impacto").querySelectorAll(".tarjeta").forEach(t => t.onclick = () => { if (E.zona === t.dataset.zona) return; E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
+  $("#tab-impacto").querySelectorAll(".fila-zona").forEach(t => t.onclick = () => { E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
 }
 function irZona() {
   const z = E.R.zonas.find(x => x.id === E.zona); if (!z) return;
@@ -209,10 +184,10 @@ function hojaMetodo() { $("#tab-metodo").innerHTML = E.R.metodo; }
 async function render() {
   const t = E.tab, q = E.q;
   $("#selector-caudal").hidden = !["impacto", "escenarios"].includes(t);
-  G.vias.clearLayers(); G.edif.clearLayers(); G.sat.clearLayers();
+  G.vias.clearLayers(); G.sat.clearLayers();
   if (t !== "satelite") ponerCortina(null);
   if (t === "impacto") {
-    hojaImpacto(); ponerRaster("sj_prof_" + q, .8); vias(q); edificios(q); aguaSat(E.R.sat_impacto, { fillOpacity: 0, weight: 1.4, opacity: .9, color: "#00ffd5" });
+    hojaImpacto(); ponerRaster("sj_prof_" + q, .8); vias(q); aguaSat(E.R.sat_impacto, { fillOpacity: 0, weight: 1.4, opacity: .9, color: "#00ffd5" });
     leyenda([L_PROF, L_VIAS, `<h4>Agua del ${fCorta(E.R.sat_impacto)} (Sentinel-2)</h4><div class="it"><span class="sw" style="border:1.5px solid #00ffd5"></span>contorno del agua observada</div>`]);
   } else if (t === "escenarios") {
     hojaEscenarios(); ponerRaster(E.capa === "hecras" ? "sj_prof_hecras" : `sj_${E.capa}_${q}`, E.opac); leyenda([E.capa === "peli" ? L_PELI : L_PROF]);

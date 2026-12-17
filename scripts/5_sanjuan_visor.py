@@ -61,6 +61,19 @@ def capas(corridas):
         RC.a_mercator(os.path.join(P, "hmax_20m.tif"), lambda a: RC.rampa(np.where(a[0] < -1, 0, a[0])), "sj_prof_%s" % q, dst_nodata=-9999.0)
         RC.a_mercator(os.path.join(P, "peligro_20m.tif"), lambda a: RC.paleta(a[0], {k + 1: col for k, col in enumerate(RC.PELI)}), "sj_peli_%s" % q)
 
+def fondo(f="20261215"):
+    # Sentinel-2 en color natural, todo el recuadro del modelo: fondo fijo del visor
+    # sólo el valle (dominio + 1,5 km): la imagen entera pesa 250 MB en teselas
+    src = os.path.join(SJ, "SAT", "S2", "color_%s.tif" % f)
+    with rasterio.open(src) as s_: A = s_.read(); prof = s_.profile
+    d = ndi.binary_dilation(np.load(os.path.join(M, "dominio.npy")), iterations=100)
+    ii = np.minimum(((np.arange(A.shape[1]) + 0.5) * 10 / GR["res"]).astype(int), d.shape[0] - 1); jj = np.minimum(((np.arange(A.shape[2]) + 0.5) * 10 / GR["res"]).astype(int), d.shape[1] - 1)
+    A[:, ~d[ii][:, jj]] = 0
+    tmp = os.path.join(OUT, "_color_%s.tif" % f)
+    with rasterio.open(tmp, "w", **prof) as o: o.write(A)
+    RC.a_mercator(tmp, lambda a: np.concatenate([a.astype(np.uint8), np.where(a.max(0) > 0, 255, 0).astype(np.uint8)[None]]), "sj_color_%s" % f, rs=Resampling.bilinear)
+    os.remove(tmp)
+
 def capa_cal():
     P = os.path.join(IB, "cal_fi40", "post_696h")
     RC.a_mercator(os.path.join(P, "hmax_20m.tif"), lambda a: RC.rampa(np.where(a[0] < -1, 0, a[0])), "sj_cal_prof", dst_nodata=-9999.0)
@@ -69,4 +82,5 @@ if __name__ == "__main__":
     if sys.argv[1] == "sat": sat()
     elif sys.argv[1] == "capas": capas(sys.argv[2:])
     elif sys.argv[1] == "cal": capa_cal()
+    elif sys.argv[1] == "fondo": fondo()
     elif sys.argv[1] == "datos": exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "5b_sanjuan_datos.py"), encoding="utf-8").read())

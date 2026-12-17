@@ -133,7 +133,7 @@ function leyenda(bloques) {
 const L_PROF = `<h4>Profundidad del agua</h4><div class="grad" style="background:linear-gradient(90deg,#cfeeff,#7ccaf5 12%,#2b8fd6 24%,#0b4fa8 48%,#061f5c)"></div><div class="escala"><span>5 cm</span><span>0,6</span><span>1,2</span><span>2,5 m</span></div>`;
 const L_PELI = `<h4>Peligrosidad (ARR 2019)</h4>` + HC.map((c, k) => `<div class="it"><span class="sw" style="background:${c}"></span>${HT[k]}</div>`).join("");
 const L_CAM = `<h4>Vías con agua encima</h4>` + Object.values(CLS).map(([c, t]) => `<div class="it"><span class="sw linea" style="background:${c}"></span>${t}</div>`).join("") +
-  `<div class="it"><span class="sw linea" style="background:#fff"></span>camino a El Pachón (seco)</div><div class="it"><span class="sw linea" style="background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 9px)"></span>camino a Los Azules (seco)</div><div class="it"><span class="sw" style="background:#ff00c8;border-radius:50%;width:11px"></span>construcción con agua alrededor</div>`;
+  `<div class="it"><span class="sw linea" style="background:#fff"></span>camino a El Pachón (seco)</div><div class="it"><span class="sw linea" style="background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 9px)"></span>camino a Los Azules (seco)</div>`;
 const L_SAT = f => `<h4>Agua vista por Sentinel-2</h4><div class="it"><span class="sw" style="background:rgba(0,200,255,.45);border:1px solid #00e5ff"></span>${fFecha(f)}</div>`;
 const F_IMP = { "20261113": "13/11 (≈ 125 m³/s)", "20261208": "8/12 (pico, ≈ 580 m³/s)", "20261215": "15/12" };
 const L_COMP = f => `<h4>Modelo contra satélite (${f})</h4><div class="it"><span class="sw" style="background:#1a59d9"></span>agua en los dos</div><div class="it"><span class="sw" style="background:#e61a1a"></span>sólo el satélite (el modelo no la ve)</div><div class="it"><span class="sw" style="background:#ffa600"></span>sólo el modelo</div>`;
@@ -168,21 +168,19 @@ function hojaImpacto() {
      <h3>Con ${q} m³/s sostenidos</h3><table>
       <tr><td>Agua al pie del Matadero</td><td class="n">${fmt(obs("barreal_matadero").h_cerca_m, 2)} m de profundidad</td></tr>
       <tr><td>Parador de calle San Martín</td><td class="n">agua a ${fmt(obs("barreal_san_martin").agua_a_m, 0)} m · ${fmt(obs("barreal_san_martin").h_cerca_m, 2)} m</td></tr>
-      <tr><td>Construcciones con agua alrededor</td><td class="n">${zB.edificios_mojados || 0}</td></tr>
       <tr><td>Superficie con agua en la zona</td><td class="n">${fmt(zB.agua_km2, 2)} km² (${fmt(zB.agua_30_km2, 2)} con más de 30 cm)</td></tr>
       <tr><td>Llegada del aumento (200 m³/s)</td><td class="n">${R.llegada_200_h.Barreal} h después de que empieza a subir</td></tr></table>
      <h3>Calles y caminos con agua</h3>${vias("barreal")}
      <h3>Cultivos con agua según el caudal</h3>${barrasQ(qq => R.zonas.barreal[qq].cultivos_ha, "ha")}
-     <h3>Barrio Balcón de Ansilta</h3><p>Las casas del barrio no están cargadas en OpenStreetMap: se relevaron sobre la imagen de alta resolución (102 techos, unas 166 viviendas, porque muchas son pareadas). El agua que llega es poco profunda: entra por el borde oeste del barrio, que da al lecho, y se junta en el baldío del centro de la manzana. Hasta 250 m³/s no rodea ninguna casa; con 300 m³/s rodea ${R.zonas.barreal["300"].ansilta_mojados} y con 600 m³/s rodea ${R.zonas.barreal["600"].ansilta_mojados} techos con 6 a 17 cm de agua alrededor (el modelo no tiene las paredes ni los cercos: indica agua en el terreno junto a la casa, no dentro).</p>
+     <h3>Barrio Balcón de Ansilta</h3><p>Las casas del barrio no están cargadas en OpenStreetMap: se relevaron sobre la imagen de alta resolución (102 techos, unas 166 viviendas, porque muchas son pareadas). El agua que llega es poco profunda: entra por el borde oeste del barrio, que da al lecho, y se junta en el baldío del centro de la manzana. El modelo no tiene las paredes ni los cercos: indica agua en el terreno, no dentro de las casas.</p>
      <p class="nota">El centro del pueblo queda fuera del agua en todos los escenarios, también con 600 m³/s; lo expuesto es el borde oeste (parador, defensa del Matadero, barrio Balcón de Ansilta, chacras bajas al norte).</p>`);
   const zC = R.zonas.calingasta[q];
   h += tarjeta("calingasta", `<div class="cab"><b>Calingasta</b><span>La Isla – La Junta</span></div>` + cifras([
-      [zC.edificios_mojados || 0, "construcciones con agua alrededor", zC.edificios_mojados > 0],
+      [fmt(zC.agua_km2, 2) + " km²", "con agua en la zona"],
       [fmt(zC.calles_km, 2) + " km", "de calles y caminos con agua", zC.calles_km > 0],
       [fmt(zC.cultivos_ha, 1) + " ha", "de cultivos con agua", true]]),
     `<h3>Lo que vio el satélite</h3><p>El 13/11 el agua ocupaba 140 ha de vegetación de ribera que en 2025 estaba seca; 98 ha están entre Calingasta y La Junta y 40 ha entre La Isla y Calingasta. En el pico de diciembre (8/12) la vegetación de ribera ocupada llegó a 230 ha (131 entre Calingasta y La Junta, 99 entre La Isla y Calingasta), el agua quedó a 410 m del centro del pueblo (470 m el 13/11) y entre La Isla y Calingasta el río fue más ancho que el escenario de 300 m³/s.</p>
      <h3>Con ${q} m³/s sostenidos</h3><table>
-      <tr><td>Construcciones con agua alrededor</td><td class="n">${zC.edificios_mojados || 0}</td></tr>
       <tr><td>Superficie con agua en la zona</td><td class="n">${fmt(zC.agua_km2, 2)} km² (${fmt(zC.agua_30_km2, 2)} con más de 30 cm)</td></tr>
       <tr><td>Aforo de Calingasta</td><td class="n">${fmt(R.escenarios[q].hitos["Aforo Los Patos en Calingasta (11213)"].h, 2)} m de profundidad</td></tr>
       <tr><td>Llegada del aumento (200 m³/s)</td><td class="n">${R.llegada_200_h.Calingasta} h</td></tr></table>
@@ -210,7 +208,7 @@ function hojaImpacto() {
      <tr><td>Cultivos con agua (ha)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].cultivos_ha, 1)}</td>`).join("")}</tr>
      <tr><td>Camino a El Pachón (km)</td>${Q.map(qq => `<td class="n">${fmt(R.camino[qq].km_agua, 1)}</td>`).join("")}</tr>
      <tr><td>Peligro H5 + H6 (km²)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].peligro_km2.H5 + R.escenarios[qq].peligro_km2.H6, 1)}</td>`).join("")}</tr></table>
-     <p class="nota">Vías y construcciones de OpenStreetMap, más las viviendas del barrio Balcón de Ansilta relevadas sobre imagen. Donde el mapeo está incompleto puede haber más construcciones con agua que las contadas. El modelo no tiene paredes ni cercos: «con agua alrededor» es agua en el terreno junto a la construcción, no dentro.</p>`;
+     <p class="nota">Calles y caminos de OpenStreetMap.</p>`;
   $("#tab-impacto").innerHTML = h;
   $("#tab-impacto").querySelectorAll("[data-fimp]").forEach(b => b.onclick = () => { E.fImp = b.dataset.fimp; render(); });
   $("#tab-impacto").querySelectorAll(".tarjeta").forEach(t => t.onclick = () => { if (E.zona === t.dataset.zona) return; E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
@@ -230,7 +228,7 @@ function tarjetaCalingasta(q, tarjeta, cifras) {
       <tr><td>Caudal del río Calingasta en la junta</td><td class="n">${fmt(e.q_junta, 1)} m³/s</td></tr>
       <tr><td>Camino con agua encima</td><td class="n">${fmt(cm.km_agua, 1)} km (${fmt(cm.km_30, 1)} con más de 30 cm)</td></tr>
       <tr><td>… con peligrosidad H5 o H6</td><td class="n">${fmt(cm.km_h5, 1)} km</td></tr>
-      <tr><td>Construcciones con agua alrededor</td><td class="n">${e.edificios_mojados}</td></tr>
+
       <tr><td>Calles y caminos de OpenStreetMap con agua</td><td class="n">${fmt(e.calles_km, 2)} km</td></tr>
       <tr><td>Cultivos con agua</td><td class="n">${fmt(e.cultivos_ha, 1)} ha</td></tr>
       <tr><td>Superficie con agua</td><td class="n">${fmt(e.area_km2, 2)} km² (${fmt(e.area_30_km2, 2)} con más de 30 cm)</td></tr></table>
@@ -367,7 +365,7 @@ async function render() {
   G.caminos.clearLayers(); G.edificios.clearLayers(); G.sat.clearLayers();
   if (t !== "satelite") ponerCortina(null);
   if (t === "impacto") {
-    hojaImpacto(); ponerRaster(["prof_" + q, qCal(q) && "cal_prof_" + q], .8); caminos(q); edificios(q); aguaSat(E.fImp, { fillOpacity: 0, weight: 1.4, opacity: .9, color: "#00ffd5" });
+    hojaImpacto(); ponerRaster(["prof_" + q, qCal(q) && "cal_prof_" + q], .8); caminos(q); aguaSat(E.fImp, { fillOpacity: 0, weight: 1.4, opacity: .9, color: "#00ffd5" });
     leyenda([L_PROF, L_CAM, `<h4>Agua del ${F_IMP[E.fImp]} (Sentinel-2)</h4><div class="it"><span class="sw" style="border:1.5px solid #00ffd5"></span>contorno del agua observada</div>`]);
   } else if (t === "escenarios") {
     hojaEscenarios();
