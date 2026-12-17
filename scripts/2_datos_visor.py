@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Visor web · paso 2: datos vectoriales y resúmenes (GeoJSON en WGS84 y JSON) -> WEB\datos\
-  - impacto por escenario (125/200/250/300/600 m³/s): calles y rutas con agua (OSM), camino a El Pachón, edificios a < 50 m del agua,
+  - impacto por escenario (125/200/250/300/600 m³/s): calles y rutas con agua (OSM), camino a El Pachón, edificios con agua alrededor,
     cultivos con agua, por zona (Barreal, Tamberías–Los Pioneros, Calingasta);
   - agua detectada por Sentinel-2 en 15 fechas, exposición del 13/11, 8/12 y 15/12 (caminos, edificios, márgenes con vegetación);
   - sitios, noticias, traza del camino, comparación modelo–satélite por tramo (Rev. 1 y Rev. 2) y comprobación con diciembre."""
@@ -146,7 +146,7 @@ for q, run in RUNS.items():
             if D[i, j] == 0: porz[z]["edificios_mojados"] = porz[z].get("edificios_mojados", 0) + 1
             if org: porz[z]["ansilta_50m"] = porz[z].get("ansilta_50m", 0) + 1
             if org and D[i, j] == 0: porz[z]["ansilta_mojados"] = porz[z].get("ansilta_mojados", 0) + 1
-    guardar("edificios_%s.geojson" % q, ef)
+    guardar("edificios_%s.geojson" % q, [f for f in ef if f["properties"]["agua_a_m"] == 0])
     for z, (_, a, b) in ZONAS.items():
         mz = (RAMA == 2) & (PK >= a) & (PK < b)
         RES["zonas"][z][q] = dict(calles_km=round(porz[z]["calles_m"] / 1000, 2), calles_30_km=round(porz[z]["calles_30_m"] / 1000, 2),

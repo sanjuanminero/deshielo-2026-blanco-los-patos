@@ -10,7 +10,7 @@ río Calingasta desde la quebrada de La Totora hasta la villa de Calingasta, con
 
 | Pestaña | Contenido |
 |---|---|
-| **Impacto** | Qué toca el río con 125, 200, 250, 300 y 600 m³/s sostenidos en **Barreal**, **Calingasta**, Tamberías–Los Pioneros, el **camino a El Pachón** y el **camino a Los Azules** (río Calingasta): calles y rutas con agua encima (por profundidad), construcciones a menos de 50 m del agua, cultivos con agua, distancia del agua a la defensa del Matadero y al parador de calle San Martín. |
+| **Impacto** | Qué toca el río con 125, 200, 250, 300 y 600 m³/s sostenidos en **Barreal**, **Calingasta**, Tamberías–Los Pioneros, el **camino a El Pachón** y el **camino a Los Azules** (río Calingasta): calles y rutas con agua encima (por profundidad), construcciones con agua alrededor, cultivos con agua, distancia del agua a la defensa del Matadero y al parador de calle San Martín. |
 | **Escenarios** | Profundidad y peligrosidad (ARR 2019, H1–H6) de cada caudal; HEC-RAS contra Iber con 200 y 600 m³/s; río Calingasta con los mismos caudales y los deshielos de 25 y 100 años; sitios de control; tiempo de llegada del aumento. |
 | **Satélite** | Agua detectada con Sentinel-2 en 15 fechas (nov-2024 a 15/12/2026); cortina antes/después (Sentinel-2 y alta resolución histórica de Barreal 2014, 2020 y 2025); cuánto se acercó el agua a Barreal día por día; qué tocaba el agua el 13/11. |
 | **Calibración** | Modelo contra satélite del 13/11 (calibración) y del 8/12 y 15/12 (comprobación con el pico de diciembre): mapa de coincidencias, porcentaje del agua observada que moja el modelo y CSI por tramo, revisión 1 contra revisión 2 (lecho recalibrado con los brazos que ve el satélite); comprobación del río Calingasta. |
@@ -32,10 +32,26 @@ río Calingasta desde la quebrada de La Totora hasta la villa de Calingasta, con
   encima entre la villa y el km 76, 21 km con más de 30 cm; la huella va por el fondo del valle y en muchos tramos dentro del lecho.
   En la villa el agua queda en el lecho de grava (calibrado con el satélite del 8/12, que no vio agua en el pueblo).
 
+## Río San Juan, de Ullum a Encón (`sanjuan.html`)
+
+Segunda página del visor (selector arriba a la derecha): el río San Juan aguas abajo del dique Ignacio de la Roza hasta Encón (235 km),
+con las erogaciones de noviembre y diciembre de 2026 y escenarios de suba de 15, 22, 50, 100, 300 y 720 m³/s sostenidos.
+
+- Desde el 16/11 se larga agua al río (10 m³/s, 15 desde el 23/11 y unos 22 desde principios de diciembre). El lecho de grava seca
+  se traga buena parte: el agua llegó al puente de Albardón el 17/12, la primera vez en 10 a 15 años.
+- La infiltración del lecho se calibró con Sentinel-2 (27/11, 5/12 y 15/12) y la llegada a Albardón: **40 mm/h**. Con 50 mm/h o más
+  el agua se frena antes; con 25 mm/h llega dos semanas antes de lo que pasó.
+- Hasta dónde llega el agua con cada caudal sostenido: 15 m³/s, km 15 (calle Salta); 22 m³/s, km 18 (frente a Albardón);
+  50 m³/s, km 29 (calle Rodríguez); 100 m³/s, km 50 (Caucete); 300 m³/s, km 217; 720 m³/s (crecida de 100 años por el vertedero), Encón.
+- HEC-RAS 2D contra Iber con 300 m³/s sin infiltración (km 6,5 a 55): las manchas coinciden en un 82 % y la profundidad difiere 2 cm en la mediana.
+- Con 720 m³/s el modelo mete agua en un barrio junto a la Costanera de Rivadavia por un bajo: el terreno de 30 m no tiene la defensa
+  de la Costanera y hay que verificarlo en el terreno.
+
 ## Estructura
 
 ```
-index.html, css/, js/        visor (Leaflet 1.9.4, sin compilación)
+index.html, sanjuan.html,    visor (Leaflet 1.9.4, sin compilación): Blanco · Los Patos · Calingasta, y río San Juan
+css/, js/
 datos/                       GeoJSON (WGS84) y resumen.json con todas las cifras
 teselas/<capa>/{z}/{x}/{y}   teselas PNG: profundidad, peligrosidad, Sentinel-2 y comparación modelo–satélite
 scripts/                     cómo se generó todo a partir de los resultados de Iber, HEC-RAS y Sentinel-2
@@ -46,6 +62,7 @@ Para verlo en una computadora sin publicarlo: `python -m http.server` en esta ca
 ## Fuentes y licencias
 
 - Modelación, análisis y textos: © 2026 DAMS S.R.L. (San Juan, Argentina) · informe DAMS-2026-INF-LPA01 Rev. 2.
+- Río San Juan: erogaciones según Diario Huarpe, Diario El Zonda, 0264 Noticias y Tiempo de San Juan; vertedero de Ullum según EPSE; crecida de 100 años según la tesis de Madcur; hojas del IGN de 5 m (MDE-Ar).
 - Contiene datos modificados de Copernicus Sentinel 2024–2026 (ESA), obtenidos de Earth Search (Element 84, AWS).
 - Vías y construcciones: © colaboradores de OpenStreetMap, licencia ODbL.
 - Coberturas: ESA WorldCover 2021 (CC BY 4.0).

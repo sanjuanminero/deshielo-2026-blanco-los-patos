@@ -114,7 +114,7 @@ for k, run in RUNS.items():
         e50 += 1; emo += int(D[i, j] == 0); ev50 += int(en_villa)
         ef.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [r5(v) for v in a84.transform(E_, N_)]},
                    "properties": dict(zona="rio_calingasta", agua_a_m=round(float(D[i, j])), h_cerca=round(float(Hd[i, j]), 2), barrio="")})
-    guardar("cal_edificios_%s.geojson" % k, ef)
+    guardar("cal_edificios_%s.geojson" % k, [f for f in ef if f["properties"]["agua_a_m"] == 0])
     RES["escenarios"][k] = dict(corrida=run, escenario=R["escenario"], q_junta=round(R["q_junta_pedido"], 1), q_salida=round(R.get("q_salida", float("nan")), 1),
                                 area_km2=round(R["area_mojada_km2"], 2), area_30_km2=round(R["area_30_km2"], 2), peligro_km2={a: round(v, 2) for a, v in R["peligro_km2"].items()},
                                 camino=dict(km_agua=round(float((h > 0.05).sum() * 5 / 1000), 1), km_30=round(float((h > 0.3).sum() * 5 / 1000), 1),

@@ -144,3 +144,14 @@ input[type=range] { accent-color: var(--amarillo); }
 /* aviso destacado (pico de diciembre) */
 .aviso { margin: 10px 0 14px; padding: 10px 12px; border-left: 4px solid #e8452c; background: rgba(232, 69, 44, .12); border-radius: 4px; font-size: 13px; line-height: 1.45; }
 .aviso b { color: #ff8a73; }
+
+/* selector de río (dos páginas del mismo visor) */
+.sistemas { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.sistemas a { color: var(--texto-2); text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 16px; white-space: nowrap; }
+.sistemas a:hover { color: #fff; border-color: var(--amarillo); }
+.sistemas a.activa { background: var(--amarillo); color: var(--navy); border-color: var(--amarillo); }
+@media (max-width: 860px) { .sistemas a { font-size: 10.5px; padding: 4px 7px; } .titulo h1 { font-size: 12.5px; } }
+.boton small { display: block; font-weight: 400; font-size: 9.5px; opacity: .8; }
+tr.obs td { background: rgba(243, 195, 35, .12); }
+.control { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 12px; color: var(--texto-2); }
+.control input { flex: 1; }
