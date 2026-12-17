@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deshielo 2026 · Río San Juan</title>
-<meta name="description" content="Modelación hidráulica del deshielo de noviembre y diciembre de 2026 en la cuenca del río San Juan: ríos Blanco, de los Patos y Calingasta, y el río San Juan de Ullum a Encón, con escenarios de caudal, impacto en caminos y pueblos y calibración con imágenes Sentinel-2.">
+<meta name="description" content="Modelación hidráulica del deshielo de noviembre y diciembre de 2026 en la cuenca del río San Juan: de la cordillera en Calingasta y del valle, de Ullum a Encón, con escenarios de caudal, impacto en caminos y pueblos y calibración con imágenes Sentinel-2.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -19,14 +19,14 @@
     <p id="subtitulo"></p>
   </div>
   <nav class="sistemas" aria-label="Río">
-    <a href="#patos" data-zona="patos">Blanco · Los Patos · Calingasta</a>
-    <a href="#sanjuan" data-zona="sanjuan">Río San Juan · Ullum → Encón</a>
+    <a href="#patos" data-zona="patos">Calingasta · cordillera</a>
+    <a href="#sanjuan" data-zona="sanjuan">Ullum → Encón · valle</a>
   </nav>
 </header>
 <iframe class="marco" id="marco" title="Visor del deshielo 2026"></iframe>
 <script>
 const ZONAS = {
-  patos: { src: "patos.html?v=3", sub: "Ríos Blanco, de los Patos y Calingasta · modelación hidráulica 2D (Iber y HEC-RAS) calibrada con imágenes Sentinel-2" },
+  patos: { src: "patos.html?v=3", sub: "Calingasta, de Sombreros a La Junta y el camino a Los Azules · modelación hidráulica 2D (Iber y HEC-RAS) calibrada con imágenes Sentinel-2" },
   sanjuan: { src: "sanjuan.html?v=3", sub: "De Ullum a Encón · modelación hidráulica 2D (Iber y HEC-RAS) calibrada con imágenes Sentinel-2" }
 };
 function mostrar() {
