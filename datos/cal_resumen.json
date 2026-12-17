@@ -2736,16 +2736,16 @@
 }
 },
 "hecras_600": {
-"area_km2": 5.49,
-"iber_km2": 5.59,
-"jaccard": 0.632,
+"area_km2": 5.4,
+"iber_km2": 5.41,
+"jaccard": 0.629,
 "dh_mediana_m": 0.02,
 "dh_p10_p90_m": [
 -0.17,
-0.26
+0.27
 ],
-"camino_km": 28.05,
-"camino_iber_km": 28.36,
-"camino_coincidencia": 0.76
+"camino_km": 28.02,
+"camino_iber_km": 28.55,
+"camino_coincidencia": 0.757
 }
 }
