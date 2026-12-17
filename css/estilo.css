@@ -158,3 +158,5 @@ tr.obs td { background: rgba(243, 195, 35, .12); }
 tr.fila-zona { cursor: pointer; }
 tr.fila-zona:hover td { background: rgba(255, 255, 255, .06); }
 .leaflet-tooltip.rotulo-mapa.hito { font-weight: 600; }
+body.embebido > .barra { display: none; }
+.marco { flex: 1; border: 0; width: 100%; min-height: 0; display: block; }

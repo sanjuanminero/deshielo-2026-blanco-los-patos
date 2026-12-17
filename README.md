@@ -4,7 +4,7 @@ Visor web de la modelación hidráulica del deshielo de noviembre y diciembre de
 San Juan, Argentina): el Blanco y Los Patos desde el campamento Sombreros hasta La Junta con el Castaño, donde nace el río San Juan, y el
 río Calingasta desde la quebrada de La Totora hasta la villa de Calingasta, con el camino de acceso a Los Azules.
 
-**Ver el visor:** se publica con GitHub Pages desde esta misma rama (`index.html` en la raíz).
+**Ver el visor:** https://sanjuanminero.github.io/deshielo-2026-blanco-los-patos/ (un solo link; el selector de arriba cambia entre los ríos de la cordillera y el río San Juan de Ullum a Encón).
 
 ## Qué muestra
 
@@ -50,7 +50,8 @@ con las erogaciones de noviembre y diciembre de 2026 y escenarios de suba de 15,
 ## Estructura
 
 ```
-index.html, sanjuan.html,    visor (Leaflet 1.9.4, sin compilación): Blanco · Los Patos · Calingasta, y río San Juan
+index.html                   página única con el selector de río; carga patos.html o sanjuan.html
+patos.html, sanjuan.html     visor (Leaflet 1.9.4, sin compilación): Blanco · Los Patos · Calingasta, y río San Juan
 css/, js/
 datos/                       GeoJSON (WGS84) y resumen.json con todas las cifras
 teselas/<capa>/{z}/{x}/{y}   teselas PNG: profundidad, peligrosidad, Sentinel-2 y comparación modelo–satélite
