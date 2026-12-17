@@ -2743,6 +2743,18 @@
 }
 }
 },
+"hecras_600": {
+"area_km2": 55.0,
+"iber_km2": 54.9,
+"jaccard": 0.691,
+"solo_iber_km2": 10.0,
+"solo_hecras_km2": 10.1,
+"dh_mediana_m": 0.02,
+"dh_p10_p90_m": [
+-0.28,
+0.21
+]
+},
 "satelite": {
 "serie": {
 "20241113": {
