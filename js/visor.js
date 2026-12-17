@@ -27,7 +27,6 @@ const esri = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/W
 const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" });
 const nombres = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
   { maxZoom: 19, pane: "overlayPane", opacity: .85 });
-L.control.layers({ "Imagen satelital (Esri)": esri, "Mapa (OpenStreetMap)": osm }, { "Nombres de lugares": nombres }, { position: "topright" }).addTo(mapa);
 mapa.attributionControl.addAttribution("Modelación © DAMS S.R.L. · Sentinel-2: Copernicus (ESA) · vías y edificios © OpenStreetMap");
 L.control.scale({ imperial: false }).addTo(mapa);
 
@@ -39,7 +38,9 @@ const wayback = (anio, o = {}) => L.tileLayer(`https://wayback.maptiles.arcgis.c
   Object.assign({ maxZoom: 19, attribution: "Esri World Imagery Wayback" }, o));
 
 const G = { raster: null, caminos: L.layerGroup().addTo(mapa), edificios: L.layerGroup().addTo(mapa), sat: L.layerGroup().addTo(mapa),
-            ref: L.layerGroup().addTo(mapa), noticias: L.layerGroup().addTo(mapa), izq: null, der: null };
+            ref: L.layerGroup().addTo(mapa), hitos: L.layerGroup().addTo(mapa), noticias: L.layerGroup().addTo(mapa), izq: null, der: null };
+
+L.control.layers({ "Imagen satelital (Esri)": esri, "Mapa (OpenStreetMap)": osm }, { "Puntos de referencia": G.hitos, "Nombres de lugares": nombres }, { position: "topright" }).addTo(mapa);
 
 function ponerRaster(capa, opac) {
   if (G.raster) mapa.removeLayer(G.raster);
@@ -107,7 +108,7 @@ async function referencias() {
   const s = await traer("datos/sitios.geojson");
   L.geoJSON(s, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 4.5, color: "#10203a", weight: 1.5, fillColor: "#f3c323", fillOpacity: 1 })
     .bindTooltip(f.properties.nombre.replace(/ \(.*\)/, ""), { className: "rotulo-mapa", direction: "right", offset: [6, 0] }),
-    onEachFeature: (f, l) => l.on("click", () => l.bindPopup(popupSitio(f.properties.nombre)).openPopup()) }).addTo(G.ref);
+    onEachFeature: (f, l) => l.on("click", () => l.bindPopup(popupSitio(f.properties.nombre)).openPopup()) }).addTo(G.hitos);
   const k = await traer("datos/camino_km.geojson");
   L.geoJSON(k, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 2.5, color: "#fff", weight: 1, fillColor: "#10203a", fillOpacity: 1, interactive: false })
     .bindTooltip("km " + f.properties.km, { permanent: true, className: "km-mapa", direction: "right", offset: [4, 0] }) }).addTo(G.ref);
@@ -127,7 +128,9 @@ function popupSitio(nom) {
 }
 
 /* ------------------------------------------------------------------ leyenda */
+const L_REF = `<h4>Puntos de referencia</h4><div class="it"><span class="sw" style="background:#f3c323;border:1.5px solid #10203a;border-radius:50%;width:11px"></span>pueblos, puentes, aforos y puntos de control: tocá uno para ver cuánta agua tiene con cada caudal</div>`;
 function leyenda(bloques) {
+  bloques = bloques.concat([L_REF]);
   $("#leyenda").innerHTML = bloques.filter(Boolean).map(b => `<div class="bloque">${b}</div>`).join("");
 }
 const L_PROF = `<h4>Profundidad del agua</h4><div class="grad" style="background:linear-gradient(90deg,#cfeeff,#7ccaf5 12%,#2b8fd6 24%,#0b4fa8 48%,#061f5c)"></div><div class="escala"><span>5 cm</span><span>0,6</span><span>1,2</span><span>2,5 m</span></div>`;
@@ -148,98 +151,33 @@ function chips() {
 const camSat = s => s.caminos_1311.filter(c => c.via.startsWith("Camino a El Pachón") && c.con_agua_m >= 100);   // tramos con más de 100 m con agua encima (informe Rev. 2)
 const ZONAS_ORDEN = ["barreal", "calingasta", "tamberias"];
 function hojaImpacto() {
-  const R = E.R, q = E.q, s = R.satelite;
+  const R = E.R, q = E.q, RC = E.RC, qc = qCal(q);
   const obs = id => (R.escenarios[q].observaciones.find(o => o.id === id) || {});
-  const satObs = id => Object.entries(s.observaciones).map(([f, l]) => [f, (l.find(x => x[0] === id) || [])[1]]);
-  const sm = satObs("barreal_san_martin"), mt = satObs("barreal_matadero");
-  const tarjeta = (z, cuerpo, detalle) => `<div class="tarjeta${E.zona === z ? " abierta" : ""}" data-zona="${z}">${cuerpo}<div class="detalle">${detalle}</div></div>`;
-  const cifras = (a) => `<div class="cifras">${a.map(([v, t, al]) => `<div class="cifra${al ? " alerta" : ""}"><b>${v}</b><span>${t}</span></div>`).join("")}</div>`;
-  const barrasQ = (fn, u, d = 1) => `<div class="barras">${Q.map(qq => { const v = fn(qq), mx = Math.max(...Q.map(fn)) || 1; return `<div class="bfila"><span>${qq} m³/s</span><span class="bcaja"><span class="b" style="width:${100 * v / mx}%;background:${qq === q ? "#f3c323" : "#4f6a96"}"></span></span><span class="v">${fmt(v, d)} ${u}</span></div>`; }).join("")}</div>`;
-  const vias = (z) => { const v = R.zonas[z][q].vias; return v.length ? `<table><tr><th>Calle o ruta</th><th class="n">m con agua</th></tr>${v.map(([n, m]) => `<tr><td>${n}</td><td class="n">${fmt(m, 0)}</td></tr>`).join("")}</table>` : '<p class="nota">Ninguna calle con agua encima.</p>'; };
-  let h = `<p>Qué tocan los ríos si el deshielo <b>sostiene</b> cada caudal (el caudal es el de La Plateada; el río Calingasta lleva el que le corresponde por su cuenca). Tocá una zona para verla en el mapa: el agua en azul por profundidad, las vías con agua encima en amarillo, naranja y rojo, y el contorno del agua que vio el satélite.</p>
-    <div class="botones">${Object.entries(F_IMP).map(([f, t]) => `<button class="boton${E.fImp === f ? " activa" : ""}" data-fimp="${f}">Satélite ${t}</button>`).join("")}</div>
-    <div class="aviso"><b>Pico de diciembre: 600 m³/s.</b> Hidráulica midió en La Plateada 600 m³/s el 7/12 y 580 m³/s el 8/12, el doble del mayor escenario de noviembre. Se sumó un escenario de <b>600 m³/s</b>, que moja el ${fmt(E.R.calibracion.comprobacion["20261208"].q600_v5 ? 100 * E.R.calibracion.comprobacion["20261208"].q600_v5.reduce((a, x) => a + x.sat_km2 * x.sat_dentro_mod_tol, 0) / E.R.calibracion.comprobacion["20261208"].q600_v5.reduce((a, x) => a + x.sat_km2, 0) : null, 0)} % del agua que vio el satélite el 8/12, y el <b>río Calingasta</b> con el camino a Los Azules. Comparalo con el contorno del 8/12.</div>`;
-  const zB = R.zonas.barreal[q];
-  h += tarjeta("barreal", `<div class="cab"><b>Barreal</b><span>Villa Pituil – Sorocayense</span></div>` + cifras([
-      [fmt(obs("barreal_matadero").h_cerca_m, 2) + " m", "de agua al pie de la defensa del Matadero", true],
-      [fmt(zB.calles_km, 2) + " km", "de calles y caminos con agua", zB.calles_km > 0],
-      [fmt(zB.cultivos_ha, 1) + " ha", "de cultivos con agua"]]),
-    `<h3>Lo que vio el satélite</h3><p>El brazo principal del río se corrió hacia el pueblo: la distancia del agua a la calle San Martín pasó de <span class="dest">${sm.map(([f, v]) => `${typeof v === "number" ? fmt(v, 0) + " m" : v} (${fCorta(f)})`).join(" → ")}</span>, y a la defensa del Matadero de ${mt.filter(x => typeof x[1] === "number").map(([f, v]) => `${fmt(v, 0)} m (${fCorta(f)})`).join(" → ")}. Ese brazo ya aparece en la imagen de alta resolución de 2020 (pestaña Satélite). En el pico de diciembre (8/12) el agua siguió a unos 60 m del parador y del Matadero: el brazo no avanzó hacia el pueblo, pero el río se abrió en más brazos hacia el oeste.</p>
-     <h3>Con ${q} m³/s sostenidos</h3><table>
-      <tr><td>Agua al pie del Matadero</td><td class="n">${fmt(obs("barreal_matadero").h_cerca_m, 2)} m de profundidad</td></tr>
-      <tr><td>Parador de calle San Martín</td><td class="n">agua a ${fmt(obs("barreal_san_martin").agua_a_m, 0)} m · ${fmt(obs("barreal_san_martin").h_cerca_m, 2)} m</td></tr>
-      <tr><td>Superficie con agua en la zona</td><td class="n">${fmt(zB.agua_km2, 2)} km² (${fmt(zB.agua_30_km2, 2)} con más de 30 cm)</td></tr>
-      <tr><td>Llegada del aumento (200 m³/s)</td><td class="n">${R.llegada_200_h.Barreal} h después de que empieza a subir</td></tr></table>
-     <h3>Calles y caminos con agua</h3>${vias("barreal")}
-     <h3>Cultivos con agua según el caudal</h3>${barrasQ(qq => R.zonas.barreal[qq].cultivos_ha, "ha")}
-     <h3>Barrio Balcón de Ansilta</h3><p>Las casas del barrio no están cargadas en OpenStreetMap: se relevaron sobre la imagen de alta resolución (102 techos, unas 166 viviendas, porque muchas son pareadas). El agua que llega es poco profunda: entra por el borde oeste del barrio, que da al lecho, y se junta en el baldío del centro de la manzana. El modelo no tiene las paredes ni los cercos: indica agua en el terreno, no dentro de las casas.</p>
-     <p class="nota">El centro del pueblo queda fuera del agua en todos los escenarios, también con 600 m³/s; lo expuesto es el borde oeste (parador, defensa del Matadero, barrio Balcón de Ansilta, chacras bajas al norte).</p>`);
-  const zC = R.zonas.calingasta[q];
-  h += tarjeta("calingasta", `<div class="cab"><b>Calingasta</b><span>La Isla – La Junta</span></div>` + cifras([
-      [fmt(zC.agua_km2, 2) + " km²", "con agua en la zona"],
-      [fmt(zC.calles_km, 2) + " km", "de calles y caminos con agua", zC.calles_km > 0],
-      [fmt(zC.cultivos_ha, 1) + " ha", "de cultivos con agua", true]]),
-    `<h3>Lo que vio el satélite</h3><p>El 13/11 el agua ocupaba 140 ha de vegetación de ribera que en 2025 estaba seca; 98 ha están entre Calingasta y La Junta y 40 ha entre La Isla y Calingasta. En el pico de diciembre (8/12) la vegetación de ribera ocupada llegó a 230 ha (131 entre Calingasta y La Junta, 99 entre La Isla y Calingasta), el agua quedó a 410 m del centro del pueblo (470 m el 13/11) y entre La Isla y Calingasta el río fue más ancho que el escenario de 300 m³/s.</p>
-     <h3>Con ${q} m³/s sostenidos</h3><table>
-      <tr><td>Superficie con agua en la zona</td><td class="n">${fmt(zC.agua_km2, 2)} km² (${fmt(zC.agua_30_km2, 2)} con más de 30 cm)</td></tr>
-      <tr><td>Aforo de Calingasta</td><td class="n">${fmt(R.escenarios[q].hitos["Aforo Los Patos en Calingasta (11213)"].h, 2)} m de profundidad</td></tr>
-      <tr><td>Llegada del aumento (200 m³/s)</td><td class="n">${R.llegada_200_h.Calingasta} h</td></tr></table>
-     <h3>Calles y caminos con agua</h3>${vias("calingasta")}
-     <h3>Cultivos con agua según el caudal</h3>${barrasQ(qq => R.zonas.calingasta[qq].cultivos_ha, "ha")}`);
-  const cq = R.camino[q];
-  h += tarjeta("camino", `<div class="cab"><b>Camino a El Pachón</b><span>km 0 en la junta</span></div>` + cifras([
-      [fmt(cq.km_agua, 1) + " km", "con agua encima", true], [fmt(cq.km_30, 1) + " km", "con más de 30 cm", true],
-      [camSat(s).length, "tramos con agua vistos por el satélite el 13/11"]]),
-    `<p>El satélite vio agua sobre el camino el 13/11 en ${camSat(s).length} tramos (entre ellos el corte del km 31 del 11/11); el modelo los predice a todos. En el mapa la traza va en blanco donde queda seca. El 8/12 vio 7 tramos (2,5 km) con agua encima, pero con la mitad del cañadón del Blanco bajo nubes; el 15/12 la escena no cubre Sombreros. Hidráulica informó el 8/12 que el acceso al campamento quedó intransitable.</p>
-     <h3>Km de camino con agua según el caudal</h3>${barrasQ(qq => R.camino[qq].km_agua, "km")}
-     <h3>Tramos de más de 100 m con agua (${q} m³/s)</h3>${cq.tramos.length ? `<table><tr><th>desde km</th><th>hasta km</th><th class="n">prof. máx.</th><th class="n">peligro</th></tr>${cq.tramos.map(t => `<tr><td>${fmt(t.km_ini, 1)}</td><td>${fmt(t.km_fin, 1)}</td><td class="n">${fmt(t.h_max, 2)} m</td><td class="n">H${t.peligro}</td></tr>`).join("")}</table>` : '<p class="nota">Con 125 m³/s el detalle por tramo se ve en el mapa.</p>'}
-     <p class="nota">El campamento Sombreros queda seco en todos los escenarios (también con 600 m³/s: el agua más cercana queda a unos 80 m).</p>`);
-  h += tarjetaCalingasta(q, tarjeta, cifras);
-  const zT = R.zonas.tamberias[q];
-  h += tarjeta("tamberias", `<div class="cab"><b>Tamberías y Los Pioneros</b><span>Hilario – Colón</span></div>` + cifras([
-      [fmt(obs("pioneros").h_cerca_m, 2) + " m", "de agua en los accesos a la pasarela Los Pioneros", true],
-      [fmt(zT.calles_km, 2) + " km", "de calles y caminos con agua", zT.calles_km > 0],
-      [fmt(obs("tamberias_costanera").agua_a_m, 0) + " m", "del agua a la costanera de Tamberías"]]),
-    `<p>La pasarela Los Pioneros (diseñada para menos de 70 m³/s) queda con el agua en los accesos, como informó la prensa; calle Maipú en el cruce tenía 410 m con agua el 13/11. En noviembre ni el modelo ni el satélite veían el brazo contra la costanera de Tamberías que informó la prensa (el agua más cercana estaba a unos 300 m). <b>En el pico de diciembre sí: el 8/12 el agua estaba a 98 m de la costanera</b>, más cerca que en cualquier escenario modelado (310 m con 300 m³/s).</p>
-     <h3>Calles y caminos con agua</h3>${vias("tamberias")}`);
-  h += `<h2>Todo el tramo</h2><table><tr><th></th>${Q.map(qq => `<th class="n">${qq}</th>`).join("")}</tr>
-     <tr><td>Superficie con agua (km²)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].area_km2, 1)}</td>`).join("")}</tr>
-     <tr><td>… con más de 30 cm</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].area_30_km2, 1)}</td>`).join("")}</tr>
-     <tr><td>Cultivos con agua (ha)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].cultivos_ha, 1)}</td>`).join("")}</tr>
-     <tr><td>Camino a El Pachón (km)</td>${Q.map(qq => `<td class="n">${fmt(R.camino[qq].km_agua, 1)}</td>`).join("")}</tr>
-     <tr><td>Peligro H5 + H6 (km²)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].peligro_km2.H5 + R.escenarios[qq].peligro_km2.H6, 1)}</td>`).join("")}</tr></table>
-     <p class="nota">Calles y caminos de OpenStreetMap.</p>`;
+  const m = v => fmt(v, 2) + " m";
+  const vias = z => R.zonas[z][q].vias.map(([n, l]) => [n, fmt(l, 0) + " m con agua"]);
+  const tramos = t => { const p = t.filter(x => x.h_max >= 0.3), r = p.map(x => [`km ${fmt(x.km_ini, 1)} a ${fmt(x.km_fin, 1)}`, `hasta ${m(x.h_max)}${x.peligro ? " · H" + x.peligro : ""}`]);
+    return t.length > p.length ? r.concat([[`${t.length - p.length} tramos más con menos de 30 cm`, ""]]) : r; };
+  const Z = [
+    ["barreal", "Barreal", fmt(R.zonas.barreal[q].agua_km2, 2), fmt(R.zonas.barreal[q].calles_km, 2),
+      () => [["Defensa del Matadero", m(obs("barreal_matadero").h_cerca_m)], ["Calle San Martín (parador)", `agua a ${fmt(obs("barreal_san_martin").agua_a_m, 0)} m`]].concat(vias("barreal"))],
+    ["calingasta", "Calingasta", fmt(R.zonas.calingasta[q].agua_km2, 2), fmt(R.zonas.calingasta[q].calles_km, 2),
+      () => [["Aforo de Calingasta", m(R.escenarios[q].hitos["Aforo Los Patos en Calingasta (11213)"].h)]].concat(vias("calingasta"))],
+    ["tamberias", "Tamberías y Los Pioneros", fmt(R.zonas.tamberias[q].agua_km2, 2), fmt(R.zonas.tamberias[q].calles_km, 2),
+      () => [["Accesos a la pasarela Los Pioneros", m(obs("pioneros").h_cerca_m)], ["Costanera de Tamberías", `agua a ${fmt(obs("tamberias_costanera").agua_a_m, 0)} m`]].concat(vias("tamberias"))],
+    ["camino", "Camino a El Pachón", "", fmt(R.camino[q].km_agua, 1), () => [["Con más de 30 cm", fmt(R.camino[q].km_30, 1) + " km"]].concat(tramos(R.camino[q].tramos))]
+  ].concat(RC && qc ? [["azules", "Camino a Los Azules", "", fmt(RC.escenarios[qc].camino.km_agua, 1),
+      () => [["Con más de 30 cm", fmt(RC.escenarios[qc].camino.km_30, 1) + " km"]].concat(tramos(RC.escenarios[qc].camino.tramos))]] : []);
+  const z0 = Z.find(z => z[0] === E.zona);
+  let h = `<div class="botones">${Object.entries(F_IMP).map(([f, t]) => `<button class="boton${E.fImp === f ? " activa" : ""}" data-fimp="${f}">Satélite ${t}</button>`).join("")}</div>
+    <table><tr><th>Lugar</th><th class="n">km² con agua</th><th class="n">km de calles o camino con agua</th></tr>
+    ${Z.map(([id, n, a, k]) => `<tr class="fila-zona${E.zona === id ? " sel" : ""}" data-zona="${id}"><td>${n}</td><td class="n">${a}</td><td class="n">${k}</td></tr>`).join("")}</table>
+    <p class="nota">Tocá un lugar para verlo en el mapa.</p>`;
+  if (z0) { const d = z0[4](); if (d.length) h += `<h3>${z0[1]} con ${q} m³/s</h3><table>${d.map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join("")}</table>`; }
   $("#tab-impacto").innerHTML = h;
   $("#tab-impacto").querySelectorAll("[data-fimp]").forEach(b => b.onclick = () => { E.fImp = b.dataset.fimp; render(); });
-  $("#tab-impacto").querySelectorAll(".tarjeta").forEach(t => t.onclick = () => { if (E.zona === t.dataset.zona) return; E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
+  $("#tab-impacto").querySelectorAll(".fila-zona").forEach(t => t.onclick = () => { E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
 }
-/* río Calingasta y camino a Los Azules (datos/cal_resumen.json) */
 const QC_NOM = { "125": "125", "200": "200", "250": "250", "300": "300", "600": "600", d025: "deshielo 25 años", d100: "deshielo 100 años" };
-function tarjetaCalingasta(q, tarjeta, cifras) {
-  const RC = E.RC; if (!RC) return "";
-  const qc = qCal(q), e = RC.escenarios[qc], cm = e.camino, sat = RC.satelite, ca = RC.cruces_altos, hr = RC.hecras_600;
-  const ks = Object.keys(RC.escenarios), pct = (f, k) => sat[f] && sat[f].dentro && sat[f].dentro[k] != null ? fmt(100 * sat[f].dentro[k], 0) + " %" : "–";
-  const fila = k => { const x = RC.escenarios[k]; return `<tr${k === qc ? ' class="sel"' : ""}><td>${k.startsWith("d") ? QC_NOM[k] : "La Plateada " + k}</td><td class="n">${fmt(x.q_junta, 0)}</td><td class="n">${fmt(x.camino.km_agua, 1)}</td><td class="n">${fmt(x.camino.km_30, 1)}</td><td class="n">${fmt(x.camino.km_h5, 1)}</td></tr>`; };
-  return tarjeta("azules", `<div class="cab"><b>Río Calingasta y camino a Los Azules</b><span>villa de Calingasta – La Alumbrera – La Totora</span></div>` + cifras([
-      [fmt(cm.km_agua, 1) + " km", "del camino con agua encima", cm.km_agua > 0], [fmt(cm.km_30, 1) + " km", "con más de 30 cm", cm.km_30 > 0],
-      [fmt(e.q_junta, 0) + " m³/s", "del río Calingasta en la junta con Los Patos"]]),
-    `<p>El camino de acceso a Los Azules (huella de ${fmt(RC.camino.km_total, 1)} km desde la villa de Calingasta) remonta el valle del <b>río Calingasta</b> hasta La Alumbrera y sigue por la quebrada de <b>La Totora</b>. Entre el km ${fmt(cm.km_modelado[0], 0)} y el ${fmt(cm.km_modelado[1], 0)} va por el fondo del valle, junto al río o dentro del lecho, y ahí lo cubre el modelo. Más arriba cruza ${ca.n} cauces chicos de alta montaña (hasta ${fmt(ca.area_max_km2, 0)} km² de cuenca y ${fmt(ca.q600_max, 1)} m³/s con el pico de diciembre).</p>
-     <h3>Con ${q} m³/s en La Plateada</h3><table>
-      <tr><td>Caudal del río Calingasta en la junta</td><td class="n">${fmt(e.q_junta, 1)} m³/s</td></tr>
-      <tr><td>Camino con agua encima</td><td class="n">${fmt(cm.km_agua, 1)} km (${fmt(cm.km_30, 1)} con más de 30 cm)</td></tr>
-      <tr><td>… con peligrosidad H5 o H6</td><td class="n">${fmt(cm.km_h5, 1)} km</td></tr>
-
-      <tr><td>Calles y caminos de OpenStreetMap con agua</td><td class="n">${fmt(e.calles_km, 2)} km</td></tr>
-      <tr><td>Cultivos con agua</td><td class="n">${fmt(e.cultivos_ha, 1)} ha</td></tr>
-      <tr><td>Superficie con agua</td><td class="n">${fmt(e.area_km2, 2)} km² (${fmt(e.area_30_km2, 2)} con más de 30 cm)</td></tr></table>
-     <h3>Según el escenario</h3><table><tr><th>Escenario</th><th class="n">m³/s en la junta</th><th class="n">km con agua</th><th class="n">&gt; 30 cm</th><th class="n">H5–H6</th></tr>${ks.map(fila).join("")}</table>
-     <p class="nota">El río Calingasta no tiene aforo. Su caudal se estimó con el rendimiento de La Plateada (${fmt(1000 * RC.q_unitario_600 / 6, 1)} L/s por km² cada 100 m³/s) aplicado al área de cada aporte: las cuencas de alta montaña con toda su área y la parte baja y árida sólo con lo que está por encima de 3.000 m. Los deshielos de 25 y 100 años son los del estudio hidrológico del camino (81 y 150 m³/s en La Alumbrera).</p>
-     <h3>Tramos de más de 100 m con agua (${q} m³/s)</h3>${cm.tramos.length ? `<table><tr><th>desde km</th><th>hasta km</th><th class="n">prof. máx.</th><th class="n">peligro</th></tr>${cm.tramos.map(t => `<tr><td>${fmt(t.km_ini, 1)}</td><td>${fmt(t.km_fin, 1)}</td><td class="n">${fmt(t.h_max, 2)} m</td><td class="n">H${t.peligro}</td></tr>`).join("")}</table>` : '<p class="nota">Ninguno.</p>'}
-     <h3>Lo que vio el satélite</h3><p>El río Calingasta es angosto: Sentinel-2 (10 m) sólo distingue el agua donde el cauce se abre. Junto al río vio ${fmt(sat["20261113"]?.km2, 2)} km² de agua el 13/11, <b>${fmt(sat["20261208"]?.km2, 2)} km² el 8/12</b> (día siguiente al pico) y ${fmt(sat["20261215"]?.km2, 2)} km² el 15/12. El modelo moja el ${pct("20261208", qc)} del agua observada el 8/12 con ${q} m³/s (${pct("20261208", "600")} con 600).</p>
-     ${hr ? `<h3>Iber contra HEC-RAS (600 m³/s)</h3><table><tr><td>Superficie con agua</td><td class="n">Iber ${fmt(hr.iber_km2, 2)} · HEC-RAS ${fmt(hr.area_km2, 2)} km²</td></tr><tr><td>Coincidencia de las manchas</td><td class="n">${fmt(100 * hr.jaccard, 0)} %</td></tr><tr><td>Camino con agua</td><td class="n">Iber ${fmt(hr.camino_iber_km, 1)} · HEC-RAS ${fmt(hr.camino_km, 1)} km</td></tr><tr><td>Diferencia de profundidad (mediana)</td><td class="n">${fmt(hr.dh_mediana_m, 2)} m</td></tr></table>` : ""}
-     <p class="nota">En la villa no hay terreno de alta resolución: el lecho de grava y una barranca mínima de 1 m se calibraron con la imagen de alta resolución y con el satélite del 8/12, que no vio agua en el pueblo con el pico de 600 m³/s (ver Calibración). Las construcciones cercanas al río son las que dan al lecho; para saber con qué caudal el agua sale del lecho hace falta relevar la barranca.</p>
-     <p class="nota">El modelo usa el terreno natural (LiDAR del corredor del camino y Copernicus de 30 m): no tiene el terraplén ni las obras del camino, así que con poca agua el camino puede quedar seco si está levantado. Se muestra sólo la huella; no se publican el diseño ni las obras del proyecto.</p>`);
-}
 // encuadre de cada zona: entre el pueblo y el río (dos sitios de referencia), con zoom fijo
 const ENCUADRE = { barreal: [["Barreal", "Barreal"], 14, -0.010], calingasta: [["Calingasta", "Aforo Los Patos en Calingasta (11213)"], 14, -0.004],
                    tamberias: [["Tamberías", "Puente Los Pioneros"], 14, 0] };
@@ -316,20 +254,15 @@ function hojaCalibracion() {
   const pc = t => 100 * t.reduce((a, x) => a + x.sat_km2 * x.sat_dentro_mod_tol, 0) / t.reduce((a, x) => a + x.sat_km2, 0);
   const satKm = f => Object.values(E.R.satelite.serie[f]).reduce((a, v) => a + v[0], 0);
   const tot = k => { const t = C[k]; const sat = t.reduce((a, x) => a + x.sat_km2, 0), amb = t.reduce((a, x) => a + x.sat_km2 * x.sat_dentro_mod_tol, 0); return 100 * amb / sat; };
-  let h = `<p>El 13/11/2026 el satélite vio <b>24 km²</b> de agua entre Sombreros y La Junta. Con esa foto se recalibró el modelo: en la revisión 1, donde sólo hay topografía de 30 m, el río iba por un único cauce grabado sobre el eje; el satélite mostró que va <b>trenzado</b>, en varios brazos, y en Barreal por otro lado. En la revisión 2 el lecho se armó con los brazos que ve el satélite.</p>
-    <div class="cifras"><div class="cifra"><b>${fmt(tot("v4_n035"), 0)} %</b><span>del agua observada dentro del modelo · revisión 1</span></div><div class="cifra alerta"><b>${fmt(tot("v5_n035"), 0)} %</b><span>revisión 2 (recalibrada), 200 m³/s</span></div><div class="cifra"><b>${fmt(tot("q125_v5"), 0)} %</b><span>revisión 2 con 125 m³/s, el caudal más probable del 13/11</span></div></div>
+  let h = `<p class="nota">Agua observada el 13/11 dentro del modelo: revisión 1 ${fmt(tot("v4_n035"), 0)} % → revisión 2 ${fmt(tot("v5_n035"), 0)} % (200 m³/s) · ${fmt(tot("q125_v5"), 0)} % con 125 m³/s. Explicación en Método.</p>
     <h2>Comprobación con el pico de diciembre</h2>
-    <p>Con el modelo ya recalibrado, se lo comparó con dos fechas nuevas que no se usaron para calibrar: el <b>8/12</b>, día siguiente al pico (Hidráulica midió en La Plateada 600 m³/s el 7/12 y 580 m³/s el 8/12), y el <b>15/12</b>, con el río en baja.</p>
     <table><tr><th>Agua observada dentro del modelo</th><th class="n">13/11</th><th class="n">8/12</th><th class="n">15/12</th></tr>
       ${[["q125_v5", "125 m³/s"], ["v5_n035", "200 m³/s"], ["q250_v5", "250 m³/s"], ["q300_v5", "300 m³/s"], ["q600_v5", "600 m³/s (pico)"]].filter(([k]) => K["20261113"][k]).map(([k, t]) => `<tr><td>${t}</td>${["20261113", "20261208", "20261215"].map(f => `<td class="n">${fmt(pc(K[f][k]), 0)} %</td>`).join("")}</tr>`).join("")}
       <tr><td>Agua vista por el satélite</td>${["20261113", "20261208", "20261215"].map(f => `<td class="n">${fmt(satKm(f), 1)} km²</td>`).join("")}</tr></table>
-    <p>El 8/12 el modelo con 300 m³/s moja el <b>${fmt(pc(K["20261208"].q300_v5), 0)} %</b> del agua observada; el resto son brazos fuera de la mancha en La Isla, Hilario, Sorocayense y La Junta: <b>los escenarios de 125 a 300 m³/s no alcanzan para describir el pico de diciembre</b>. Con el escenario de <b>600 m³/s</b>, el caudal que midió Hidráulica, el modelo moja el <b>${fmt(pc(K["20261208"].q600_v5), 0)} %</b>. El 15/12, con el río más bajo, el modelo vuelve a contener el 89 al 91 % del agua.</p>
-    <p class="nota">La superficie mojada crece poco con el caudal en un río trenzado (de 200 a 300 m³/s el modelo pasa de 40 a 44 km²): con el satélite se puede ver hasta dónde llega el agua, pero no deducir el caudal. El aforo del 7 y 8/12 se hizo con las reglas bajo el agua, según Hidráulica.</p>
     <h3>Mapa de comparación</h3><div class="botones">${[["comp_dic_600", "8/12 · modelo 600"], ["comp_dic_300", "8/12 · modelo 300"], ["comp_dic_200", "8/12 · modelo 200"], ["comp_rev1_200", "13/11 · revisión 1 · 200"], ["comp_rev2_200", "13/11 · revisión 2 · 200"], ["comp_rev2_125", "13/11 · revisión 2 · 125"]].map(([k, t]) => `<button class="boton${E.comp === k ? " activa" : ""}" data-comp="${k}">${t}</button>`).join("")}</div>
     <h3>Agua observada que el modelo moja, por tramo</h3><p class="nota">Gris: revisión 1 · amarillo: revisión 2 (200 m³/s). Tolerancia de ${E.R.calibracion.tolerancia_m} m.</p>
     <div class="barras">${C.v5_n035.map((t, i) => { const a = C.v4_n035[i].sat_dentro_mod_tol, b = t.sat_dentro_mod_tol; return `<div class="bfila"><span>${t.tramo.replace(" (camino a El Pachón)", "")}</span><span class="bcaja"><span class="b" style="width:${100 * a}%;background:#6b7d99;bottom:50%"></span><span class="b b2" style="width:${100 * b}%;background:#f3c323"></span></span><span class="v">${fmt(100 * a, 0)}→${fmt(100 * b, 0)}%</span></div>`; }).join("")}</div>
     <h3>Detalle de la corrida seleccionada (${dic ? "8/12" : "13/11"})</h3><table><tr><th>Tramo</th><th class="n">satélite km²</th><th class="n">modelo km²</th><th class="n">CSI</th><th class="n">obs. en modelo</th></tr>${Cs[run].map(t => `<tr><td>${t.tramo.replace(" (camino a El Pachón)", "")}</td><td class="n">${fmt(t.sat_km2, 2)}</td><td class="n">${fmt(t.mod_km2, 2)}</td><td class="n">${fmt(t.csi, 2)}</td><td class="n">${fmt(100 * t.sat_dentro_mod_tol, 0)} %</td></tr>`).join("")}</table>
-    <p class="nota"><b>CSI</b> (índice de éxito crítico) = agua en los dos ÷ agua en alguno. Un CSI bajo con casi todo el agua observada dentro del modelo indica que el modelo pone agua de más: son bordes de pocos centímetros (mediana 15 cm) que Sentinel-2 no distingue sobre la grava. Con 125 m³/s y profundidad mayor a 30 cm el modelo moja 24,9 km², casi lo mismo que el satélite (24,2 km²).</p>
     ${calCalib()}
     <h3>Contraste con lo que informó la prensa</h3><table><tr><th>Lugar</th><th class="n">modelo ${E.q} m³/s</th><th class="n">cumple</th></tr>${E.R.escenarios[E.q].observaciones.map(o => `<tr><td>${OBS_NOMBRE[o.id] || o.nombre}</td><td class="n">agua a ${o.agua_a_m} m</td><td class="n ${o.cumple ? "ok" : "no"}">${o.cumple ? "sí" : "no"}</td></tr>`).join("")}</table>`;
   $("#tab-calibracion").innerHTML = h;
@@ -339,10 +272,24 @@ function hojaCalibracion() {
 function calCalib() {
   const RC = E.RC; if (!RC) return "";
   const F = ["20261113", "20261208", "20261215"].filter(f => RC.satelite[f] && RC.satelite[f].dentro), ks = Object.keys(RC.escenarios);
-  return `<h2>Río Calingasta</h2><p>El río Calingasta no tiene aforo y es angosto: Sentinel-2 sólo ve el agua donde el cauce se abre (sobre todo aguas abajo de La Alumbrera). Sirve para comprobar que el modelo pone el río donde está, no para calibrar el caudal.</p>
-    <p>Tres correcciones salieron de este contraste. En la villa de Calingasta el terreno de 30 m llevaba el río por el medio del pueblo; sobre la imagen de alta resolución el cauce corre por el borde sur y entra a Los Patos al sudeste, así que desde el km 58 hasta la junta el eje del modelo es el cauce de OpenStreetMap, y en la villa se grabó el lecho de grava (unos 110 m de ancho) que el terreno de 30 m no muestra. Ese terreno además pone el pueblo a la altura del lecho, y el 8/12, con el pico de 600 m³/s, el satélite no vio agua en el pueblo: se calibró una barranca mínima de 1 m entre el lecho y lo construido o cultivado, que deja el pueblo seco con ese escenario, como se vio. Con caudales mayores el modelo sí puede sacar el agua del lecho, pero en la villa la altura real de la barranca no está medida y conviene un relevamiento. Y arriba del km 25 el índice de agua marca manchones en las laderas (nieve residual, vegas, sombras) que no son el río: sólo se cuenta el agua del fondo del valle, hasta 3 m sobre el lecho, y cerca de la junta tampoco se cuenta el agua del lecho de Los Patos. Manchones descartados en las laderas: ${["20261113", "20261208"].filter(f => RC.satelite[f] && RC.satelite[f].fuera_valle_km2 > 0.01).map(f => `${fmt(RC.satelite[f].fuera_valle_km2, 2)} km² el ${fCorta(f)}`).join(" y ")}.</p>
+  return `<h2>Río Calingasta</h2>
     <table><tr><th>Agua observada dentro del modelo</th>${F.map(f => `<th class="n">${fCorta(f)}</th>`).join("")}</tr>${ks.map(k => `<tr><td>${k.startsWith("d") ? QC_NOM[k] : "La Plateada " + k}</td>${F.map(f => `<td class="n">${fmt(100 * RC.satelite[f].dentro[k], 0)} %</td>`).join("")}</tr>`).join("")}
     <tr><td>Agua vista por el satélite</td>${F.map(f => `<td class="n">${fmt(RC.satelite[f].km2, 2)} km²</td>`).join("")}</tr></table>`;
+}
+
+function textosCalibracion() {
+  const C = E.R.calibracion.corridas, K = E.R.calibracion.comprobacion, RC = E.RC;
+  const pc = t => 100 * t.reduce((a, x) => a + x.sat_km2 * x.sat_dentro_mod_tol, 0) / t.reduce((a, x) => a + x.sat_km2, 0);
+  const tot = k => { const t = C[k]; const sat = t.reduce((a, x) => a + x.sat_km2, 0), amb = t.reduce((a, x) => a + x.sat_km2 * x.sat_dentro_mod_tol, 0); return 100 * amb / sat; };
+  return `<h2>Calibración con el satélite</h2><p>El 13/11/2026 el satélite vio <b>24 km²</b> de agua entre Sombreros y La Junta. Con esa foto se recalibró el modelo: en la revisión 1, donde sólo hay topografía de 30 m, el río iba por un único cauce grabado sobre el eje; el satélite mostró que va <b>trenzado</b>, en varios brazos, y en Barreal por otro lado. En la revisión 2 el lecho se armó con los brazos que ve el satélite.</p>
+    <p>Agua observada el 13/11 dentro del modelo: <b>${fmt(tot("v4_n035"), 0)} %</b> en la revisión 1 y <b>${fmt(tot("v5_n035"), 0)} %</b> en la revisión 2 con 200 m³/s (${fmt(tot("q125_v5"), 0)} % con 125 m³/s, el caudal más probable del 13/11).</p>
+    <h3>Comprobación con el pico de diciembre</h3>
+    <p>Con el modelo ya recalibrado, se lo comparó con dos fechas nuevas que no se usaron para calibrar: el <b>8/12</b>, día siguiente al pico (Hidráulica midió en La Plateada 600 m³/s el 7/12 y 580 m³/s el 8/12), y el <b>15/12</b>, con el río en baja.</p>
+    <p>El 8/12 el modelo con 300 m³/s moja el <b>${fmt(pc(K["20261208"].q300_v5), 0)} %</b> del agua observada; el resto son brazos fuera de la mancha en La Isla, Hilario, Sorocayense y La Junta: <b>los escenarios de 125 a 300 m³/s no alcanzan para describir el pico de diciembre</b>. Con el escenario de <b>600 m³/s</b>, el caudal que midió Hidráulica, el modelo moja el <b>${fmt(pc(K["20261208"].q600_v5), 0)} %</b>. El 15/12, con el río más bajo, el modelo vuelve a contener el 89 al 91 % del agua.</p>
+    <p class="nota">La superficie mojada crece poco con el caudal en un río trenzado (de 200 a 300 m³/s el modelo pasa de 40 a 44 km²): con el satélite se puede ver hasta dónde llega el agua, pero no deducir el caudal. El aforo del 7 y 8/12 se hizo con las reglas bajo el agua, según Hidráulica.</p>
+    <p class="nota"><b>CSI</b> (índice de éxito crítico) = agua en los dos ÷ agua en alguno. Un CSI bajo con casi todo el agua observada dentro del modelo indica que el modelo pone agua de más: son bordes de pocos centímetros (mediana 15 cm) que Sentinel-2 no distingue sobre la grava. Con 125 m³/s y profundidad mayor a 30 cm el modelo moja 24,9 km², casi lo mismo que el satélite (24,2 km²).</p>
+    ${RC ? `<h3>Río Calingasta</h3><p>El río Calingasta no tiene aforo y es angosto: Sentinel-2 sólo ve el agua donde el cauce se abre (sobre todo aguas abajo de La Alumbrera). Sirve para comprobar que el modelo pone el río donde está, no para calibrar el caudal.</p>
+    <p>Tres correcciones salieron de este contraste. En la villa de Calingasta el terreno de 30 m llevaba el río por el medio del pueblo; sobre la imagen de alta resolución el cauce corre por el borde sur y entra a Los Patos al sudeste, así que desde el km 58 hasta la junta el eje del modelo es el cauce de OpenStreetMap, y en la villa se grabó el lecho de grava (unos 110 m de ancho) que el terreno de 30 m no muestra. Ese terreno además pone el pueblo a la altura del lecho, y el 8/12, con el pico de 600 m³/s, el satélite no vio agua en el pueblo: se calibró una barranca mínima de 1 m entre el lecho y lo construido o cultivado, que deja el pueblo seco con ese escenario, como se vio. Con caudales mayores el modelo sí puede sacar el agua del lecho, pero en la villa la altura real de la barranca no está medida y conviene un relevamiento. Y arriba del km 25 el índice de agua marca manchones en las laderas (nieve residual, vegas, sombras) que no son el río: sólo se cuenta el agua del fondo del valle, hasta 3 m sobre el lecho, y cerca de la junta tampoco se cuenta el agua del lecho de Los Patos. Manchones descartados en las laderas: ${["20261113", "20261208"].filter(f => RC.satelite[f] && RC.satelite[f].fuera_valle_km2 > 0.01).map(f => `${fmt(RC.satelite[f].fuera_valle_km2, 2)} km² el ${fCorta(f)}`).join(" y ")}.</p>` : ""}`;
 }
 
 /* ------------------------------------------------------------------ pestaña Método */
@@ -353,6 +300,7 @@ function hojaMetodo() {
     <h3>Río Calingasta</h3><p><b>Iber</b>, malla de 10 m, 40 h; <b>HEC-RAS</b> de contraste con 600 m³/s, 20 m. Terreno: LiDAR del corredor del camino (llevado a la referencia de Copernicus) y Copernicus GLO-30 en el resto, con el cauce grabado según el perfil del lecho, los brazos que ve Sentinel-2 el 13/11 y el 8/12, y las depresiones rellenadas para que todo drene a la junta. Caudales: rendimiento de La Plateada por el área de cada aporte (la parte baja y árida sólo con su área por encima de 3.000 m), más los deshielos de 25 y 100 años del estudio hidrológico del camino. Por encima del km ${E.RC ? fmt(E.RC.cruces_altos.km_desde, 0) : "75"} el camino sólo cruza cauces chicos; ahí se calculó el caudal de cada cruce, sin modelo 2D (con 30 m de terreno no tiene sentido).</p>
     <h3>Terreno</h3><p>Vuelos DAMS 2020–2025, relevamientos topográficos de 2021 y Copernicus GLO-30 donde no hay alta resolución. En esos tramos el lecho se armó con los brazos de agua que ve Sentinel-2 el 13/11 (revisión 2).</p>
     <h3>Satélite</h3><p>Sentinel-2 L2A (Copernicus, vía Earth Search de AWS), 15 fechas entre noviembre de 2024 y el 15/12/2026 (13/11 para calibrar; 8/12 y 15/12 para comprobar). Agua: MNDWI &gt; 0,05, sin nubes (SCL) ni nieve, sólo lo conectado al lecho. Alta resolución histórica de Barreal: Esri World Imagery Wayback (2014, 2020 y 2025). Vías y construcciones: OpenStreetMap. Coberturas: ESA WorldCover 2021.</p>
+    ${textosCalibracion()}
     <h3>Limitaciones</h3><p class="nota">El escenario de 600 m³/s usa el modelo calibrado con 125–200 m³/s; con ese caudal el río puede abrir brazos nuevos que el modelo de fondo fijo no prevé. El caudal del río Calingasta es una estimación por área (no tiene aforo). El caudal exacto del 13/11 no se conoce (se estima en unos 125 m³/s). El modelo es de fondo fijo: con caudal sostenido el río cambia de brazo. No incluye las defensas de enrocado: dice dónde llega el agua a su pie, no si la defensa aguanta. En los tramos con topografía de 30 m las profundidades son indicativas. Sentinel-2 no resuelve brazos de menos de unos 10 m ni agua de pocos centímetros sobre la grava.</p>
     <h3>Fuentes de la calibración</h3><p class="nota">Gobierno de San Juan (10/11/2026), Diario Huarpe y Tiempo de San Juan (12/11), 0264 Noticias (12/11), Canal 13 San Juan, Diario de Cuyo, Diario La Provincia. Diciembre: Diario El Zonda y Telesol (8/12), 0264 Noticias (10/12, caudales diarios de La Plateada), Diario La Provincia (15/12).</p>
     <h3>Autoría</h3><p class="nota">DAMS S.R.L. · San Juan, Argentina · info@dams.com.ar · informe DAMS-2026-INF-LPA01 Rev. 2 (14/11/2026). Datos satelitales: contiene datos modificados de Copernicus Sentinel 2024–2026. © colaboradores de OpenStreetMap (ODbL).</p>`;

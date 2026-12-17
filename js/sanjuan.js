@@ -24,14 +24,14 @@ const nombres = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/service
 mapa.createPane("s2fondo"); mapa.getPane("s2fondo").style.zIndex = 250;
 const s2_1512 = L.tileLayer("teselas/sj_color_20261215/{z}/{x}/{y}.png", { minNativeZoom: 9, maxNativeZoom: 14, maxZoom: 18, pane: "s2fondo",
   errorTileUrl: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" });
-L.control.layers({ "Imagen satelital (Esri)": esri, "Mapa (OpenStreetMap)": osm },
-  { "Sentinel-2 del 15/12/2026 (para comparar mojado y seco)": s2_1512, "Nombres de lugares": nombres }, { position: "topright", collapsed: matchMedia("(max-width: 860px)").matches }).addTo(mapa);
 mapa.attributionControl.addAttribution("Modelación © DAMS S.R.L. · Sentinel-2: Copernicus (ESA) · vías y edificios © OpenStreetMap");
 L.control.scale({ imperial: false }).addTo(mapa);
 ["raster", "izq", "der", "vector", "puntos"].forEach((p, k) => { mapa.createPane(p); mapa.getPane(p).style.zIndex = 380 + k * 10; });
 const teselas = (capa, o = {}) => L.tileLayer(`teselas/${capa}/{z}/{x}/{y}.png`, Object.assign({ minNativeZoom: 9, maxNativeZoom: 14, maxZoom: 18, pane: "raster", opacity: .85,
   errorTileUrl: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" }, o));
-const G = { raster: null, vias: L.layerGroup().addTo(mapa), sat: L.layerGroup().addTo(mapa), ref: L.layerGroup().addTo(mapa), izq: null, der: null };
+const G = { raster: null, vias: L.layerGroup().addTo(mapa), sat: L.layerGroup().addTo(mapa), ref: L.layerGroup().addTo(mapa), hitos: L.layerGroup().addTo(mapa), izq: null, der: null };
+L.control.layers({ "Imagen satelital (Esri)": esri, "Mapa (OpenStreetMap)": osm },
+  { "Puntos de referencia": G.hitos, "Sentinel-2 del 15/12/2026": s2_1512, "Nombres de lugares": nombres }, { position: "topright" }).addTo(mapa);
 function ponerRaster(capas, opac) {
   if (G.raster) mapa.removeLayer(G.raster);
   const c = (Array.isArray(capas) ? capas : [capas]).filter(Boolean);
@@ -80,8 +80,8 @@ async function referencias() {
   const hi = await traer("datos/sj_hitos.geojson");
   L.geoJSON(hi, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 5, color: "#10203a", weight: 1.5, fillColor: "#f3c323", fillOpacity: 1 })
     .bindTooltip(f.properties.nombre, { permanent: true, className: "rotulo-mapa hito", direction: "right", offset: [6, 0] }),
-    onEachFeature: (f, l) => l.on("click", () => l.bindPopup(popupHito(f.properties.nombre)).openPopup()) }).addTo(G.ref);
-  const verKm = () => { const z = mapa.getZoom(); G.ref.eachLayer(g => g.eachLayer && g.eachLayer(m => { if (m.getTooltip && m.getTooltip()?.options.permanent) { const t = m.getTooltip(); (z >= (t.options.className.includes("hito") ? 11 : 12)) ? m.openTooltip() : m.closeTooltip(); } })); };
+    onEachFeature: (f, l) => l.on("click", () => l.bindPopup(popupHito(f.properties.nombre)).openPopup()) }).addTo(G.hitos);
+  const verKm = () => { const z = mapa.getZoom(); [G.ref, G.hitos].forEach(gr => gr.eachLayer(g => g.eachLayer && g.eachLayer(m => { if (m.getTooltip && m.getTooltip()?.options.permanent) { const t = m.getTooltip(); (z >= (t.options.className.includes("hito") ? 11 : 12)) ? m.openTooltip() : m.closeTooltip(); } }))); };
   mapa.on("zoomend", verKm); verKm();
 }
 function popupHito(nom) {
@@ -114,12 +114,11 @@ function barrasQ(fn, u, d = 1) {
 function hojaImpacto() {
   const R = E.R, q = E.q, e = R.escenarios[q];
   const z0 = R.zonas.find(z => z.id === E.zona), d0 = z0 && e.zonas[z0.id];
-  let h = `<p>Con <b>${q} m³/s</b> sostenidos el agua llega hasta el <b>km ${fmt(e.frente_km, 0)}</b> (${e.frente_lugar}). Hoy corren unos 22 m³/s: el 15/12 el satélite vio agua hasta el km 17,5 y el 17/12 llegó al puente de Albardón.</p>
+  let h = `<p>Con <b>${q} m³/s</b> el agua llega hasta el <b>km ${fmt(e.frente_km, 0)}</b> (${e.frente_lugar}).</p>
     <table><tr><th>Tramo</th><th class="n">km² con agua</th><th class="n">km de calles y caminos con agua</th></tr>
     ${R.zonas.map(z => { const d = e.zonas[z.id], ok = d && d.alcanza; return `<tr class="fila-zona${E.zona === z.id ? " sel" : ""}" data-zona="${z.id}"><td>${z.nombre}<br><span class="nota">km ${fmt(z.pk[0], z.pk[0] % 1 ? 1 : 0)} a ${z.pk[1]}</span></td><td class="n">${ok ? fmt(d.area_km2, 1) : "–"}</td><td class="n">${ok ? fmt(d.vias_km, 1) : "–"}</td></tr>`; }).join("")}</table>
     <p class="nota">Tocá un tramo para verlo en el mapa. «–»: con este caudal el agua no llega.</p>`;
   if (z0 && d0 && d0.cruces.length) h += `<h3>${z0.nombre}: puentes y puntos con ${q} m³/s</h3><table><tr><th>Lugar</th><th class="n">profundidad</th></tr>${d0.cruces.map(c => `<tr><td>${c.nombre}</td><td class="n">${c.h > 0.05 ? fmt(c.h, 1) + " m" : "seco"}</td></tr>`).join("")}</table>`;
-  if (q === "720") h += `<p class="nota">Con 720 m³/s el modelo mete agua por un bajo junto a la Costanera de Rivadavia: el terreno de 30 m no tiene la defensa, hay que verificarlo en el terreno.</p>`;
   $("#tab-impacto").innerHTML = h;
   $("#tab-impacto").querySelectorAll(".fila-zona").forEach(t => t.onclick = () => { E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
 }
@@ -169,16 +168,20 @@ function irFrente() { const b = E.R.bbox_frente; mapa.flyToBounds([[b[0], b[1]],
 function hojaCalibracion() {
   const R = E.R, C = R.calibracion;
   const fila = c => `<tr${c.elegida ? ' class="sel"' : ""}><td>${c.nombre}</td>${C.fechas.map(f => `<td class="n">${fmt((c.frente[f] || {}).km, 1)}</td>`).join("")}<td class="n">${fmt(c.frente_1712, 1)}</td></tr>`;
-  $("#tab-calibracion").innerHTML = `<p>${C.texto}</p>
+  $("#tab-calibracion").innerHTML = `
     <h3>Frente del agua: modelo contra observado (km)</h3><table><tr><th>Infiltración del lecho</th>${C.fechas.map(f => `<th class="n">${fCorta(f)}</th>`).join("")}<th class="n">17/12</th></tr>
       <tr class="obs"><td><b>Observado</b></td>${C.fechas.map(f => `<td class="n"><b>${fmt(C.obs[f], 1)}</b></td>`).join("")}<td class="n"><b>18,5</b></td></tr>${C.corridas.map(fila).join("")}</table>
-    <p class="nota">Observado: Sentinel-2 (agua continua desde el ingreso, huecos de hasta 500 m) y, el 17/12, la llegada al puente de Albardón (RN 40) informada por la prensa. ${C.nota_5dic}</p>
-    <h3>Superficie mojada el 15/12</h3><table><tr><td>Agua del satélite que el modelo moja</td><td class="n">${fmt(100 * C.elegida.sat_mojada, 0)} %</td></tr><tr><td>Agua del modelo que el satélite ve</td><td class="n">${fmt(100 * C.elegida.mod_vista, 0)} %</td></tr></table>
-    <p>${C.conclusion}</p>`;
+    <p class="nota">Elegida: infiltración del lecho de 40 mm/h. Explicación en Método.</p>
+    <h3>Superficie mojada el 15/12</h3><table><tr><td>Agua del satélite que el modelo moja</td><td class="n">${fmt(100 * C.elegida.sat_mojada, 0)} %</td></tr><tr><td>Agua del modelo que el satélite ve</td><td class="n">${fmt(100 * C.elegida.mod_vista, 0)} %</td></tr></table>`;
 }
 
 /* ------------------------------------------------------------------ Método */
-function hojaMetodo() { $("#tab-metodo").innerHTML = E.R.metodo; }
+function hojaMetodo() {
+  const C = E.R.calibracion;
+  $("#tab-metodo").innerHTML = E.R.metodo + `<h2>Calibración con el satélite</h2><p>${C.texto}</p><p>${C.conclusion}</p>
+    <p class="nota">Frente observado: Sentinel-2 (agua continua desde el ingreso, huecos de hasta 500 m) y, el 17/12, la llegada al puente de Albardón (RN 40) informada por la prensa. ${C.nota_5dic}</p>
+    <p class="nota">Con 720 m³/s el modelo mete agua por un bajo junto a la Costanera de Rivadavia: el terreno de 30 m no tiene la defensa, hay que verificarlo en el terreno.</p>`;
+}
 
 /* ------------------------------------------------------------------ dibujo */
 async function render() {
