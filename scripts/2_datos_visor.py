@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Visor web · paso 2: datos vectoriales y resúmenes (GeoJSON en WGS84 y JSON) -> WEB\datos\
-  - impacto por escenario (125/200/250/300 m³/s): calles y rutas con agua (OSM), camino a El Pachón, edificios a < 50 m del agua,
+  - impacto por escenario (125/200/250/300/600 m³/s): calles y rutas con agua (OSM), camino a El Pachón, edificios a < 50 m del agua,
     cultivos con agua, por zona (Barreal, Tamberías–Los Pioneros, Calingasta);
   - agua detectada por Sentinel-2 en 15 fechas, exposición del 13/11, 8/12 y 15/12 (caminos, edificios, márgenes con vegetación);
   - sitios, noticias, traza del camino, comparación modelo–satélite por tramo (Rev. 1 y Rev. 2) y comprobación con diciembre."""
@@ -13,7 +13,7 @@ from shapely.ops import transform as stransform
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 B = r"E:\DAMS\RIO_LOS_PATOS"; M = B + r"\MDE"; SAT = B + r"\SATELITE"; OUT = B + r"\WEB\datos"
 os.makedirs(OUT, exist_ok=True)
-RUNS = {"125": "q125_v5", "200": "v5_n035", "250": "q250_v5", "300": "q300_v5"}
+RUNS = {"125": "q125_v5", "200": "v5_n035", "250": "q250_v5", "300": "q300_v5", "600": "q600_v5"}   # 600: pico del 7/12 en La Plateada
 a84 = Transformer.from_crs(5344, 4326, always_xy=True); de84 = Transformer.from_crs(4326, 5344, always_xy=True)
 r5 = lambda v: round(float(v), 5)
 
@@ -95,7 +95,8 @@ for q, run in RUNS.items():
     ri = json.load(open(os.path.join(B, "IBER", run, "post", "_resumen.json"), encoding="utf-8"))
     RES["escenarios"][q] = dict(corrida=run, area_km2=round(float(W.sum()) * 225e-6, 2), area_30_km2=round(float((H > 0.3).sum()) * 225e-6, 2),
                                peligro_km2={k: round(v, 2) for k, v in ri["peligro_km2"].items()}, q_salida=round(ri["q_out_final"], 1),
-                               cultivos_ha=COBJ[q]["cultivos"], construido_ha=COBJ[q]["construido"],
+                               cultivos_ha=COBJ[q]["cultivos"] if q in COBJ else round(float((W & (COB == 40)).sum()) * 0.0225, 1),
+                               construido_ha=COBJ[q]["construido"] if q in COBJ else round(float((W & (COB == 50)).sum()) * 0.0225, 1),
                                observaciones=[dict(id=o["id"], nombre=o["nombre"], agua_a_m=round(o["dist_min_agua_m"]), h_cerca_m=round(o["h_max_cerca_m"], 2),
                                                    cumple=o["cumple"]) for o in ri["observaciones"]],
                                hitos={k: dict(h=round(v["h_p90"], 2), v=round(v["v_p90"], 2), peligro=int(v["peligro_max"]), agua_a_m=round(v["dist_agua_m"]))
@@ -144,12 +145,13 @@ for q, run in RUNS.items():
             porz[z]["edificios_50m"] = porz[z].get("edificios_50m", 0) + 1
             if D[i, j] == 0: porz[z]["edificios_mojados"] = porz[z].get("edificios_mojados", 0) + 1
             if org: porz[z]["ansilta_50m"] = porz[z].get("ansilta_50m", 0) + 1
+            if org and D[i, j] == 0: porz[z]["ansilta_mojados"] = porz[z].get("ansilta_mojados", 0) + 1
     guardar("edificios_%s.geojson" % q, ef)
     for z, (_, a, b) in ZONAS.items():
         mz = (RAMA == 2) & (PK >= a) & (PK < b)
         RES["zonas"][z][q] = dict(calles_km=round(porz[z]["calles_m"] / 1000, 2), calles_30_km=round(porz[z]["calles_30_m"] / 1000, 2),
                                   vias=sorted([[k, round(v)] for k, v in porz[z]["vias"].items() if v >= 30], key=lambda x: -x[1])[:12],
-                                  edificios_50m=porz[z].get("edificios_50m", 0), edificios_mojados=porz[z].get("edificios_mojados", 0), ansilta_50m=porz[z].get("ansilta_50m", 0),
+                                  edificios_50m=porz[z].get("edificios_50m", 0), edificios_mojados=porz[z].get("edificios_mojados", 0), ansilta_50m=porz[z].get("ansilta_50m", 0), ansilta_mojados=porz[z].get("ansilta_mojados", 0),
                                   cultivos_ha=round(float((W & mz & (COB == 40)).sum()) * 0.0225, 1),
                                   agua_km2=round(float((W & mz).sum()) * 225e-6, 2), agua_30_km2=round(float(((H > 0.3) & mz).sum()) * 225e-6, 2))
         print("  %-26s calles %.2f km (%.2f > 30 cm) · edificios < 50 m %d (mojados %d) · cultivos %.1f ha" % (
@@ -161,6 +163,12 @@ RES["hecras_200"] = dict(area_km2=round(hr["area_mojada_km2"], 1), iber_km2=roun
                          solo_iber_km2=round(hr["solo_iber_km2"], 1), solo_hecras_km2=round(hr["solo_hecras_km2"], 1),
                          dh_mediana_m=round(hr["dif_prof_mediana_m"], 2), dh_p10_p90_m=[round(v, 2) for v in hr["dif_prof_p10_p90_m"]],
                          hitos={k: dict(h=round(v["h_p90"], 2), iber=round(v["iber_h_p90"], 2)) for k, v in hr["hitos"].items()})
+f6 = B + r"\HECRAS_600\post\_resumen.json"
+if os.path.exists(f6):
+    h6 = json.load(open(f6, encoding="utf-8"))
+    RES["hecras_600"] = dict(area_km2=round(h6["area_mojada_km2"], 1), iber_km2=round(h6["iber_area_km2"], 1), jaccard=round(h6["coincidencia_jaccard"], 3),
+                             solo_iber_km2=round(h6["solo_iber_km2"], 1), solo_hecras_km2=round(h6["solo_hecras_km2"], 1),
+                             dh_mediana_m=round(h6["dif_prof_mediana_m"], 2), dh_p10_p90_m=[round(v, 2) for v in h6["dif_prof_p10_p90_m"]])
 # encuadre de cada zona (celdas mojadas con 300 m³/s + 600 m)
 H3 = hmax(RUNS["300"]) > 0.05
 for z, (_, a, b) in ZONAS.items():
@@ -224,9 +232,9 @@ RES["satelite"] = dict(serie={fe: {t["tramo"]: [round(t["km2"], 3), round(t["val
                        edificios_1311=len(EXP["edificios"]), focos_ha=round(sum(f["ha"] for f in EXP["focos"]), 1))
 CMP = json.load(open(SAT + r"\comparacion_20261113.json", encoding="utf-8"))
 RES["calibracion"] = dict(fecha=CMP["fecha"], tolerancia_m=CMP["tolerancia_m"],
-                          corridas={k: CMP["corridas"][k] for k in ("v4_n035", "v5_n035", "q125_v5", "q250_v5", "q300_v5")})
+                          corridas={k: CMP["corridas"][k] for k in ("v4_n035", "v5_n035", "q125_v5", "q250_v5", "q300_v5", "q600_v5")})
 # comprobación con diciembre: mismas corridas (revisión 2) contra el agua del 8/12 (día siguiente al pico) y del 15/12
-RES["calibracion"]["comprobacion"] = {fe: {k: c["corridas"][k] for k in ("q125_v5", "v5_n035", "q250_v5", "q300_v5")} for fe in ("20261113", "20261208", "20261215")
+RES["calibracion"]["comprobacion"] = {fe: {k: c["corridas"][k] for k in ("q125_v5", "v5_n035", "q250_v5", "q300_v5", "q600_v5")} for fe in ("20261113", "20261208", "20261215")
                                       for c in [json.load(open(SAT + r"\comparacion_%s.json" % fe, encoding="utf-8"))]}
 json.dump(RES, open(os.path.join(OUT, "resumen.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print("resumen.json %.0f kB" % (os.path.getsize(os.path.join(OUT, "resumen.json")) / 1024))

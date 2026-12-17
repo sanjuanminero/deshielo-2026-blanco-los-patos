@@ -1,7 +1,8 @@
-# Deshielo de noviembre y diciembre de 2026 · ríos Blanco y de los Patos (San Juan)
+# Deshielo de noviembre y diciembre de 2026 · ríos Blanco, de los Patos y Calingasta (San Juan)
 
-Visor web de la modelación hidráulica del deshielo de noviembre y diciembre de 2026 en los ríos Blanco y de los Patos (departamento Calingasta,
-San Juan, Argentina), desde el campamento Sombreros hasta La Junta con el Castaño, donde nace el río San Juan.
+Visor web de la modelación hidráulica del deshielo de noviembre y diciembre de 2026 en los ríos Blanco, de los Patos y Calingasta (departamento Calingasta,
+San Juan, Argentina): el Blanco y Los Patos desde el campamento Sombreros hasta La Junta con el Castaño, donde nace el río San Juan, y el
+río Calingasta desde la quebrada de La Totora hasta la villa de Calingasta, con el camino de acceso a Los Azules.
 
 **Ver el visor:** se publica con GitHub Pages desde esta misma rama (`index.html` en la raíz).
 
@@ -9,10 +10,10 @@ San Juan, Argentina), desde el campamento Sombreros hasta La Junta con el Casta�
 
 | Pestaña | Contenido |
 |---|---|
-| **Impacto** | Qué toca el río con 125, 200, 250 y 300 m³/s sostenidos en **Barreal**, **Calingasta**, Tamberías–Los Pioneros y el **camino a El Pachón**: calles y rutas con agua encima (por profundidad), construcciones a menos de 50 m del agua, cultivos con agua, distancia del agua a la defensa del Matadero y al parador de calle San Martín. |
-| **Escenarios** | Profundidad y peligrosidad (ARR 2019, H1–H6) de cada caudal; HEC-RAS contra Iber con 200 m³/s; sitios de control; tiempo de llegada del aumento. |
+| **Impacto** | Qué toca el río con 125, 200, 250, 300 y 600 m³/s sostenidos en **Barreal**, **Calingasta**, Tamberías–Los Pioneros, el **camino a El Pachón** y el **camino a Los Azules** (río Calingasta): calles y rutas con agua encima (por profundidad), construcciones a menos de 50 m del agua, cultivos con agua, distancia del agua a la defensa del Matadero y al parador de calle San Martín. |
+| **Escenarios** | Profundidad y peligrosidad (ARR 2019, H1–H6) de cada caudal; HEC-RAS contra Iber con 200 y 600 m³/s; río Calingasta con los mismos caudales y los deshielos de 25 y 100 años; sitios de control; tiempo de llegada del aumento. |
 | **Satélite** | Agua detectada con Sentinel-2 en 15 fechas (nov-2024 a 15/12/2026); cortina antes/después (Sentinel-2 y alta resolución histórica de Barreal 2014, 2020 y 2025); cuánto se acercó el agua a Barreal día por día; qué tocaba el agua el 13/11. |
-| **Calibración** | Modelo contra satélite del 13/11 (calibración) y del 8/12 y 15/12 (comprobación con el pico de diciembre): mapa de coincidencias, porcentaje del agua observada que moja el modelo y CSI por tramo, revisión 1 contra revisión 2 (lecho recalibrado con los brazos que ve el satélite). |
+| **Calibración** | Modelo contra satélite del 13/11 (calibración) y del 8/12 y 15/12 (comprobación con el pico de diciembre): mapa de coincidencias, porcentaje del agua observada que moja el modelo y CSI por tramo, revisión 1 contra revisión 2 (lecho recalibrado con los brazos que ve el satélite); comprobación del río Calingasta. |
 | **Método** | Modelos, terreno, satélite, limitaciones y fuentes. |
 
 ## Resultados principales
@@ -25,6 +26,11 @@ San Juan, Argentina), desde el campamento Sombreros hasta La Junta con el Casta�
 - **Pico de diciembre:** Hidráulica midió 600 m³/s en La Plateada el 7/12, el doble del escenario mayor. El 8/12 el satélite vio
   35 km² de agua; el modelo con 300 m³/s contiene el 81 % (97 % el 13/11): en La Isla, Hilario y Sorocayense el río fue más ancho
   que todos los escenarios, y el agua llegó a 98 m de la costanera de Tamberías. El 15/12 el río había bajado a 19 km².
+- **600 m³/s (pico del 7/12):** 55 km² con agua en Blanco y Los Patos; 39 km de camino a El Pachón con agua encima; el campamento
+  Sombreros sigue seco. El modelo contiene el 87 % del agua que vio el satélite el 8/12.
+- **Río Calingasta y camino a Los Azules:** con el pico de diciembre (82 m³/s en la junta con Los Patos) el camino tiene 28 km con agua
+  encima entre la villa y el km 76, 21 km con más de 30 cm; la huella va por el fondo del valle y en muchos tramos dentro del lecho.
+  En la villa el agua queda en el lecho de grava (calibrado con el satélite del 8/12, que no vio agua en el pueblo).
 
 ## Estructura
 
