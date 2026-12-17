@@ -12,7 +12,7 @@ const WAYBACK = { "2014": 18691, "2020": 46399, "2025": 43291 };
 const OBS_NOMBRE = { barreal_san_martin: "Barreal · calle San Martín (parador)", barreal_matadero: "Barreal · defensa del Matadero", tamberias_costanera: "Tamberías · costanera",
                      pioneros: "Pasarela Los Pioneros", rp400: "RP 400 (acceso a Las Hornillas)" };
 
-const E = { q: "200", tab: "impacto", zona: null, capa: "prof", fecha: "20261208", fImp: "20261208", comp: "comp_rev2_200", R: null, RC: null, calExtra: "" };
+const E = { q: "200", tab: "impacto", zona: null, capa: "prof", fecha: "20261208", fImp: "20261215", comp: "comp_rev2_200", R: null, RC: null, calExtra: "" };
 const $ = (s, r = document) => r.querySelector(s);
 const fmt = (v, d = 1) => v == null ? "–" : Number(v).toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
 const fFecha = f => `${f.slice(6)}/${f.slice(4, 6)}/${f.slice(0, 4)}`;
@@ -151,33 +151,94 @@ function chips() {
 const camSat = s => s.caminos_1311.filter(c => c.via.startsWith("Camino a El Pachón") && c.con_agua_m >= 100);   // tramos con más de 100 m con agua encima (informe Rev. 2)
 const ZONAS_ORDEN = ["barreal", "calingasta", "tamberias"];
 function hojaImpacto() {
-  const R = E.R, q = E.q, RC = E.RC, qc = qCal(q);
+  const R = E.R, q = E.q, s = R.satelite;
   const obs = id => (R.escenarios[q].observaciones.find(o => o.id === id) || {});
-  const m = v => fmt(v, 2) + " m";
-  const vias = z => R.zonas[z][q].vias.map(([n, l]) => [n, fmt(l, 0) + " m con agua"]);
-  const tramos = t => { const p = t.filter(x => x.h_max >= 0.3), r = p.map(x => [`km ${fmt(x.km_ini, 1)} a ${fmt(x.km_fin, 1)}`, `hasta ${m(x.h_max)}${x.peligro ? " · H" + x.peligro : ""}`]);
-    return t.length > p.length ? r.concat([[`${t.length - p.length} tramos más con menos de 30 cm`, ""]]) : r; };
-  const Z = [
-    ["barreal", "Barreal", fmt(R.zonas.barreal[q].agua_km2, 2), fmt(R.zonas.barreal[q].calles_km, 2),
-      () => [["Defensa del Matadero", m(obs("barreal_matadero").h_cerca_m)], ["Calle San Martín (parador)", `agua a ${fmt(obs("barreal_san_martin").agua_a_m, 0)} m`]].concat(vias("barreal"))],
-    ["calingasta", "Calingasta", fmt(R.zonas.calingasta[q].agua_km2, 2), fmt(R.zonas.calingasta[q].calles_km, 2),
-      () => [["Aforo de Calingasta", m(R.escenarios[q].hitos["Aforo Los Patos en Calingasta (11213)"].h)]].concat(vias("calingasta"))],
-    ["tamberias", "Tamberías y Los Pioneros", fmt(R.zonas.tamberias[q].agua_km2, 2), fmt(R.zonas.tamberias[q].calles_km, 2),
-      () => [["Accesos a la pasarela Los Pioneros", m(obs("pioneros").h_cerca_m)], ["Costanera de Tamberías", `agua a ${fmt(obs("tamberias_costanera").agua_a_m, 0)} m`]].concat(vias("tamberias"))],
-    ["camino", "Camino a El Pachón", "", fmt(R.camino[q].km_agua, 1), () => [["Con más de 30 cm", fmt(R.camino[q].km_30, 1) + " km"]].concat(tramos(R.camino[q].tramos))]
-  ].concat(RC && qc ? [["azules", "Camino a Los Azules", "", fmt(RC.escenarios[qc].camino.km_agua, 1),
-      () => [["Con más de 30 cm", fmt(RC.escenarios[qc].camino.km_30, 1) + " km"]].concat(tramos(RC.escenarios[qc].camino.tramos))]] : []);
-  const z0 = Z.find(z => z[0] === E.zona);
-  let h = `<div class="botones">${Object.entries(F_IMP).map(([f, t]) => `<button class="boton${E.fImp === f ? " activa" : ""}" data-fimp="${f}">Satélite ${t}</button>`).join("")}</div>
-    <table><tr><th>Lugar</th><th class="n">km² con agua</th><th class="n">km de calles o camino con agua</th></tr>
-    ${Z.map(([id, n, a, k]) => `<tr class="fila-zona${E.zona === id ? " sel" : ""}" data-zona="${id}"><td>${n}</td><td class="n">${a}</td><td class="n">${k}</td></tr>`).join("")}</table>
-    <p class="nota">Tocá un lugar para verlo en el mapa.</p>`;
-  if (z0) { const d = z0[4](); if (d.length) h += `<h3>${z0[1]} con ${q} m³/s</h3><table>${d.map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join("")}</table>`; }
+  const satObs = id => Object.entries(s.observaciones).map(([f, l]) => [f, (l.find(x => x[0] === id) || [])[1]]);
+  const sm = satObs("barreal_san_martin"), mt = satObs("barreal_matadero");
+  const tarjeta = (z, cuerpo, detalle) => `<div class="tarjeta${E.zona === z ? " abierta" : ""}" data-zona="${z}">${cuerpo}<div class="detalle">${detalle}</div></div>`;
+  const cifras = (a) => `<div class="cifras">${a.map(([v, t, al]) => `<div class="cifra${al ? " alerta" : ""}"><b>${v}</b><span>${t}</span></div>`).join("")}</div>`;
+  const barrasQ = (fn, u, d = 1) => `<div class="barras">${Q.map(qq => { const v = fn(qq), mx = Math.max(...Q.map(fn)) || 1; return `<div class="bfila"><span>${qq} m³/s</span><span class="bcaja"><span class="b" style="width:${100 * v / mx}%;background:${qq === q ? "#f3c323" : "#4f6a96"}"></span></span><span class="v">${fmt(v, d)} ${u}</span></div>`; }).join("")}</div>`;
+  const vias = (z) => { const v = R.zonas[z][q].vias; return v.length ? `<table><tr><th>Calle o ruta</th><th class="n">m con agua</th></tr>${v.map(([n, m]) => `<tr><td>${n}</td><td class="n">${fmt(m, 0)}</td></tr>`).join("")}</table>` : '<p class="nota">Ninguna calle con agua encima.</p>'; };
+  let h = "";
+  const zB = R.zonas.barreal[q];
+  h += tarjeta("barreal", `<div class="cab"><b>Barreal</b><span>Villa Pituil – Sorocayense</span></div>` + cifras([
+      [fmt(obs("barreal_matadero").h_cerca_m, 2) + " m", "de agua al pie de la defensa del Matadero", true],
+      [fmt(zB.calles_km, 2) + " km", "de calles y caminos con agua", zB.calles_km > 0],
+      [fmt(zB.cultivos_ha, 1) + " ha", "de cultivos con agua"]]),
+    `
+     <h3>Con ${q} m³/s sostenidos</h3><table>
+      <tr><td>Agua al pie del Matadero</td><td class="n">${fmt(obs("barreal_matadero").h_cerca_m, 2)} m de profundidad</td></tr>
+      <tr><td>Parador de calle San Martín</td><td class="n">agua a ${fmt(obs("barreal_san_martin").agua_a_m, 0)} m · ${fmt(obs("barreal_san_martin").h_cerca_m, 2)} m</td></tr>
+      <tr><td>Superficie con agua en la zona</td><td class="n">${fmt(zB.agua_km2, 2)} km² (${fmt(zB.agua_30_km2, 2)} con más de 30 cm)</td></tr>
+      <tr><td>Llegada del aumento (200 m³/s)</td><td class="n">${R.llegada_200_h.Barreal} h después de que empieza a subir</td></tr></table>
+     <h3>Calles y caminos con agua</h3>${vias("barreal")}
+     <h3>Cultivos con agua según el caudal</h3>${barrasQ(qq => R.zonas.barreal[qq].cultivos_ha, "ha")}
+     <h3>Barrio Balcón de Ansilta</h3><p>Las casas del barrio no están cargadas en OpenStreetMap: se relevaron sobre la imagen de alta resolución (102 techos, unas 166 viviendas, porque muchas son pareadas). El agua que llega es poco profunda: entra por el borde oeste del barrio, que da al lecho, y se junta en el baldío del centro de la manzana. El modelo no tiene las paredes ni los cercos: indica agua en el terreno, no dentro de las casas.</p>
+     <p class="nota">El centro del pueblo queda fuera del agua en todos los escenarios, también con 600 m³/s; lo expuesto es el borde oeste (parador, defensa del Matadero, barrio Balcón de Ansilta, chacras bajas al norte).</p>`);
+  const zC = R.zonas.calingasta[q];
+  h += tarjeta("calingasta", `<div class="cab"><b>Calingasta</b><span>La Isla – La Junta</span></div>` + cifras([
+      [fmt(zC.agua_km2, 2) + " km²", "con agua en la zona"],
+      [fmt(zC.calles_km, 2) + " km", "de calles y caminos con agua", zC.calles_km > 0],
+      [fmt(zC.cultivos_ha, 1) + " ha", "de cultivos con agua", true]]),
+    `
+     <h3>Con ${q} m³/s sostenidos</h3><table>
+      <tr><td>Superficie con agua en la zona</td><td class="n">${fmt(zC.agua_km2, 2)} km² (${fmt(zC.agua_30_km2, 2)} con más de 30 cm)</td></tr>
+      <tr><td>Aforo de Calingasta</td><td class="n">${fmt(R.escenarios[q].hitos["Aforo Los Patos en Calingasta (11213)"].h, 2)} m de profundidad</td></tr>
+      <tr><td>Llegada del aumento (200 m³/s)</td><td class="n">${R.llegada_200_h.Calingasta} h</td></tr></table>
+     <h3>Calles y caminos con agua</h3>${vias("calingasta")}
+     <h3>Cultivos con agua según el caudal</h3>${barrasQ(qq => R.zonas.calingasta[qq].cultivos_ha, "ha")}`);
+  const cq = R.camino[q];
+  h += tarjeta("camino", `<div class="cab"><b>Camino a El Pachón</b><span>km 0 en la junta</span></div>` + cifras([
+      [fmt(cq.km_agua, 1) + " km", "con agua encima", true], [fmt(cq.km_30, 1) + " km", "con más de 30 cm", true],
+      [cq.tramos.length, "tramos de más de 100 m con agua"]]),
+    `
+     <h3>Km de camino con agua según el caudal</h3>${barrasQ(qq => R.camino[qq].km_agua, "km")}
+     <h3>Tramos de más de 100 m con agua (${q} m³/s)</h3>${cq.tramos.length ? `<table><tr><th>desde km</th><th>hasta km</th><th class="n">prof. máx.</th><th class="n">peligro</th></tr>${cq.tramos.map(t => `<tr><td>${fmt(t.km_ini, 1)}</td><td>${fmt(t.km_fin, 1)}</td><td class="n">${fmt(t.h_max, 2)} m</td><td class="n">H${t.peligro}</td></tr>`).join("")}</table>` : '<p class="nota">Con 125 m³/s el detalle por tramo se ve en el mapa.</p>'}
+     <p class="nota">El campamento Sombreros queda seco en todos los escenarios (también con 600 m³/s: el agua más cercana queda a unos 80 m).</p>`);
+  h += tarjetaCalingasta(q, tarjeta, cifras);
+  const zT = R.zonas.tamberias[q];
+  h += tarjeta("tamberias", `<div class="cab"><b>Tamberías y Los Pioneros</b><span>Hilario – Colón</span></div>` + cifras([
+      [fmt(obs("pioneros").h_cerca_m, 2) + " m", "de agua en los accesos a la pasarela Los Pioneros", true],
+      [fmt(zT.calles_km, 2) + " km", "de calles y caminos con agua", zT.calles_km > 0],
+      [fmt(obs("tamberias_costanera").agua_a_m, 0) + " m", "del agua a la costanera de Tamberías"]]),
+    `<p>La pasarela Los Pioneros (diseñada para menos de 70 m³/s) queda con el agua en los accesos.</p>
+     <h3>Calles y caminos con agua</h3>${vias("tamberias")}`);
+  h += `<h2>Todo el tramo</h2><table><tr><th></th>${Q.map(qq => `<th class="n">${qq}</th>`).join("")}</tr>
+     <tr><td>Superficie con agua (km²)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].area_km2, 1)}</td>`).join("")}</tr>
+     <tr><td>… con más de 30 cm</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].area_30_km2, 1)}</td>`).join("")}</tr>
+     <tr><td>Cultivos con agua (ha)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].cultivos_ha, 1)}</td>`).join("")}</tr>
+     <tr><td>Camino a El Pachón (km)</td>${Q.map(qq => `<td class="n">${fmt(R.camino[qq].km_agua, 1)}</td>`).join("")}</tr>
+     <tr><td>Peligro H5 + H6 (km²)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].peligro_km2.H5 + R.escenarios[qq].peligro_km2.H6, 1)}</td>`).join("")}</tr></table>
+     <p class="nota">Calles y caminos de OpenStreetMap.</p>`;
   $("#tab-impacto").innerHTML = h;
-  $("#tab-impacto").querySelectorAll("[data-fimp]").forEach(b => b.onclick = () => { E.fImp = b.dataset.fimp; render(); });
-  $("#tab-impacto").querySelectorAll(".fila-zona").forEach(t => t.onclick = () => { E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
+  $("#tab-impacto").querySelectorAll(".tarjeta").forEach(t => t.onclick = () => { if (E.zona === t.dataset.zona) return; E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
 }
+/* río Calingasta y camino a Los Azules (datos/cal_resumen.json) */
 const QC_NOM = { "125": "125", "200": "200", "250": "250", "300": "300", "600": "600", d025: "deshielo 25 años", d100: "deshielo 100 años" };
+function tarjetaCalingasta(q, tarjeta, cifras) {
+  const RC = E.RC; if (!RC) return "";
+  const qc = qCal(q), e = RC.escenarios[qc], cm = e.camino, sat = RC.satelite, ca = RC.cruces_altos, hr = RC.hecras_600;
+  const ks = Object.keys(RC.escenarios), pct = (f, k) => sat[f] && sat[f].dentro && sat[f].dentro[k] != null ? fmt(100 * sat[f].dentro[k], 0) + " %" : "–";
+  const fila = k => { const x = RC.escenarios[k]; return `<tr${k === qc ? ' class="sel"' : ""}><td>${k.startsWith("d") ? QC_NOM[k] : "La Plateada " + k}</td><td class="n">${fmt(x.q_junta, 0)}</td><td class="n">${fmt(x.camino.km_agua, 1)}</td><td class="n">${fmt(x.camino.km_30, 1)}</td><td class="n">${fmt(x.camino.km_h5, 1)}</td></tr>`; };
+  return tarjeta("azules", `<div class="cab"><b>Río Calingasta y camino a Los Azules</b><span>villa de Calingasta – La Alumbrera – La Totora</span></div>` + cifras([
+      [fmt(cm.km_agua, 1) + " km", "del camino con agua encima", cm.km_agua > 0], [fmt(cm.km_30, 1) + " km", "con más de 30 cm", cm.km_30 > 0],
+      [fmt(e.q_junta, 0) + " m³/s", "del río Calingasta en la junta con Los Patos"]]),
+    `<p>El camino de acceso a Los Azules (huella de ${fmt(RC.camino.km_total, 1)} km desde la villa de Calingasta) remonta el valle del <b>río Calingasta</b> hasta La Alumbrera y sigue por la quebrada de <b>La Totora</b>. Entre el km ${fmt(cm.km_modelado[0], 0)} y el ${fmt(cm.km_modelado[1], 0)} va por el fondo del valle, junto al río o dentro del lecho, y ahí lo cubre el modelo. Más arriba cruza ${ca.n} cauces chicos de alta montaña (hasta ${fmt(ca.area_max_km2, 0)} km² de cuenca y ${fmt(ca.q600_max, 1)} m³/s con el pico de diciembre).</p>
+     <h3>Con ${q} m³/s en La Plateada</h3><table>
+      <tr><td>Caudal del río Calingasta en la junta</td><td class="n">${fmt(e.q_junta, 1)} m³/s</td></tr>
+      <tr><td>Camino con agua encima</td><td class="n">${fmt(cm.km_agua, 1)} km (${fmt(cm.km_30, 1)} con más de 30 cm)</td></tr>
+      <tr><td>… con peligrosidad H5 o H6</td><td class="n">${fmt(cm.km_h5, 1)} km</td></tr>
+
+      <tr><td>Calles y caminos de OpenStreetMap con agua</td><td class="n">${fmt(e.calles_km, 2)} km</td></tr>
+      <tr><td>Cultivos con agua</td><td class="n">${fmt(e.cultivos_ha, 1)} ha</td></tr>
+      <tr><td>Superficie con agua</td><td class="n">${fmt(e.area_km2, 2)} km² (${fmt(e.area_30_km2, 2)} con más de 30 cm)</td></tr></table>
+     <h3>Según el escenario</h3><table><tr><th>Escenario</th><th class="n">m³/s en la junta</th><th class="n">km con agua</th><th class="n">&gt; 30 cm</th><th class="n">H5–H6</th></tr>${ks.map(fila).join("")}</table>
+     <p class="nota">El río Calingasta no tiene aforo. Su caudal se estimó con el rendimiento de La Plateada (${fmt(1000 * RC.q_unitario_600 / 6, 1)} L/s por km² cada 100 m³/s) aplicado al área de cada aporte: las cuencas de alta montaña con toda su área y la parte baja y árida sólo con lo que está por encima de 3.000 m. Los deshielos de 25 y 100 años son los del estudio hidrológico del camino (81 y 150 m³/s en La Alumbrera).</p>
+     <h3>Tramos de más de 100 m con agua (${q} m³/s)</h3>${cm.tramos.length ? `<table><tr><th>desde km</th><th>hasta km</th><th class="n">prof. máx.</th><th class="n">peligro</th></tr>${cm.tramos.map(t => `<tr><td>${fmt(t.km_ini, 1)}</td><td>${fmt(t.km_fin, 1)}</td><td class="n">${fmt(t.h_max, 2)} m</td><td class="n">H${t.peligro}</td></tr>`).join("")}</table>` : '<p class="nota">Ninguno.</p>'}
+     ${hr ? `<h3>Iber contra HEC-RAS (600 m³/s)</h3><table><tr><td>Superficie con agua</td><td class="n">Iber ${fmt(hr.iber_km2, 2)} · HEC-RAS ${fmt(hr.area_km2, 2)} km²</td></tr><tr><td>Coincidencia de las manchas</td><td class="n">${fmt(100 * hr.jaccard, 0)} %</td></tr><tr><td>Camino con agua</td><td class="n">Iber ${fmt(hr.camino_iber_km, 1)} · HEC-RAS ${fmt(hr.camino_km, 1)} km</td></tr><tr><td>Diferencia de profundidad (mediana)</td><td class="n">${fmt(hr.dh_mediana_m, 2)} m</td></tr></table>` : ""}
+     <p class="nota">En la villa no hay terreno de alta resolución: el lecho de grava y una barranca mínima de 1 m se calibraron con la imagen de alta resolución y con el satélite del 8/12, que no vio agua en el pueblo con el pico de 600 m³/s (ver Calibración). Las construcciones cercanas al río son las que dan al lecho; para saber con qué caudal el agua sale del lecho hace falta relevar la barranca.</p>
+     <p class="nota">El modelo usa el terreno natural (LiDAR del corredor del camino y Copernicus de 30 m): no tiene el terraplén ni las obras del camino, así que con poca agua el camino puede quedar seco si está levantado. Se muestra sólo la huella; no se publican el diseño ni las obras del proyecto.</p>`);
+}
 // encuadre de cada zona: entre el pueblo y el río (dos sitios de referencia), con zoom fijo
 const ENCUADRE = { barreal: [["Barreal", "Barreal"], 14, -0.010], calingasta: [["Calingasta", "Aforo Los Patos en Calingasta (11213)"], 14, -0.004],
                    tamberias: [["Tamberías", "Puente Los Pioneros"], 14, 0] };
