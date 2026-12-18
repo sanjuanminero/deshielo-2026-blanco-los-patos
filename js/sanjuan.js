@@ -112,15 +112,36 @@ function barrasQ(fn, u, d = 1) {
   return `<div class="barras">${R.Q.map(qq => { const v = fn(qq); return `<div class="bfila"><span>${qq} m³/s</span><span class="bcaja"><span class="b" style="width:${100 * v / mx}%;background:${qq === E.q ? "#f3c323" : "#4f6a96"}"></span></span><span class="v">${fmt(v, d)} ${u}</span></div>`; }).join("")}</div>`;
 }
 function hojaImpacto() {
-  const R = E.R, q = E.q, e = R.escenarios[q];
-  const z0 = R.zonas.find(z => z.id === E.zona), d0 = z0 && e.zonas[z0.id];
-  let h = `<p>Con <b>${q} m³/s</b> el agua llega hasta el <b>km ${fmt(e.frente_km, 0)}</b> (${e.frente_lugar}).</p>
-    <table><tr><th>Tramo</th><th class="n">km² con agua</th><th class="n">km de calles y caminos con agua</th></tr>
-    ${R.zonas.map(z => { const d = e.zonas[z.id], ok = d && d.alcanza; return `<tr class="fila-zona${E.zona === z.id ? " sel" : ""}" data-zona="${z.id}"><td>${z.nombre}<br><span class="nota">km ${fmt(z.pk[0], z.pk[0] % 1 ? 1 : 0)} a ${z.pk[1]}</span></td><td class="n">${ok ? fmt(d.area_km2, 1) : "–"}</td><td class="n">${ok ? fmt(d.vias_km, 1) : "–"}</td></tr>`; }).join("")}</table>
-    <p class="nota">Tocá un tramo para verlo en el mapa. «–»: con este caudal el agua no llega.</p>`;
-  if (z0 && d0 && d0.cruces.length) h += `<h3>${z0.nombre}: puentes y puntos con ${q} m³/s</h3><table><tr><th>Lugar</th><th class="n">profundidad</th></tr>${d0.cruces.map(c => `<tr><td>${c.nombre}</td><td class="n">${c.h > 0.05 ? fmt(c.h, 1) + " m" : "seco"}</td></tr>`).join("")}</table>`;
+  const R = E.R, q = E.q, Q = R.Q, e = R.escenarios[q];
+  const tarjeta = (z, cuerpo, detalle) => `<div class="tarjeta${E.zona === z ? " abierta" : ""}" data-zona="${z}">${cuerpo}<div class="detalle">${detalle}</div></div>`;
+  const cifras = a => `<div class="cifras">${a.map(([v, t, al]) => `<div class="cifra${al ? " alerta" : ""}"><b>${v}</b><span>${t}</span></div>`).join("")}</div>`;
+  const barrasQ = (fn, u, d = 1) => `<div class="barras">${Q.map(qq => { const v = fn(qq) || 0, mx = Math.max(...Q.map(x => fn(x) || 0)) || 1; return `<div class="bfila"><span>${qq} m³/s</span><span class="bcaja"><span class="b" style="width:${100 * v / mx}%;background:${qq === q ? "#f3c323" : "#4f6a96"}"></span></span><span class="v">${fmt(v, d)} ${u}</span></div>`; }).join("")}</div>`;
+  let h = "";
+  R.zonas.forEach(z => {
+    const d = e.zonas[z.id], ok = d && d.alcanza;
+    const cr = ok ? d.cruces.filter(c => c.h > 0.05).sort((x, y) => y.h - x.h)[0] : null;
+    const km = `km ${fmt(z.pk[0], z.pk[0] % 1 ? 1 : 0)} a ${z.pk[1]}`;
+    const cab = `<div class="cab"><b>${z.nombre}</b><span>${km}</span></div>`;
+    const cuerpo = ok ? cifras([
+        [fmt(d.area_km2, 1) + " km²", "con agua en el tramo"],
+        [fmt(d.vias_km, 2) + " km", "de calles y caminos con agua", d.vias_km > 0],
+        cr ? [fmt(cr.h, 1) + " m", (/^Cruce /.test(cr.nombre) ? "de agua en el cruce " + cr.nombre.slice(6) : "de profundidad en " + cr.nombre.replace(/^Puente /, "el puente ")), cr.h > 0.3] : ["seco", "en puentes y cruces"]])
+      : cifras([["–", `con ${q} m³/s el agua no llega a este tramo`]]);
+    const vias = ok && d.vias.length ? `<table><tr><th>Calle o camino</th><th class="n">m con agua</th><th class="n">prof. máx.</th></tr>${d.vias.map(([n, m, hh]) => `<tr><td>${n}</td><td class="n">${fmt(m, 0)}</td><td class="n">${fmt(hh, 2)} m</td></tr>`).join("")}</table>` : '<p class="nota">Ninguna calle con agua encima.</p>';
+    const det = `
+      <h3>Puentes y cruces con ${q} m³/s</h3><table><tr><th>Lugar</th><th class="n">profundidad</th></tr>${(d ? d.cruces : []).map(c => `<tr><td>${c.nombre}</td><td class="n">${c.h > 0.05 ? fmt(c.h, 1) + " m" : "seco"}</td></tr>`).join("")}</table>
+      ${ok ? `<h3>Calles y caminos con agua</h3>${vias}` : ""}
+      <h3>Superficie con agua según el caudal</h3>${barrasQ(qq => (R.escenarios[qq].zonas[z.id] || {}).area_km2, "km²")}`;
+    h += tarjeta(z.id, cab + cuerpo, det);
+  });
+  h += `<h2>Todo el tramo</h2><table><tr><th></th>${Q.map(qq => `<th class="n">${qq}</th>`).join("")}</tr>
+     <tr><td>Hasta dónde llega (km)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].frente_km, 0)}</td>`).join("")}</tr>
+     <tr><td>Superficie con agua (km²)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].area_km2, 1)}</td>`).join("")}</tr>
+     <tr><td>… con más de 30 cm</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].area_30_km2, 1)}</td>`).join("")}</tr>
+     <tr><td>Calles y caminos con agua (km)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].vias_km_agua, 1)}</td>`).join("")}</tr></table>
+     <p class="nota">Calles y caminos de OpenStreetMap.</p>`;
   $("#tab-impacto").innerHTML = h;
-  $("#tab-impacto").querySelectorAll(".fila-zona").forEach(t => t.onclick = () => { E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
+  $("#tab-impacto").querySelectorAll(".tarjeta").forEach(t => t.onclick = () => { if (E.zona === t.dataset.zona) return; E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
 }
 function irZona() {
   const z = E.R.zonas.find(x => x.id === E.zona); if (!z) return;
