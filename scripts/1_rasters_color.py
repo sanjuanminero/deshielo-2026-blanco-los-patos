@@ -61,17 +61,20 @@ def s2_color(fecha):
         al = np.where(a.max(0) > 0, 255, 0).astype(np.uint8); return np.concatenate([a.astype(np.uint8), al[None]])
     a_mercator(tmp, fn, "s2_%s" % fecha, rs=Resampling.bilinear); os.remove(tmp)
 
+def fus(q, nom, orig):
+    """ráster del modelo conjunto Los Patos + Calingasta si existe (CONJUNTO/fusion.py)"""
+    p = os.path.join(B, "CONJUNTO", "fusion", q, nom); return p if os.path.exists(p) else orig
 CAPAS = {}
 for q in ("125", "200", "250", "300"):
-    CAPAS["prof_%s" % q] = (lambda q=q: a_mercator(os.path.join(Q, "iber_%s_hmax_15m.tif" % q), lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "prof_%s" % q, dst_nodata=-9999.0))
-    CAPAS["peli_%s" % q] = (lambda q=q: a_mercator(os.path.join(Q, "iber_%s_peligro_15m.tif" % q), lambda a: paleta(a[0], {k + 1: c for k, c in enumerate(PELI)}), "peli_%s" % q))
-CAPAS["prof_600"] = lambda: a_mercator(B + r"\IBER\q600_v5\post\hmax_15m.tif", lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "prof_600", dst_nodata=-9999.0)
-CAPAS["peli_600"] = lambda: a_mercator(B + r"\IBER\q600_v5\post\peligro_15m.tif", lambda a: paleta(a[0], {k + 1: c for k, c in enumerate(PELI)}), "peli_600")
+    CAPAS["prof_%s" % q] = (lambda q=q: a_mercator(fus(q, "hmax_15m.tif", os.path.join(Q, "iber_%s_hmax_15m.tif" % q)), lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "prof_%s" % q, dst_nodata=-9999.0))
+    CAPAS["peli_%s" % q] = (lambda q=q: a_mercator(fus(q, "peligro_15m.tif", os.path.join(Q, "iber_%s_peligro_15m.tif" % q)), lambda a: paleta(a[0], {k + 1: c for k, c in enumerate(PELI)}), "peli_%s" % q))
+CAPAS["prof_600"] = lambda: a_mercator(fus("600", "hmax_15m.tif", B + r"\IBER\q600_v5\post\hmax_15m.tif"), lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "prof_600", dst_nodata=-9999.0)
+CAPAS["peli_600"] = lambda: a_mercator(fus("600", "peligro_15m.tif", B + r"\IBER\q600_v5\post\peligro_15m.tif"), lambda a: paleta(a[0], {k + 1: c for k, c in enumerate(PELI)}), "peli_600")
 CAPAS["prof_hecras_600"] = lambda: a_mercator(B + r"\HECRAS_600\post\hmax_15m.tif", lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "prof_hecras_600", dst_nodata=-9999.0)
 C = B + r"\CALINGASTA"
 for k, run in (("125", "c125"), ("200", "c200"), ("250", "c250"), ("300", "c300"), ("600", "c600"), ("d025", "d025"), ("d100", "d100")):
-    CAPAS["cal_prof_%s" % k] = (lambda k=k, r=run: a_mercator(os.path.join(C, r, "post", "hmax_10m.tif"), lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "cal_prof_%s" % k, dst_nodata=-9999.0))
-    CAPAS["cal_peli_%s" % k] = (lambda k=k, r=run: a_mercator(os.path.join(C, r, "post", "peligro_10m.tif"), lambda a: paleta(a[0], {i + 1: c for i, c in enumerate(PELI)}), "cal_peli_%s" % k))
+    CAPAS["cal_prof_%s" % k] = (lambda k=k, r=run: a_mercator(fus(k, "cal_hmax_10m.tif", os.path.join(C, r, "post", "hmax_10m.tif")), lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "cal_prof_%s" % k, dst_nodata=-9999.0))
+    CAPAS["cal_peli_%s" % k] = (lambda k=k, r=run: a_mercator(fus(k, "cal_peligro_10m.tif", os.path.join(C, r, "post", "peligro_10m.tif")), lambda a: paleta(a[0], {i + 1: c for i, c in enumerate(PELI)}), "cal_peli_%s" % k))
 CAPAS["cal_prof_hecras_600"] = lambda: a_mercator(os.path.join(C, "HECRAS", "post", "hmax_10m.tif"), lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "cal_prof_hecras_600", dst_nodata=-9999.0)
 CAPAS["prof_hecras_200"] = lambda: a_mercator(os.path.join(Q, "hecras_200_hmax_15m.tif"), lambda a: rampa(np.where(a[0] < -1, 0, a[0])), "prof_hecras_200", dst_nodata=-9999.0)
 for f in ("20260502", "20261108", "20261113", "20261208", "20261215"):

@@ -4,7 +4,7 @@
 const HC = ["#f4de29", "#fa9e0f", "#ed540a", "#d1190a", "#8c0519", "#40001f"];
 const HT = ["H1 · seguro para personas, vehículos y edificios", "H2 · inseguro para vehículos chicos", "H3 · inseguro para vehículos, niños y mayores",
             "H4 · inseguro para todas las personas y vehículos", "H5 · inseguro para todos; edificios con diseño especial", "H6 · cualquier edificio puede fallar"];
-const CLS = [[0.3, "#f4de29", "menos de 30 cm"], [1, "#fa9e0f", "30 cm a 1 m"], [99, "#d1190a", "más de 1 m"]];
+const CLS = [[0.3, "#f4de29", "Menos de 30 cm"], [1, "#fa9e0f", "De 30 cm a 1 m"], [99, "#d1190a", "Más de 1 m"]];
 const E = { q: null, tab: "impacto", zona: null, capa: "prof", fecha: "20261215", cort: null, R: null, opac: .85 };
 const $ = (s, r = document) => r.querySelector(s);
 const fmt = (v, d = 1) => v == null ? "–" : Number(v).toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -27,6 +27,7 @@ const s2_1512 = L.tileLayer("teselas/sj_color_20261215/{z}/{x}/{y}.png", { minNa
 mapa.attributionControl.addAttribution("Modelación © DAMS S.R.L. · Sentinel-2: Copernicus (ESA) · vías y edificios © OpenStreetMap");
 L.control.scale({ imperial: false }).addTo(mapa);
 ["raster", "izq", "der", "vector", "puntos"].forEach((p, k) => { mapa.createPane(p); mapa.getPane(p).style.zIndex = 380 + k * 10; });
+const R_PUNTOS = L.svg({ pane: "puntos" });   // en SVG: un lienzo encima de otro tapa los clics del de abajo
 const teselas = (capa, o = {}) => L.tileLayer(`teselas/${capa}/{z}/{x}/{y}.png`, Object.assign({ minNativeZoom: 9, maxNativeZoom: 14, maxZoom: 18, pane: "raster", opacity: .85,
   errorTileUrl: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" }, o));
 const G = { raster: null, modelo: L.layerGroup().addTo(mapa), vias: L.layerGroup().addTo(mapa), sat: L.layerGroup().addTo(mapa), ref: L.layerGroup().addTo(mapa), hitos: L.layerGroup().addTo(mapa), izq: null, der: null };
@@ -76,19 +77,19 @@ async function referencias() {
   const eje = await traer("datos/sj_eje.geojson");
   L.geoJSON(eje, { pane: "vector", interactive: false, style: { color: "#ffffff", weight: 1, opacity: .45, dashArray: "2 4" } }).addTo(G.ref);
   const pk = await traer("datos/sj_km.geojson");
-  L.geoJSON(pk, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 2.2, color: "#fff", weight: 1, fillColor: "#10203a", fillOpacity: 1, interactive: false })
+  L.geoJSON(pk, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { pane: "puntos", renderer: R_PUNTOS, radius: 2.2, color: "#fff", weight: 1, fillColor: "#10203a", fillOpacity: 1, interactive: false })
     .bindTooltip("km " + f.properties.km, { permanent: true, className: "km-mapa", direction: "right", offset: [4, 0] }) }).addTo(G.ref);
   const hi = await traer("datos/sj_hitos.geojson");
-  L.geoJSON(hi, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 5, color: "#10203a", weight: 1.5, fillColor: "#f3c323", fillOpacity: 1 })
+  L.geoJSON(hi, { pane: "puntos", pointToLayer: (f, ll) => L.circleMarker(ll, { pane: "puntos", renderer: R_PUNTOS, radius: 5, color: "#10203a", weight: 1.5, fillColor: "#f3c323", fillOpacity: 1 })
     .bindTooltip(f.properties.nombre, { permanent: true, className: "rotulo-mapa hito", direction: "right", offset: [6, 0] }),
-    onEachFeature: (f, l) => l.on("click", () => l.bindPopup(popupHito(f.properties.nombre)).openPopup()) }).addTo(G.hitos);
+    onEachFeature: (f, l) => globoPunto(l, f.properties.nombre, popupHito) }).addTo(G.hitos);
   const verKm = () => { const z = mapa.getZoom(); [G.ref, G.hitos].forEach(gr => gr.eachLayer(g => g.eachLayer && g.eachLayer(m => { if (m.getTooltip && m.getTooltip()?.options.permanent) { const t = m.getTooltip(); (z >= (t.options.className.includes("hito") ? 11 : 12)) ? m.openTooltip() : m.closeTooltip(); } }))); };
   mapa.on("zoomend", verKm); verKm();
 }
 function popupHito(nom) {
   const R = E.R, h = R.hitos.find(x => x.nombre === nom);
   const filas = R.Q.map(q => { const c = (R.escenarios[q].hitos || {})[nom]; return `<tr${q === E.q ? ' class="sel"' : ""}><td>${q}</td><td class="n">${c && c.h > 0.05 ? fmt(c.h, 2) + " m" : "seco"}</td><td class="n">${c && c.h > 0.05 ? fmt(c.v, 1) : "–"}</td><td class="n">${c && c.peligro ? "H" + c.peligro : "–"}</td><td class="n">${c && c.llegada_h != null ? fmt(c.llegada_h / 24, 1) + " d" : "–"}</td></tr>`; }).join("");
-  return `<b>${nom}</b><br><span class="nota">progresiva km ${fmt(h.pk, 1)} · ${h.tipo}</span><table><tr><th>m³/s</th><th class="n">prof.</th><th class="n">m/s</th><th class="n">peligro</th><th class="n">llega</th></tr>${filas}</table><p class="nota">Profundidad en el cauce junto al punto (P90 a ±200 m del eje). «Llega»: días desde que empieza a correr ese caudal.</p>`;
+  return `<b>${nom}</b><br><span class="nota">Progresiva km ${fmt(h.pk, 1)} · ${h.tipo}</span>${graficoAforo(nom)}${h.llegada ? `${esAforo(nom) ? "<h5>Según el modelo</h5>" : ""}<table><tr><th>m³/s</th><th class="n">prof.</th><th class="n">m/s</th><th class="n">peligro</th><th class="n">llega</th></tr>${filas}</table><p class="nota">Profundidad en el cauce junto al punto (P90 a ±200 m del eje). «Llega»: días desde que empieza a correr ese caudal.</p>` : '<p class="nota">El modelo empieza 3 km aguas abajo de este punto.</p>'}`;
 }
 
 /* ------------------------------------------------------------------ leyenda */
@@ -96,13 +97,14 @@ function leyenda(b) { b = b.concat([L_REF]); $("#leyenda").innerHTML = b.filter(
 const L_PROF = `<h4>Profundidad del agua</h4><div class="grad" style="background:linear-gradient(90deg,#cfeeff,#7ccaf5 12%,#2b8fd6 24%,#0b4fa8 48%,#061f5c)"></div><div class="escala"><span>5 cm</span><span>0,6</span><span>1,2</span><span>2,5 m</span></div>`;
 const L_PELI = `<h4>Peligrosidad (ARR 2019)</h4>` + HC.map((c, k) => `<div class="it"><span class="sw" style="background:${c}"></span>${HT[k]}</div>`).join("");
 const L_VIAS = `<h4>Vías con agua encima</h4>` + CLS.map(([, c, t]) => `<div class="it"><span class="sw linea" style="background:${c}"></span>${t}</div>`).join("") ;
-const L_REF = `<h4>Puntos de referencia</h4><div class="it"><span class="sw" style="background:#f3c323;border:1.5px solid #10203a;border-radius:50%;width:11px"></span>puentes, diques y pueblos sobre el río: tocá uno para ver cuánta agua tiene con cada caudal</div><div class="it"><span class="sw" style="background:#10203a;border:1px solid #fff;border-radius:50%;width:7px"></span>kilómetro del río desde la presa de Ullum</div>`;
+const L_REF = `<h4>Puntos de referencia</h4><div class="it"><span class="sw" style="background:#f3c323;border:1.5px solid #10203a;border-radius:50%;width:11px"></span>Puentes, diques y pueblos sobre el río: tocá uno para ver cuánta agua tiene con cada caudal. En Ignacio de la Roza, lo que se largó en los últimos 20 días</div><div class="it"><span class="sw" style="background:#10203a;border:1px solid #fff;border-radius:50%;width:7px"></span>Kilómetro del río desde la presa de Ullum</div>`;
 const L_SAT = f => `<h4>Agua vista por Sentinel-2</h4><div class="it"><span class="sw" style="background:rgba(0,200,255,.45);border:1px solid #00e5ff"></span>${fFecha(f)}</div>`;
 
 /* ------------------------------------------------------------------ selector de caudal */
 function chips() {
   const R = E.R;
   $("#chips-caudal").innerHTML = R.Q.map(q => `<button class="chip${q === E.q ? " activa" : ""}" data-q="${q}">${q}<small>m³/s · ${R.q_nota[q]}</small></button>`).join("");
+  $("#compone").innerHTML = R.compone;
   $("#chips-caudal").querySelectorAll(".chip").forEach(b => b.onclick = () => { E.q = b.dataset.q; chips(); render(); });
 }
 
@@ -121,13 +123,13 @@ function hojaImpacto() {
   R.zonas.forEach(z => {
     const d = e.zonas[z.id], ok = d && d.alcanza;
     const cr = ok ? d.cruces.filter(c => c.h > 0.05).sort((x, y) => y.h - x.h)[0] : null;
-    const km = `km ${fmt(z.pk[0], z.pk[0] % 1 ? 1 : 0)} a ${z.pk[1]}`;
+    const km = `Km ${fmt(z.pk[0], z.pk[0] % 1 ? 1 : 0)} a ${z.pk[1]}`;
     const cab = `<div class="cab"><b>${z.nombre}</b><span>${km}</span></div>`;
     const cuerpo = ok ? cifras([
         [fmt(d.area_km2, 1) + " km²", "con agua en el tramo"],
         [fmt(d.vias_km, 2) + " km", "de calles y caminos con agua", d.vias_km > 0],
         cr ? [fmt(cr.h, 1) + " m", (/^Cruce /.test(cr.nombre) ? "de agua en el cruce " + cr.nombre.slice(6) : "de profundidad en " + cr.nombre.replace(/^Puente /, "el puente ")), cr.h > 0.3] : ["seco", "en puentes y cruces"]])
-      : cifras([["–", `con ${q} m³/s el agua no llega a este tramo`]]);
+      : cifras([["–", `con ${q} m³/s el agua no llega a este tramo${e.frente_max_km > z.pk[0] ? "; podría llegar si el lecho absorbe menos" : ""}`]]);
     const vias = ok && d.vias.length ? `<table><tr><th>Calle o camino</th><th class="n">m con agua</th><th class="n">prof. máx.</th></tr>${d.vias.map(([n, m, hh]) => `<tr><td>${n}</td><td class="n">${fmt(m, 0)}</td><td class="n">${fmt(hh, 2)} m</td></tr>`).join("")}</table>` : '<p class="nota">Ninguna calle con agua encima.</p>';
     const det = `
       <h3>Puentes y cruces con ${q} m³/s</h3><table><tr><th>Lugar</th><th class="n">profundidad</th></tr>${(d ? d.cruces : []).map(c => `<tr><td>${c.nombre}</td><td class="n">${c.h > 0.05 ? fmt(c.h, 1) + " m" : "seco"}</td></tr>`).join("")}</table>
@@ -137,10 +139,11 @@ function hojaImpacto() {
   });
   h += `<h2>Todo el tramo</h2><table><tr><th></th>${Q.map(qq => `<th class="n">${qq}</th>`).join("")}</tr>
      <tr><td>Hasta dónde llega (km)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].frente_km, 0)}</td>`).join("")}</tr>
+     <tr><td>… si el lecho absorbe menos (km)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].frente_max_km, 0)}</td>`).join("")}</tr>
      <tr><td>Superficie con agua (km²)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].area_km2, 1)}</td>`).join("")}</tr>
      <tr><td>… con más de 30 cm</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].area_30_km2, 1)}</td>`).join("")}</tr>
      <tr><td>Calles y caminos con agua (km)</td>${Q.map(qq => `<td class="n">${fmt(R.escenarios[qq].vias_km_agua, 1)}</td>`).join("")}</tr></table>
-     <p class="nota">Calles y caminos de OpenStreetMap.</p>`;
+     <p class="nota">Calles y caminos de OpenStreetMap. Hasta dónde llega depende de cuánta agua absorbe el lecho: los dos valores salen de la calibración (Método).</p>`;
   $("#tab-impacto").innerHTML = h;
   $("#tab-impacto").querySelectorAll(".tarjeta").forEach(t => t.onclick = () => { if (E.zona === t.dataset.zona) return; E.zona = t.dataset.zona; hojaImpacto(); irZona(); });
 }
@@ -156,6 +159,7 @@ function hojaEscenarios() {
     <h3>Los escenarios</h3><table><tr><th>m³/s</th><th>Qué representa</th></tr>${R.Q.map(qq => `<tr${qq === q ? ' class="sel"' : ""}><td>${qq}</td><td>${R.q_desc[qq]}</td></tr>`).join("")}</table>
     <h3>Con ${q} m³/s</h3><table>
       <tr><td>Hasta dónde llega el agua</td><td class="n">km ${fmt(e.frente_km, 1)} · ${e.frente_lugar || "–"}</td></tr>
+      <tr><td>Si el lecho absorbe menos</td><td class="n">hasta el km ${fmt(e.frente_max_km, 0)}</td></tr>
       <tr><td>Tiempo simulado</td><td class="n">${fmt(e.horas / 24, 0)} días</td></tr>
       <tr><td>Superficie con agua</td><td class="n">${fmt(e.area_km2, 1)} km² (${fmt(e.area_30_km2, 1)} con más de 30 cm)</td></tr></table>
     <h3>Peligrosidad (km²)</h3><div class="barras">${["H1", "H2", "H3", "H4", "H5", "H6"].map((k, i) => { const v = e.peligro_km2[k], mx = Math.max(...Object.values(e.peligro_km2)) || 1; return `<div class="bfila"><span>${k}</span><span class="bcaja"><span class="b" style="width:${100 * v / mx}%;background:${HC[i]}"></span></span><span class="v">${fmt(v, 2)}</span></div>`; }).join("")}</div>
@@ -193,7 +197,7 @@ function hojaCalibracion() {
   $("#tab-calibracion").innerHTML = `
     <h3>Frente del agua: modelo contra observado (km)</h3><table><tr><th>Infiltración del lecho</th>${C.fechas.map(f => `<th class="n">${fCorta(f)}</th>`).join("")}<th class="n">17/12</th></tr>
       <tr class="obs"><td><b>Observado</b></td>${C.fechas.map(f => `<td class="n"><b>${fmt(C.obs[f], 1)}</b></td>`).join("")}<td class="n"><b>18,5</b></td></tr>${C.corridas.map(fila).join("")}</table>
-    <p class="nota">Elegida: infiltración del lecho de 40 mm/h. Explicación en Método.</p>
+    <p class="nota">Elegida: infiltración del lecho de 70 mm/h. Explicación en Método.</p>
     <h3>Superficie mojada el 15/12</h3><table><tr><td>Agua del satélite que el modelo moja</td><td class="n">${fmt(100 * C.elegida.sat_mojada, 0)} %</td></tr><tr><td>Agua del modelo que el satélite ve</td><td class="n">${fmt(100 * C.elegida.mod_vista, 0)} %</td></tr></table>`;
 }
 
@@ -213,7 +217,7 @@ async function render() {
   if (t !== "satelite") ponerCortina(null);
   if (t === "impacto") {
     hojaImpacto(); ponerRaster("sj_prof_" + q, .8); vias(q); aguaSat(E.R.sat_impacto, { fillOpacity: 0, weight: 1.4, opacity: .9, color: "#00ffd5" });
-    leyenda([L_PROF, L_VIAS, `<h4>Agua del ${fCorta(E.R.sat_impacto)} (Sentinel-2)</h4><div class="it"><span class="sw" style="border:1.5px solid #00ffd5"></span>contorno del agua observada</div>`]);
+    leyenda([L_PROF, L_VIAS, `<h4>Agua del ${fCorta(E.R.sat_impacto)} (Sentinel-2)</h4><div class="it"><span class="sw" style="border:1.5px solid #00ffd5"></span>Contorno del agua observada</div>`]);
   } else if (t === "escenarios") {
     hojaEscenarios(); ponerRaster(E.capa === "hecras" ? "sj_prof_hecras" : `sj_${E.capa}_${q}`, E.opac); leyenda([E.capa === "peli" ? L_PELI : L_PROF]);
   } else if (t === "satelite") {
@@ -223,7 +227,7 @@ async function render() {
     aguaSat(E.fecha, E.cort ? { fillOpacity: 0, color: "#00e5ff", weight: 1.3 } : null); leyenda([L_SAT(E.fecha)]);
   } else if (t === "calibracion") {
     hojaCalibracion(); ponerRaster(E.R.calibracion.capa, .95); aguaSat("20261215", { fillOpacity: 0, color: "#ff2d55", weight: 1.5 });
-    leyenda([L_PROF, `<h4>Modelo calibrado al 15/12</h4><div class="it"><span class="sw" style="border:1.5px solid #ff2d55"></span>agua vista por Sentinel-2 el 15/12</div>`]);
+    leyenda([L_PROF, `<h4>Modelo calibrado al 15/12</h4><div class="it"><span class="sw" style="border:1.5px solid #ff2d55"></span>Agua vista por Sentinel-2 el 15/12</div>`]);
   } else { hojaMetodo(); ponerRaster("sj_prof_" + q, .8); leyenda([L_PROF]); }
 }
 
@@ -241,5 +245,5 @@ $("#boton-panel").onclick = () => { $("#panel").classList.toggle("oculto"); setT
 traer("datos/sj_resumen.json").then(R => {
   E.R = R; E.q = R.q_inicial;
   const b = R.bbox; mapa.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: [10, 10] });
-  chips(); referencias(); render();
+  chips(); cargarAforos().then(referencias); render();
 }).catch(err => { $("#tab-impacto").innerHTML = `<p>No se pudieron cargar los datos (${err.message}).</p>`; });

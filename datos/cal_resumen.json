@@ -15,10 +15,10 @@
 "q_junta": 17.1,
 "q_salida": 16.8,
 "area_km2": 3.2,
-"area_30_km2": 0.27,
+"area_30_km2": 0.28,
 "peligro_km2": {
 "H1": 2.82,
-"H2": 0.29,
+"H2": 0.3,
 "H3": 0.06,
 "H4": 0.01,
 "H5": 0.02,
@@ -413,11 +413,11 @@
 ],
 "km_h5": 1.0
 },
-"edificios_50m": 78,
-"edificios_mojados": 16,
-"edificios_villa_50m": 73,
-"calles_km": 10.51,
-"calles_30_km": 2.33,
+"edificios_50m": 79,
+"edificios_mojados": 15,
+"edificios_villa_50m": 74,
+"calles_km": 10.41,
+"calles_30_km": 2.37,
 "vias": [
 [
 "Camino a Los Azules",
@@ -429,38 +429,38 @@
 ],
 [
 "(sin nombre: calle)",
-1260
+1265
 ],
 [
 "(sin nombre: calle/camino)",
 450
 ],
 [
-"La Frutícula",
+"(sin nombre: acceso)",
 155
 ],
 [
+"La Frutícula",
+145
+],
+[
 "Comisionado Nestor Montero",
-125
-],
-[
-"(sin nombre: acceso)",
-115
-],
-[
-"General Emi",
-95
-],
-[
-"Camino a Barrialito",
-85
+100
 ],
 [
 "Ruta Provincial 406",
 80
+],
+[
+"Camino a Barrialito",
+50
+],
+[
+"RP406",
+40
 ]
 ],
-"cultivos_ha": 1.6
+"cultivos_ha": 1.7
 },
 "200": {
 "corrida": "c200",
@@ -468,7 +468,7 @@
 "q_junta": 27.4,
 "q_salida": 26.8,
 "area_km2": 3.83,
-"area_30_km2": 0.49,
+"area_30_km2": 0.5,
 "peligro_km2": {
 "H1": 2.91,
 "H2": 0.66,
@@ -810,11 +810,11 @@
 ],
 "km_h5": 2.8
 },
-"edificios_50m": 79,
-"edificios_mojados": 17,
-"edificios_villa_50m": 74,
-"calles_km": 12.61,
-"calles_30_km": 3.56,
+"edificios_50m": 82,
+"edificios_mojados": 18,
+"edificios_villa_50m": 77,
+"calles_km": 12.47,
+"calles_30_km": 3.53,
 "vias": [
 [
 "Camino a Los Azules",
@@ -826,45 +826,45 @@
 ],
 [
 "(sin nombre: calle)",
-1325
+1320
 ],
 [
 "(sin nombre: calle/camino)",
 540
 ],
 [
-"Camino a Barrialito",
-180
-],
-[
 "(sin nombre: acceso)",
-175
-],
-[
-"La Frutícula",
-175
+185
 ],
 [
 "Comisionado Nestor Montero",
-155
+170
 ],
 [
-"General Emi",
-95
+"La Frutícula",
+145
 ],
 [
 "Ruta Provincial 406",
-80
+105
+],
+[
+"General Emi",
+50
+],
+[
+"Camino a Barrialito",
+50
 ]
 ],
-"cultivos_ha": 1.6
+"cultivos_ha": 1.7
 },
 "250": {
 "corrida": "c250",
 "escenario": "La Plateada 250 m³/s",
 "q_junta": 34.3,
 "q_salida": 33.3,
-"area_km2": 4.09,
+"area_km2": 4.1,
 "area_30_km2": 0.72,
 "peligro_km2": {
 "H1": 2.57,
@@ -1200,11 +1200,11 @@
 ],
 "km_h5": 4.2
 },
-"edificios_50m": 81,
-"edificios_mojados": 16,
-"edificios_villa_50m": 76,
-"calles_km": 13.69,
-"calles_30_km": 4.8,
+"edificios_50m": 84,
+"edificios_mojados": 20,
+"edificios_villa_50m": 79,
+"calles_km": 13.63,
+"calles_30_km": 4.87,
 "vias": [
 [
 "Camino a Los Azules",
@@ -1224,30 +1224,30 @@
 ],
 [
 "(sin nombre: acceso)",
-220
-],
-[
-"Camino a Barrialito",
-180
-],
-[
-"La Frutícula",
-175
+230
 ],
 [
 "Comisionado Nestor Montero",
-155
+210
 ],
 [
-"General Emi",
-95
+"La Frutícula",
+145
 ],
 [
 "Ruta Provincial 406",
-85
+105
+],
+[
+"General Emi",
+105
+],
+[
+"Camino a Barrialito",
+50
 ]
 ],
-"cultivos_ha": 1.6
+"cultivos_ha": 1.8
 },
 "300": {
 "corrida": "c300",
@@ -1257,8 +1257,8 @@
 "area_km2": 4.35,
 "area_30_km2": 1.11,
 "peligro_km2": {
-"H1": 2.34,
-"H2": 1.46,
+"H1": 2.33,
+"H2": 1.47,
 "H3": 0.23,
 "H4": 0.11,
 "H5": 0.2,
@@ -1576,11 +1576,11 @@
 ],
 "km_h5": 5.7
 },
-"edificios_50m": 83,
-"edificios_mojados": 17,
-"edificios_villa_50m": 78,
-"calles_km": 14.64,
-"calles_30_km": 5.95,
+"edificios_50m": 82,
+"edificios_mojados": 21,
+"edificios_villa_50m": 77,
+"calles_km": 14.56,
+"calles_30_km": 6.01,
 "vias": [
 [
 "Camino a Los Azules",
@@ -1600,27 +1600,27 @@
 ],
 [
 "(sin nombre: acceso)",
-240
+305
 ],
 [
 "Comisionado Nestor Montero",
-235
-],
-[
-"Camino a Barrialito",
-180
+210
 ],
 [
 "La Frutícula",
-175
-],
-[
-"General Emi",
-95
+145
 ],
 [
 "Ruta Provincial 406",
-85
+105
+],
+[
+"General Emi",
+75
+],
+[
+"Camino a Barrialito",
+70
 ]
 ],
 "cultivos_ha": 1.8
@@ -1630,11 +1630,11 @@
 "escenario": "La Plateada 600 m³/s",
 "q_junta": 82.2,
 "q_salida": 82.2,
-"area_km2": 5.41,
-"area_30_km2": 2.87,
+"area_km2": 5.42,
+"area_30_km2": 2.88,
 "peligro_km2": {
-"H1": 1.8,
-"H2": 1.34,
+"H1": 1.82,
+"H2": 1.33,
 "H3": 0.22,
 "H4": 0.96,
 "H5": 1.08,
@@ -1903,11 +1903,11 @@
 ],
 "km_h5": 14.1
 },
-"edificios_50m": 93,
-"edificios_mojados": 26,
-"edificios_villa_50m": 88,
-"calles_km": 18.32,
-"calles_30_km": 11.46,
+"edificios_50m": 95,
+"edificios_mojados": 22,
+"edificios_villa_50m": 90,
+"calles_km": 18.26,
+"calles_30_km": 11.35,
 "vias": [
 [
 "Camino a Los Azules",
@@ -1927,27 +1927,27 @@
 ],
 [
 "(sin nombre: acceso)",
-540
-],
-[
-"Camino a Barrialito",
-290
+605
 ],
 [
 "Comisionado Nestor Montero",
-275
+320
 ],
 [
 "La Frutícula",
-175
+145
+],
+[
+"Camino a Barrialito",
+145
 ],
 [
 "General Emi",
-120
+115
 ],
 [
 "Ruta Provincial 406",
-100
+105
 ]
 ],
 "cultivos_ha": 2.0

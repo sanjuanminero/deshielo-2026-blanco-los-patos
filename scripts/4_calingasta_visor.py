@@ -85,8 +85,14 @@ cx, cy = EDIF[VILLA].mean(0); RES["villa_centro"] = [r5(v) for v in a84.transfor
 # ---------------------------------------------------------------- escenarios
 for k, run in RUNS.items():
     R = json.load(open(os.path.join(C, run, "post", "_resumen.json"), encoding="utf-8"))
-    H = hmax(os.path.join(C, run, "post", "hmax_10m.tif")); W = H > 0.05
-    cam = np.load(os.path.join(C, run, "post", "camino.npz")); h, s = cam["h"], cam["s"]
+    fu = os.path.join(B, "CONJUNTO", "fusion", k); cj = os.path.exists(os.path.join(fu, "cal_hmax_10m.tif"))
+    if cj: fz = json.load(open(os.path.join(fu, "_resumen.json"), encoding="utf-8")); R["area_mojada_km2"], R["area_30_km2"], R["peligro_km2"] = fz["cal_area_km2"], fz["cal_area_30_km2"], fz["cal_peligro_km2"]
+    H = hmax(os.path.join(fu, "cal_hmax_10m.tif") if cj else os.path.join(C, run, "post", "hmax_10m.tif")); W = H > 0.05
+    cam = dict(np.load(os.path.join(C, run, "post", "camino.npz"))); s = cam["s"]
+    if cj:                                                   # camino sobre el ráster conjunto, igual que post_cal (máximo a ±10 m)
+        PX = np.c_[cam["x"], cam["y"]]; h2 = h_en(ndi.maximum_filter(H, size=3), PX); c2 = h_en(ndi.maximum_filter(hmax(os.path.join(fu, "cal_peligro_10m.tif")), size=3), PX).astype(np.uint8)
+        print("  camino: %.2f km con agua antes, %.2f con el modelo conjunto" % ((cam["h"] > .05).sum() * .005, (h2 > .05).sum() * .005)); cam["h"], cam["c"] = h2, c2
+    h = cam["h"]
     feats, tramos = [], []
     for a, b in corridas(h > 0.05, hueco=11):
         L = (b - a) * 5.0

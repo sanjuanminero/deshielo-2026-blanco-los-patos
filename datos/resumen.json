@@ -2,17 +2,17 @@
 "escenarios": {
 "125": {
 "corrida": "q125_v5",
-"area_km2": 36.47,
-"area_30_km2": 24.88,
+"area_km2": 36.56,
+"area_30_km2": 25.18,
 "peligro_km2": {
-"H1": 10.66,
-"H2": 9.56,
-"H3": 6.25,
-"H4": 5.66,
-"H5": 3.91,
+"H1": 10.43,
+"H2": 9.51,
+"H3": 6.35,
+"H4": 5.88,
+"H5": 3.95,
 "H6": 0.43
 },
-"q_salida": 123.7,
+"q_salida": 140.0,
 "cultivos_ha": 22.7,
 "construido_ha": 0.2,
 "observaciones": [
@@ -159,35 +159,35 @@
 "h": 0.0,
 "v": 0.0,
 "peligro": 0,
-"agua_a_m": 425
+"agua_a_m": 368
 },
 "Aforo Los Patos en Calingasta (11213)": {
-"h": 0.75,
-"v": 1.21,
-"peligro": 4,
-"agua_a_m": 7
+"h": 0.8,
+"v": 1.36,
+"peligro": 5,
+"agua_a_m": 0
 },
 "La Junta con el Castaño": {
-"h": 0.35,
-"v": 0.42,
+"h": 0.39,
+"v": 0.49,
 "peligro": 2,
-"agua_a_m": 58
+"agua_a_m": 67
 }
 }
 },
 "200": {
 "corrida": "v5_n035",
-"area_km2": 39.99,
-"area_30_km2": 28.73,
+"area_km2": 40.07,
+"area_30_km2": 28.94,
 "peligro_km2": {
-"H1": 10.25,
-"H2": 6.8,
-"H3": 5.84,
-"H4": 7.86,
-"H5": 8.72,
+"H1": 10.07,
+"H2": 6.52,
+"H3": 5.93,
+"H4": 8.07,
+"H5": 8.95,
 "H6": 0.53
 },
-"q_salida": 196.4,
+"q_salida": 224.9,
 "cultivos_ha": 28.3,
 "construido_ha": 0.3,
 "observaciones": [
@@ -334,35 +334,35 @@
 "h": 0.0,
 "v": 0.0,
 "peligro": 0,
-"agua_a_m": 425
+"agua_a_m": 368
 },
 "Aforo Los Patos en Calingasta (11213)": {
-"h": 1.01,
-"v": 1.42,
+"h": 1.04,
+"v": 1.58,
 "peligro": 5,
-"agua_a_m": 7
+"agua_a_m": 0
 },
 "La Junta con el Castaño": {
-"h": 0.44,
-"v": 0.55,
-"peligro": 2,
-"agua_a_m": 58
+"h": 0.5,
+"v": 0.63,
+"peligro": 3,
+"agua_a_m": 67
 }
 }
 },
 "250": {
 "corrida": "q250_v5",
-"area_km2": 42.03,
-"area_30_km2": 30.51,
+"area_km2": 42.14,
+"area_30_km2": 30.63,
 "peligro_km2": {
-"H1": 10.52,
-"H2": 5.68,
-"H3": 5.32,
-"H4": 7.7,
-"H5": 12.14,
+"H1": 10.48,
+"H2": 5.03,
+"H3": 5.53,
+"H4": 7.9,
+"H5": 12.54,
 "H6": 0.66
 },
-"q_salida": 244.8,
+"q_salida": 279.0,
 "cultivos_ha": 31.7,
 "construido_ha": 0.3,
 "observaciones": [
@@ -509,35 +509,35 @@
 "h": 0.0,
 "v": 0.0,
 "peligro": 0,
-"agua_a_m": 425
+"agua_a_m": 368
 },
 "Aforo Los Patos en Calingasta (11213)": {
 "h": 1.18,
-"v": 1.52,
+"v": 1.66,
 "peligro": 5,
-"agua_a_m": 7
+"agua_a_m": 0
 },
 "La Junta con el Castaño": {
-"h": 0.49,
-"v": 0.62,
+"h": 0.56,
+"v": 0.71,
 "peligro": 3,
-"agua_a_m": 58
+"agua_a_m": 67
 }
 }
 },
 "300": {
 "corrida": "q300_v5",
-"area_km2": 43.86,
-"area_30_km2": 31.84,
+"area_km2": 44.07,
+"area_30_km2": 32.02,
 "peligro_km2": {
-"H1": 11.09,
-"H2": 4.93,
-"H3": 4.84,
-"H4": 7.27,
-"H5": 14.87,
+"H1": 11.12,
+"H2": 4.33,
+"H3": 4.78,
+"H4": 7.69,
+"H5": 15.29,
 "H6": 0.87
 },
-"q_salida": 291.1,
+"q_salida": 338.8,
 "cultivos_ha": 34.9,
 "construido_ha": 0.3,
 "observaciones": [
@@ -684,36 +684,36 @@
 "h": 0.0,
 "v": 0.0,
 "peligro": 0,
-"agua_a_m": 425
+"agua_a_m": 363
 },
 "Aforo Los Patos en Calingasta (11213)": {
-"h": 1.29,
-"v": 1.61,
+"h": 1.32,
+"v": 1.74,
 "peligro": 5,
-"agua_a_m": 7
+"agua_a_m": 0
 },
 "La Junta con el Castaño": {
-"h": 0.54,
-"v": 0.69,
+"h": 0.62,
+"v": 0.79,
 "peligro": 3,
-"agua_a_m": 53
+"agua_a_m": 67
 }
 }
 },
 "600": {
 "corrida": "q600_v5",
-"area_km2": 54.91,
-"area_30_km2": 37.82,
+"area_km2": 55.17,
+"area_30_km2": 37.96,
 "peligro_km2": {
-"H1": 15.97,
-"H2": 4.17,
-"H3": 2.93,
-"H4": 4.82,
-"H5": 22.9,
-"H6": 4.12
+"H1": 16.09,
+"H2": 4.22,
+"H3": 2.81,
+"H4": 4.41,
+"H5": 23.51,
+"H6": 4.14
 },
-"q_salida": 597.7,
-"cultivos_ha": 64.5,
+"q_salida": 675.5,
+"cultivos_ha": 65.3,
 "construido_ha": 0.9,
 "observaciones": [
 {
@@ -859,19 +859,19 @@
 "h": 0.0,
 "v": 0.0,
 "peligro": 0,
-"agua_a_m": 419
+"agua_a_m": 363
 },
 "Aforo Los Patos en Calingasta (11213)": {
-"h": 1.81,
-"v": 2.09,
-"peligro": 5,
-"agua_a_m": 7
+"h": 1.87,
+"v": 2.27,
+"peligro": 6,
+"agua_a_m": 0
 },
 "La Junta con el Castaño": {
-"h": 0.81,
-"v": 1.03,
+"h": 0.9,
+"v": 1.14,
 "peligro": 4,
-"agua_a_m": 46
+"agua_a_m": 42
 }
 }
 }
@@ -1220,96 +1220,75 @@
 90.0
 ],
 "125": {
-"calles_km": 0.55,
+"calles_km": 0.53,
+"calles_30_km": 0.48,
+"vias": [
+[
+"(sin nombre: calle/camino)",
+300
+],
+[
+"Avenida Argentina",
+230
+]
+],
+"edificios_50m": 6,
+"edificios_mojados": 0,
+"ansilta_50m": 0,
+"ansilta_mojados": 0,
+"cultivos_ha": 15.8,
+"agua_km2": 7.2,
+"agua_30_km2": 5.34
+},
+"200": {
+"calles_km": 0.53,
 "calles_30_km": 0.51,
 "vias": [
 [
 "(sin nombre: calle/camino)",
-320
+300
 ],
 [
 "Avenida Argentina",
 230
 ]
 ],
-"edificios_50m": 4,
-"edificios_mojados": 1,
+"edificios_50m": 6,
+"edificios_mojados": 0,
 "ansilta_50m": 0,
 "ansilta_mojados": 0,
-"cultivos_ha": 16.2,
-"agua_km2": 7.1,
-"agua_30_km2": 5.04
-},
-"200": {
-"calles_km": 0.55,
-"calles_30_km": 0.55,
-"vias": [
-[
-"(sin nombre: calle/camino)",
-320
-],
-[
-"Avenida Argentina",
-230
-]
-],
-"edificios_50m": 4,
-"edificios_mojados": 1,
-"ansilta_50m": 0,
-"ansilta_mojados": 0,
-"cultivos_ha": 18.9,
-"agua_km2": 7.58,
-"agua_30_km2": 6.22
+"cultivos_ha": 18.5,
+"agua_km2": 7.66,
+"agua_30_km2": 6.42
 },
 "250": {
-"calles_km": 0.55,
-"calles_30_km": 0.55,
+"calles_km": 0.53,
+"calles_30_km": 0.53,
 "vias": [
 [
 "(sin nombre: calle/camino)",
-320
+300
 ],
 [
 "Avenida Argentina",
 230
 ]
 ],
-"edificios_50m": 4,
-"edificios_mojados": 1,
+"edificios_50m": 6,
+"edificios_mojados": 0,
 "ansilta_50m": 0,
 "ansilta_mojados": 0,
-"cultivos_ha": 21.3,
-"agua_km2": 7.87,
-"agua_30_km2": 6.69
+"cultivos_ha": 21.9,
+"agua_km2": 7.98,
+"agua_30_km2": 6.82
 },
 "300": {
-"calles_km": 0.55,
-"calles_30_km": 0.55,
+"calles_km": 0.53,
+"calles_30_km": 0.53,
 "vias": [
 [
 "(sin nombre: calle/camino)",
-320
-],
-[
-"Avenida Argentina",
-230
-]
-],
-"edificios_50m": 4,
-"edificios_mojados": 1,
-"ansilta_50m": 0,
-"ansilta_mojados": 0,
-"cultivos_ha": 23.6,
-"agua_km2": 8.1,
-"agua_30_km2": 6.97
-},
-"600": {
-"calles_km": 0.55,
-"calles_30_km": 0.55,
-"vias": [
-[
-"(sin nombre: calle/camino)",
-320
+300
 ],
 [
 "Avenida Argentina",
@@ -1317,12 +1296,33 @@
 ]
 ],
 "edificios_50m": 8,
+"edificios_mojados": 0,
+"ansilta_50m": 0,
+"ansilta_mojados": 0,
+"cultivos_ha": 25.6,
+"agua_km2": 8.31,
+"agua_30_km2": 7.15
+},
+"600": {
+"calles_km": 0.53,
+"calles_30_km": 0.53,
+"vias": [
+[
+"(sin nombre: calle/camino)",
+300
+],
+[
+"Avenida Argentina",
+230
+]
+],
+"edificios_50m": 12,
 "edificios_mojados": 1,
 "ansilta_50m": 0,
 "ansilta_mojados": 0,
-"cultivos_ha": 45.9,
-"agua_km2": 10.29,
-"agua_30_km2": 8.12
+"cultivos_ha": 46.8,
+"agua_km2": 10.56,
+"agua_30_km2": 8.26
 },
 "bbox": [
 -31.41256,

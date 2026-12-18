@@ -75,7 +75,7 @@ def fondo(f="20261215"):
     os.remove(tmp)
 
 def capa_cal():
-    P = os.path.join(IB, "cal_fi40", "post_696h")
+    P = os.path.join(IB, "calv2_fi70", "post_696h")
     RC.a_mercator(os.path.join(P, "hmax_20m.tif"), lambda a: RC.rampa(np.where(a[0] < -1, 0, a[0])), "sj_cal_prof", dst_nodata=-9999.0)
 
 if __name__ == "__main__":

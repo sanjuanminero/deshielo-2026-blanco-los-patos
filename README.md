@@ -33,17 +33,20 @@ río Calingasta desde la quebrada de La Totora hasta la villa de Calingasta, con
   encima entre la villa y el km 76, 21 km con más de 30 cm; la huella va por el fondo del valle y en muchos tramos dentro del lecho.
   En la villa el agua queda en el lecho de grava (calibrado con el satélite del 8/12, que no vio agua en el pueblo).
 
+- **Caudales sumados:** La Plateada (río Blanco + Los Patos alto) y el río Calingasta corren en un solo modelo desde Calingasta hasta La Junta.
+  El Castaño entra donde termina el modelo y no está incluido. Al apoyarse en un aforo se ven los caudales publicados de los últimos 20 días.
+
 ## Río San Juan, de Ullum a Encón (`sanjuan.html`)
 
 Segunda página del visor (selector arriba a la derecha): el río San Juan aguas abajo del dique Ignacio de la Roza hasta Encón (235 km),
-con las erogaciones de noviembre y diciembre de 2026 y escenarios de suba de 15, 22, 50, 100, 300 y 720 m³/s sostenidos.
+con las erogaciones de noviembre y diciembre de 2026 y escenarios de suba de 15, 40, 50, 100, 300 y 720 m³/s sostenidos.
 
-- Desde el 16/11 se larga agua al río (10 m³/s, 15 desde el 23/11 y unos 22 desde principios de diciembre). El lecho de grava seca
+- Desde el 16/11 se larga agua al río (10 m³/s, 15 desde el 23/11, 20 el 2/12 y 40 el 8/12, último dato publicado). El lecho de grava seca
   se traga buena parte: el agua llegó al puente de Albardón el 17/12, la primera vez en 10 a 15 años.
-- La infiltración del lecho se calibró con Sentinel-2 (27/11, 5/12 y 15/12) y la llegada a Albardón: **40 mm/h**. Con 50 mm/h o más
-  el agua se frena antes; con 25 mm/h llega dos semanas antes de lo que pasó.
-- Hasta dónde llega el agua con cada caudal sostenido: 15 m³/s, km 15 (calle Salta); 22 m³/s, km 18 (frente a Albardón);
-  50 m³/s, km 29 (calle Rodríguez); 100 m³/s, km 50 (Caucete); 300 m³/s, km 217; 720 m³/s (crecida de 100 años por el vertedero), Encón.
+- La infiltración del lecho se calibró con Sentinel-2 (27/11, 5/12 y 15/12) y las erogaciones publicadas. Ningún valor único ajusta todo
+  el mes: 40 mm/h acierta el 27/11 pero se pasa 6,5 km el 15/12; **70 mm/h** (el elegido) queda 3,5 km corto el 27/11 y se acerca el 15/12.
+- Hasta dónde llega el agua (70 mm/h, y entre paréntesis con 40 mm/h): 15 m³/s, km 11 (15); 40 m³/s, km 18 (25); 50 m³/s, km 20 (29);
+  100 m³/s, km 31 (50); 300 m³/s, km 126 (217) a los 10 días; 720 m³/s (crecida de 100 años por el vertedero), cerca de Encón.
 - HEC-RAS 2D contra Iber con 300 m³/s sin infiltración (km 6,5 a 55): las manchas coinciden en un 82 % y la profundidad difiere 2 cm en la mediana.
 - Con 720 m³/s el modelo mete agua en un barrio junto a la Costanera de Rivadavia por un bajo: el terreno de 30 m no tiene la defensa
   de la Costanera y hay que verificarlo en el terreno.

@@ -14,6 +14,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 B = r"E:\DAMS\RIO_LOS_PATOS"; M = B + r"\MDE"; SAT = B + r"\SATELITE"; OUT = B + r"\WEB\datos"
 os.makedirs(OUT, exist_ok=True)
 RUNS = {"125": "q125_v5", "200": "v5_n035", "250": "q250_v5", "300": "q300_v5", "600": "q600_v5"}   # 600: pico del 7/12 en La Plateada
+FUS = B + r"\CONJUNTO\fusion"
 a84 = Transformer.from_crs(5344, 4326, always_xy=True); de84 = Transformer.from_crs(4326, 5344, always_xy=True)
 r5 = lambda v: round(float(v), 5)
 
@@ -42,7 +43,8 @@ ij = lambda E, N: (int((T.f - N) / 15), int((E - T.c) / 15))
 
 def hmax(run):
     h = np.zeros(COB.shape, np.float32)
-    with rasterio.open(os.path.join(B, "IBER", run, "post", "hmax_15m.tif")) as s:
+    fu = os.path.join(FUS, {v: k for k, v in RUNS.items()}[run], "hmax_15m.tif")      # modelo conjunto con el río Calingasta aguas abajo del km 73
+    with rasterio.open(fu if os.path.exists(fu) else os.path.join(B, "IBER", run, "post", "hmax_15m.tif")) as s:
         reproject(rasterio.band(s, 1), h, dst_transform=T, dst_crs=PROF["crs"], src_nodata=s.nodata, dst_nodata=0, resampling=Resampling.nearest)
     return np.nan_to_num(h)
 
@@ -99,6 +101,8 @@ for q, run in RUNS.items():
     print("== %s m³/s (%s)" % (q, run))
     H = hmax(run); W = H > 0.05
     ri = json.load(open(os.path.join(B, "IBER", run, "post", "_resumen.json"), encoding="utf-8"))
+    fj = os.path.join(FUS, q, "_resumen.json")
+    if os.path.exists(fj): fz = json.load(open(fj, encoding="utf-8")); ri["hitos"].update(fz["hitos"]); ri["peligro_km2"] = fz["peligro_km2"]; ri["q_out_final"] = fz["conjunto"]["q_out"]
     RES["escenarios"][q] = dict(corrida=run, area_km2=round(float(W.sum()) * 225e-6, 2), area_30_km2=round(float((H > 0.3).sum()) * 225e-6, 2),
                                peligro_km2={k: round(v, 2) for k, v in ri["peligro_km2"].items()}, q_salida=round(ri["q_out_final"], 1),
                                cultivos_ha=COBJ[q]["cultivos"] if q in COBJ else round(float((W & (COB == 40)).sum()) * 0.0225, 1),
@@ -196,7 +200,8 @@ guardar("camino_traza.geojson", f_tr); guardar("camino_km.geojson", f_km)
 # ---------------------------------------------------------------- sitios y noticias
 HI = json.load(open(M + r"\hitos.json", encoding="utf-8"))
 guardar("sitios.geojson", [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [r5(h["lon"]), r5(h["lat"])]},
-                            "properties": dict(nombre=k, pk=round(h["pk"] / 1000, 1), rio=h["tramo"])} for k, h in HI.items()])
+                            "properties": dict(nombre=k, pk=round(h["pk"] / 1000, 1), rio=h["tramo"])} for k, h in HI.items()] +
+        [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-69.1772, -31.2525]}, "properties": dict(nombre="Aforo San Juan en Km 101 (11211)", pk=None, rio="san_juan")}])   # SNIH; fuera del modelo
 nf = []
 for l in ("noticias_puntos", "noticias_lineas"):
     with fiona.open(B + r"\ENTREGA\QGIS\datos\LosPatos_vectores.gpkg", layer=l) as f:
