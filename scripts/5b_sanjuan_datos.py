@@ -118,9 +118,9 @@ def agua_km2(f):
     with rasterio.open(os.path.join(SJ, "SAT", "S2", "agua_%s.tif" % f)) as s: W = s.read(1) == 1; return W.sum() * 100 / 1e6
 SAT = dict(fechas=[dict(fecha=f, q_rio=QR[f], frente_km=CS["fechas"].get(f, {}).get("frente_sat_km"), agua_km2=round(CS["fechas"][f]["agua_sat_km2"] if f in CS["fechas"] else 0, 2)) for f in FECHAS],
            cortinas=[["20261105", "20261127"], ["20261127", "20261215"], ["20261105", "20261215"]],
-           texto="El 5/11 el cauce aguas abajo de Ignacio de la Roza estaba seco. El 27/11, con 15 m³/s, el satélite ve agua continua hasta el km 13,75 y charcos sueltos hasta el km 18,75. "
-                 "El 5/12 el brazo es angosto y la detección se corta en el km 10,5: hay agua más abajo, pero en un hilo de menos de 10 m que Sentinel-2 no resuelve. "
-                 "El 15/12 el agua es continua hasta el km 17,5, a un kilómetro del puente de Albardón, al que llegó el 17/12.")
+           texto="El 5/11 el cauce aguas abajo de Ignacio de la Roza estaba seco. El 27/11, con 15 m³/s, el satélite ve el agua hasta el km 15. "
+                 "El 5/12, hasta el km 15,5: el brazo es angosto y con la detección anterior (umbral fijo) se cortaba en el km 10,5. "
+                 "El 15/12 el agua llega hasta el km 18,5, a pocos metros del puente de Albardón, al que llegó el 17/12.")
 corr = []
 for nom, c in CS["corridas"].items():
     corr.append(dict(nombre="Fi %g mm/h" % c["fi"] + (" · pérdida inicial 1.500 mm" if "ia1500" in nom else ""), id=nom, elegida=nom == "cal_fi40",
@@ -130,7 +130,7 @@ el = CS["corridas"]["cal_fi40"]["fechas"]["20261215"]
 CAL = dict(texto="El cauce del San Juan aguas abajo de los partidores es grava seca: el agua que se larga se infiltra mientras avanza, y por eso tardó un mes en llegar a Albardón. "
                  "Calibramos la infiltración del lecho comparando el frente del modelo, con las erogaciones reales día por día, contra el que vio Sentinel-2 y contra la llegada al puente de Albardón.",
            fechas=list(CS["fechas"].keys()), obs={f: v["frente_sat_km"] for f, v in CS["fechas"].items()}, corridas=corr,
-           nota_5dic="El 5/12 el satélite subestima: el brazo era más angosto que un píxel de 10 m.",
+           nota_5dic="El 5/12 el modelo va 2 km por delante del satélite: el brazo era angosto y parte del agua del frente puede quedar por debajo de lo que Sentinel-2 distingue.",
            elegida=dict(sat_mojada=el["sat_mojada"], mod_vista=el["mod_vista"]),
            conclusion="Con 40 mm/h de infiltración en el lecho el modelo reproduce el frente del 27/11 (km 15,5 contra 15,0), el del 15/12 (km 18,25 contra 18,5) y queda a 200 m del puente de Albardón el 17/12. "
                       "Con 50 mm/h o más el agua se frena antes; con 25 mm/h llega a Albardón dos semanas antes de lo que pasó. Los escenarios usan 40 mm/h.",
@@ -169,7 +169,7 @@ R = dict(Q=Q, q_inicial="22" if "22" in Q else Q[0],
  Rugosidad por cobertura (ESA WorldCover) y lecho de grava 0,035. Infiltración lineal en el lecho calibrada con Sentinel-2: 40 mm/h y 50 mm de pérdida inicial; fuera del lecho 10 mm/h.
  Caudales sostenidos de 15 a 720 m³/s, de 10 a 30 días según el caudal. Control con HEC-RAS 7.0 2D (malla de 30 m) con 300 m³/s sin infiltración.</p>
  <h3>Terreno</h3><p>Copernicus GLO-30 a 15 m, sin edificios ni arboledas (filtro de objetos elevados), con hojas del IGN de 5 m donde hay (Cochagual – 25 de Mayo). Cauce grabado 30 m a lo largo del eje de OpenStreetMap y lecho bajado donde el satélite ve agua.</p>
- <h3>Satélite</h3><p>Sentinel-2 L2A (Copernicus, vía Earth Search de AWS) del 5/11, 27/11, 5/12 y 15/12/2026. Agua: MNDWI &gt; 0,05 sin nubes (SCL), sólo lo conectado al cauce. Frente: último tramo de 250 m con agua continua, con huecos de hasta 500 m.</p>
+ <h3>Satélite</h3><p>Sentinel-2 L2A (Copernicus, vía Earth Search de AWS) del 5/11, 27/11, 5/12 y 15/12/2026. Agua: MNDWI &gt; 0 (píxel con más de la mitad de agua), más los brazos angostos conectados con NDWI &gt; 0 (10 m; aguas abajo de Ullum el agua es clara), sin nubes (SCL), a no más de 5 m sobre el lecho y sólo lo conectado al cauce. Frente: último tramo de 250 m con agua continua, con huecos de hasta 500 m.</p>
  <h3>Impacto</h3><p>Vías y construcciones de OpenStreetMap; cultivos de ESA WorldCover 2021. Peligrosidad ARR 2019 (H1 a H6). Los puentes se cuentan secos: no se verifica el gálibo.</p>
  <h3>Limitaciones</h3><p class="nota">Ni el terreno de 30 m ni el modelo tienen las defensas, terraplenes ni el canal del Norte: dicen hasta dónde llega el agua, no si una defensa resiste. Calle Las Moras y el tramo Ullum – Ignacio de la Roza quedan aguas arriba del modelo.
  La infiltración se calibró con 15 a 22 m³/s sobre lecho seco; con lecho mojado y caudales mayores el agua avanza más rápido. Los caudales mayores a 22 m³/s son escenarios, no pronósticos: dependen de cómo operen los diques.

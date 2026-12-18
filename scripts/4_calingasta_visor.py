@@ -14,7 +14,7 @@ from scipy import ndimage as ndi
 from pyproj import Transformer
 from shapely.geometry import shape, mapping, LineString
 from shapely.ops import transform as stransform
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
+sys.stdout = io.TextIOWrapper(open(1, "wb", closefd=False), encoding="utf-8", line_buffering=True)
 B = r"E:\DAMS\RIO_LOS_PATOS"; C = B + r"\CALINGASTA"; SAT = B + r"\SATELITE"; OUT = B + r"\WEB\datos"
 RUNS = {"125": "c125", "200": "c200", "250": "c250", "300": "c300", "600": "c600", "d025": "d025", "d100": "d100"}
 RUNS = {k: v for k, v in RUNS.items() if os.path.exists(os.path.join(C, v, "post", "_resumen.json"))}
@@ -152,7 +152,15 @@ def agua_fecha(f):
         out.append(a)
     b3, b11, scl = out; mn = (b3 - b11) / np.maximum(b3 + b11, 1)
     ok = np.isfinite(scl) & ~np.isin(scl, [0, 3, 8, 9, 10, 11])
-    w0 = ok & (mn > 0.05) & ~((b3 > 2200) & (mn > 0.3)) & (DIST <= 400)
+    # mismo criterio que SATELITE\s2_agua2.py: umbral del píxel mitad agua (por imagen) y brazos angostos por histéresis
+    import sys as _s; _s.path.insert(0, SAT); _s._stdout_viejo = _s.stdout; from s2_agua2 import umbral_mezcla, umbral_fraccion   # s2_agua reenvuelve stdout: se guarda el anterior para que no cierre el buffer
+    G_, S_ = np.nan_to_num(b3) * 1e-4, np.nan_to_num(b11) * 1e-4; zona = ok & (DIST <= 400)
+    tm, _ = umbral_mezcla(G_, S_, mn, zona); t25 = umbral_fraccion(G_, S_, mn, zona, 0.25)
+    nieve = (b3 > 2200) & (mn > 0.3)
+    w0 = ok & (mn > tm) & ~nieve & (DIST <= 400)
+    if t25 is not None:
+        deb = ok & (mn > t25) & ~nieve & (DIST <= 400); lab, n = ndi.label(deb | w0, structure=np.ones((3, 3)))
+        sem = np.zeros(n + 1, bool); sem[np.unique(lab[w0])] = True; sem[0] = False; w0 = w0 | (sem[lab] & deb)
     # sólo el fondo del valle (hasta 3 m sobre el lecho): arriba del km 25 el índice marca manchones en las laderas
     # (nieve residual, vegas, sombras) que no son agua del río
     w = w0 & (HAND <= 3); fuera = float((w0 & (HAND > 3)).sum()) * 1e-4

@@ -29,13 +29,14 @@ L.control.scale({ imperial: false }).addTo(mapa);
 ["raster", "izq", "der", "vector", "puntos"].forEach((p, k) => { mapa.createPane(p); mapa.getPane(p).style.zIndex = 380 + k * 10; });
 const teselas = (capa, o = {}) => L.tileLayer(`teselas/${capa}/{z}/{x}/{y}.png`, Object.assign({ minNativeZoom: 9, maxNativeZoom: 14, maxZoom: 18, pane: "raster", opacity: .85,
   errorTileUrl: "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" }, o));
-const G = { raster: null, vias: L.layerGroup().addTo(mapa), sat: L.layerGroup().addTo(mapa), ref: L.layerGroup().addTo(mapa), hitos: L.layerGroup().addTo(mapa), izq: null, der: null };
+const G = { raster: null, modelo: L.layerGroup().addTo(mapa), vias: L.layerGroup().addTo(mapa), sat: L.layerGroup().addTo(mapa), ref: L.layerGroup().addTo(mapa), hitos: L.layerGroup().addTo(mapa), izq: null, der: null };
 L.control.layers({ "Imagen satelital (Esri)": esri, "Mapa (OpenStreetMap)": osm },
-  { "Puntos de referencia": G.hitos, "Sentinel-2 del 15/12/2026": s2_1512, "Nombres de lugares": nombres }, { position: "topright" }).addTo(mapa);
+  { "Modelación": G.modelo, "Agua observada (Sentinel-2)": G.sat, "Puntos de referencia": G.hitos, "Sentinel-2 del 15/12/2026": s2_1512, "Nombres de lugares": nombres }, { position: "topright" }).addTo(mapa);
 function ponerRaster(capas, opac) {
-  if (G.raster) mapa.removeLayer(G.raster);
+  G.modelo.clearLayers();
   const c = (Array.isArray(capas) ? capas : [capas]).filter(Boolean);
-  G.raster = c.length ? L.layerGroup(c.map(x => teselas(x, { opacity: opac ?? .85 }))).addTo(mapa) : null;
+  c.forEach(x => teselas(x, { opacity: opac ?? .85 }).addTo(G.modelo));
+  G.raster = c.length ? G.modelo : null;
 }
 
 /* ------------------------------------------------------------------ cortina */

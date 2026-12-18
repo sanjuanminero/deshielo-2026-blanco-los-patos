@@ -18,16 +18,17 @@ río Calingasta desde la quebrada de La Totora hasta la villa de Calingasta, con
 
 ## Resultados principales
 
-- El agua visible pasó de 10 km² el 8/11 a **24 km² el 13/11/2026** (cuatro veces más que el mismo día de 2024).
-- En Barreal el brazo principal se corrió hacia el pueblo: del agua a la calle San Martín había **580 m el 5/11 y 60 m el 13/11**.
-- La recalibración con el satélite llevó el modelo de mojar el 71 % del agua observada al **97 %**.
+- El agua visible pasó de 19 km² el 8/11 a **37 km² el 13/11/2026** (casi tres veces más que el mismo día de 2024).
+- En Barreal el brazo principal se corrió hacia el pueblo: del agua a la calle San Martín había **260 m el 5/11 y 50 m el 13/11**.
+- La recalibración con el satélite llevó el modelo de mojar el 64 % del agua observada al **94 %**.
 - Con 200 m³/s sostenidos: 40 km² con agua, 34 km de camino a El Pachón con agua encima, el agua al pie de la defensa del Matadero
   con 0,5 m de profundidad; los pueblos quedan fuera del agua y el campamento Sombreros queda seco.
 - **Pico de diciembre:** Hidráulica midió 600 m³/s en La Plateada el 7/12, el doble del escenario mayor. El 8/12 el satélite vio
-  35 km² de agua; el modelo con 300 m³/s contiene el 81 % (97 % el 13/11): en La Isla, Hilario y Sorocayense el río fue más ancho
-  que todos los escenarios, y el agua llegó a 98 m de la costanera de Tamberías. El 15/12 el río había bajado a 19 km².
+  47 km² de agua; el modelo con 300 m³/s contiene el 77 % (95 % el 13/11): entre Las Juntas y Villa Pituil, entre Sorocayense y Tamberías
+  y entre La Isla y La Junta el río fue más ancho que los escenarios de 125 a 300 m³/s, y el agua llegó a 95 m de la costanera de Tamberías.
+  El 15/12 el río había bajado a 30 km².
 - **600 m³/s (pico del 7/12):** 55 km² con agua en Blanco y Los Patos; 39 km de camino a El Pachón con agua encima; el campamento
-  Sombreros sigue seco. El modelo contiene el 87 % del agua que vio el satélite el 8/12.
+  Sombreros sigue seco. El modelo contiene el 85 % del agua que vio el satélite el 8/12.
 - **Río Calingasta y camino a Los Azules:** con el pico de diciembre (82 m³/s en la junta con Los Patos) el camino tiene 28 km con agua
   encima entre la villa y el km 76, 21 km con más de 30 cm; la huella va por el fondo del valle y en muchos tramos dentro del lecho.
   En la villa el agua queda en el lecho de grava (calibrado con el satélite del 8/12, que no vio agua en el pueblo).

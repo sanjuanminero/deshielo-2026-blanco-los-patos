@@ -64,6 +64,12 @@ for f in json.load(open(SAT + r"\EXPO\barrio_ansilta.geojson", encoding="utf-8")
     if f["geometry"]["type"] == "Point": EDIF.append(np.array(de84.transform(*f["geometry"]["coordinates"]))); ORIG.append("Balcón de Ansilta")
 EDIF = np.array(EDIF)
 CAMINO = [(f["properties"], np.array(f["geometry"]["coordinates"])[:, :2]) for f in json.load(open(B + r"\CAMINO\camino.geojson", encoding="utf-8"))["features"]]
+# Progresivas del camino a El Pachón en el visor: km 0 en el inicio del camino (Villa Pituil), como el camino a Los Azules (km 0
+# en la villa). La traza del proyecto tiene el km 0 en la junta Blanco – Los Patos y empieza en el km −34,06; acá se suma KM0.
+KM0 = 34.06
+for p_, _ in CAMINO: p_["km_ini"] = round(p_["km_ini"] + KM0, 2); p_["km_fin"] = round(p_["km_fin"] + KM0, 2)
+import re as _re
+kmP = lambda via: _re.sub(r"(Camino a El Pachón km )(-?[\d.]+)", lambda m: m.group(1) + ("%.1f" % (float(m.group(2)) + KM0)), via)
 print("vías OSM %d · edificios OSM %d · camino a El Pachón %d tramos" % (len(VIAS), len(EDIF), len(CAMINO)))
 
 def muestreo(xy, paso=5.0):
@@ -129,7 +135,7 @@ for q, run in RUNS.items():
     inv = INV["invasiones"].get(q)
     RES["camino"][q] = dict(km_agua=round((sum(x["largo_m"] for x in inv) if inv else cam_m) / 1000, 1),
                             km_30=round((sum(x["largo_h_mayor_30cm_m"] for x in inv) if inv else cam30) / 1000, 1),
-                            tramos=[dict(km_ini=x["km_ini"], km_fin=x["km_fin"], h_max=x["h_max"], peligro=x["clase_max"]) for x in inv if x["largo_m"] >= 100] if inv else [],
+                            tramos=[dict(km_ini=round(x["km_ini"] + KM0, 2), km_fin=round(x["km_fin"] + KM0, 2), h_max=x["h_max"], peligro=x["clase_max"]) for x in inv if x["largo_m"] >= 100] if inv else [],
                             fuente="láminas LPA02 (CAMINO/invasiones.json)" if inv else "muestreo del visor cada 5 m")
     # edificios: distancia al agua
     D = ndi.distance_transform_edt(~W) * 15
@@ -175,7 +181,7 @@ for z, (_, a, b) in ZONAS.items():
     ii, jj = np.nonzero(H3 & (RAMA == 2) & (PK >= a) & (PK < b))
     x0, x1 = T.c + jj.min() * 15 - 600, T.c + jj.max() * 15 + 600; y0, y1 = T.f - ii.max() * 15 - 600, T.f - ii.min() * 15 + 600
     (lo0, la0), (lo1, la1) = a84.transform(x0, y0), a84.transform(x1, y1); RES["zonas"][z]["bbox"] = [r5(la0), r5(lo0), r5(la1), r5(lo1)]
-xs = np.concatenate([xy[:, 0] for p, xy in CAMINO if p["km_fin"] > -1]); ys = np.concatenate([xy[:, 1] for p, xy in CAMINO if p["km_fin"] > -1])
+xs = np.concatenate([xy[:, 0] for p, xy in CAMINO if p["km_fin"] > KM0 - 1]); ys = np.concatenate([xy[:, 1] for p, xy in CAMINO if p["km_fin"] > KM0 - 1])
 (lo0, la0), (lo1, la1) = a84.transform(xs.min(), ys.min()), a84.transform(xs.max(), ys.max()); RES["camino"]["bbox"] = [r5(la0), r5(lo0), r5(la1), r5(lo1)]
 
 # ---------------------------------------------------------------- camino a El Pachón: traza y mojones cada 5 km
@@ -216,6 +222,7 @@ pt84 = lambda r: {"type": "Point", "coordinates": [r5(v) for v in a84.transform(
 expo = {}
 for fe in FEXPO:
     X = json.load(open(SAT + r"\EXPO\expo_20260502_%s.json" % fe, encoding="utf-8"))
+    for c_ in X["caminos"]: c_["via"] = kmP(c_["via"])
     guardar("sat_caminos_%s.geojson" % fe, [{"type": "Feature", "geometry": pt84(r), "properties": dict(via=r["via"], clase=r["clase"], largo_m=round(r["largo_m"]),
              con_agua_m=round(r["con_agua_m"]), ya_antes="sí" if r["ya_antes"] else "no", tramo=r["tramo"])} for r in X["caminos"]])
     guardar("sat_focos_%s.geojson" % fe, [{"type": "Feature", "geometry": pt84(r), "properties": dict(ha=round(r["ha"], 2), tramo=r["tramo"], cerca_de=r["cerca_de"],
@@ -225,6 +232,7 @@ for fe in FEXPO:
                     edificios=len(X["edificios"]), focos_ha=round(sum(x["ha"] for x in X["focos"]), 0), pueblos=X["pueblos"],
                     vias=[[c["via"], round(c["con_agua_m"])] for c in sorted(X["caminos"], key=lambda c: -c["con_agua_m"]) if not c["via"].startswith("Camino a El Pachón") and c["con_agua_m"] >= 50][:8])
 EXP = json.load(open(SAT + r"\EXPO\expo_20260502_20261113.json", encoding="utf-8"))
+for c_ in EXP["caminos"]: c_["via"] = kmP(c_["via"])
 OBS = json.load(open(SAT + r"\EXPO\observaciones_satelite.json", encoding="utf-8"))
 RES["satelite"] = dict(serie={fe: {t["tramo"]: [round(t["km2"], 3), round(t["valido"], 3)] for t in v} for fe, v in SER.items()},
                        observaciones=OBS, pueblos=EXP["pueblos"], tramos_antes_despues=EXP["tramos"], expo=expo,
